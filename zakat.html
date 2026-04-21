@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zakat – MCC Chicago</title>
+  <meta name="description" content="Give your Zakat through MCC Chicago or request Zakat assistance. All requests are handled with complete confidentiality and dignity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .form-page {
+      background: var(--color-bg-soft);
+      min-height: 100vh;
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Tab switcher */
+    .zakat-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .zakat-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xl);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-body);
+      text-align: center;
+    }
+
+    .zakat-tab-btn:hover { border-color: var(--color-primary); }
+
+    .zakat-tab-btn.active {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.04);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.12);
+    }
+
+    .zakat-tab-btn__icon { font-size: 2rem; }
+
+    .zakat-tab-btn__title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      font-family: var(--font-heading);
+    }
+
+    .zakat-tab-btn__desc {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Tab panels */
+    .zakat-panel { display: none; }
+    .zakat-panel.active { display: block; }
+
+    /* Confidentiality banner */
+    .info-banner {
+      border-left: 4px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .info-banner--dark { background: linear-gradient(135deg, #1a3a2a, #0f2218); }
+    .info-banner--gold { background: #fffbeb; border-left-color: #f6ad55; }
+
+    .info-banner__icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    .info-banner--dark .info-banner__text {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .info-banner--dark .info-banner__text strong { color: #fff; }
+
+    .info-banner--gold .info-banner__text {
+      color: #78350f;
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .info-banner--gold .info-banner__text strong { color: #92400e; }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+
+    .form-card__header {
+      background: linear-gradient(135deg, var(--color-primary), #0f5c2e);
+      padding: var(--space-lg) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .form-card__header .step-badge {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-card__header h3 {
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-card__header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .form-card__body { padding: var(--space-xl) var(--space-2xl); }
+
+    /* Form grid */
+    .form-grid { display: grid; gap: var(--space-md); }
+    .form-grid--2 { grid-template-columns: 1fr 1fr; }
+    .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required { color: #e53e3e; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .form-hint { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 2px; }
+
+    /* Radio / checkbox groups */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+      width: 18px; height: 18px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* Need checkboxes grid */
+    .need-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .need-option { position: relative; }
+
+    .need-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .need-option__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.6rem 0.9rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--color-text);
+      transition: all 0.18s ease;
+    }
+
+    .need-option__label:hover { border-color: var(--color-primary); }
+
+    .need-option input:checked + .need-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.06);
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .need-option__label::before {
+      content: '';
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .need-option input:checked + .need-option__label::before {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M2 6l3 3 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Give zakat method cards */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .method-option { position: relative; }
+
+    .method-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .method-option__label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      padding: var(--space-lg) var(--space-md);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .method-option__label:hover { border-color: var(--color-primary); }
+
+    .method-option input:checked + .method-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.05);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .method-option__icon { font-size: 1.8rem; }
+    .method-option__name { font-size: 0.85rem; font-weight: 700; color: var(--color-dark); }
+    .method-option__desc { font-size: 0.72rem; color: var(--color-text-muted); line-height: 1.4; }
+
+    /* Submit section */
+    .form-submit-section {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-2xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-submit-section__note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+
+    /* Success card */
+    .success-card {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .success-card__icon { font-size: 3.5rem; margin-bottom: var(--space-lg); }
+
+    .success-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .success-card p {
+      color: var(--color-text-muted);
+      max-width: 500px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    /* Validation */
+    .form-input.error, .form-select.error, .form-textarea.error {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .field-error { font-size: 0.75rem; color: #e53e3e; margin-top: 3px; }
+
+    @media (max-width: 768px) {
+      .zakat-tabs      { grid-template-columns: 1fr; }
+      .form-grid--2    { grid-template-columns: 1fr; }
+      .form-grid--3    { grid-template-columns: 1fr; }
+      .need-grid       { grid-template-columns: 1fr 1fr; }
+      .form-card__body { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="prayer-times.html" class="nav-link">Prayer Times</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="services.html#marriage">Marriage Services</a>
+              <a href="services.html#funeral">Funeral Services</a>
+              <a href="hall-reservation.html">Hall Reservations</a>
+              <a href="services.html#counseling">Counseling</a>
+              <a href="services.html#zakat">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events &amp; News</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#" class="btn btn--gold btn--sm">Donate</a></li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Prayer Times</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color:var(--color-gold);font-weight:700;">Donate</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="services.html">Services</a>
+        <span>›</span>
+        <span>Zakat</span>
+      </div>
+      <h1>Zakat</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:var(--space-sm);font-size:1rem;">
+        Purify your wealth through Zakat, or receive support with dignity and confidentiality.
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="form-page">
+    <div class="container" style="max-width:860px;padding-top:var(--space-2xl);">
+
+      <!-- Tab switcher -->
+      <div class="zakat-tabs" role="tablist">
+        <button class="zakat-tab-btn active" id="tab-give" data-panel="panel-give" role="tab" aria-selected="true">
+          <span class="zakat-tab-btn__icon">🤲</span>
+          <span class="zakat-tab-btn__title">Give Zakat</span>
+          <span class="zakat-tab-btn__desc">Submit your Zakat through MCC to support families in need</span>
+        </button>
+        <button class="zakat-tab-btn" id="tab-request" data-panel="panel-request" role="tab" aria-selected="false">
+          <span class="zakat-tab-btn__icon">🙏</span>
+          <span class="zakat-tab-btn__title">Request Assistance</span>
+          <span class="zakat-tab-btn__desc">Apply for Zakat assistance if you are in need</span>
+        </button>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           PANEL: GIVE ZAKAT
+           ══════════════════════════════════════ -->
+      <div class="zakat-panel active" id="panel-give">
+
+        <div class="info-banner info-banner--gold">
+          <div class="info-banner__icon">✨</div>
+          <div class="info-banner__text">
+            <strong>JazakAllah khayran for your generosity.</strong>
+            MCC distributes Zakat directly to eligible families in the Chicago Muslim community.
+            All funds are handled with full accountability and in accordance with Islamic guidelines.
+            You will receive documentation for your records.
+          </div>
+        </div>
+
+        <div class="success-card" id="give-success">
+          <div class="success-card__icon">🤲</div>
+          <h2>JazakAllah Khayran!</h2>
+          <p>
+            May Allah accept your Zakat and bless your wealth. Our team will contact you within
+            <strong>1–2 business days</strong> to coordinate the transfer of your Zakat.
+          </p>
+          <a href="services.html" class="btn btn--primary">Return to Services</a>
+        </div>
+
+        <!--
+          SETUP: Replace YOUR_GIVE_FORM_ID with your Formspree form ID for Zakat giving.
+        -->
+        <form id="giveForm" action="https://formspree.io/f/YOUR_GIVE_FORM_ID" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Zakat Submission – MCC Chicago" />
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <!-- Section 1: Zakat Type -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">1</div>
+              <div>
+                <h3>Type of Zakat</h3>
+                <p>Select all that apply.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="need-grid" style="margin-bottom:var(--space-lg);">
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-mal" name="zakat_type[]" value="Zakat al-Mal (on wealth/savings)" />
+                  <label class="need-option__label" for="ztype-mal">Zakat al-Mal (on wealth)</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-fitr" name="zakat_type[]" value="Zakat al-Fitr (end of Ramadan)" />
+                  <label class="need-option__label" for="ztype-fitr">Zakat al-Fitr (Ramadan)</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-sadaqah" name="zakat_type[]" value="Sadaqah (voluntary charity)" />
+                  <label class="need-option__label" for="ztype-sadaqah">Sadaqah (voluntary)</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-kaffarah" name="zakat_type[]" value="Kaffarah / expiation" />
+                  <label class="need-option__label" for="ztype-kaffarah">Kaffarah / Expiation</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-fidyah" name="zakat_type[]" value="Fidyah" />
+                  <label class="need-option__label" for="ztype-fidyah">Fidyah</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="ztype-other" name="zakat_type[]" value="Other / not sure" />
+                  <label class="need-option__label" for="ztype-other">Other / Not sure</label>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label" for="give_amount">Approximate Amount</label>
+                  <input class="form-input" type="text" id="give_amount" name="give_amount" placeholder="e.g. $500  or  I need help calculating" />
+                  <span class="form-hint">Not sure of your Zakat amount? MCC can help you calculate it.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Need Help Calculating?</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="need_calculation" value="Yes – please help me calculate" />
+                      Yes, please help
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="need_calculation" value="No – I know the amount" />
+                      No, I have it
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Payment Method -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">2</div>
+              <div>
+                <h3>How Would You Like to Give?</h3>
+                <p>Choose your preferred method and MCC will follow up.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="method-grid" style="margin-bottom:var(--space-lg);">
+                <div class="method-option">
+                  <input type="radio" name="payment_method" id="pay-dropoff" value="Cash drop-off at MCC" required />
+                  <label class="method-option__label" for="pay-dropoff">
+                    <span class="method-option__icon">🏦</span>
+                    <span class="method-option__name">Drop Off</span>
+                    <span class="method-option__desc">Bring cash or check to MCC or MEC</span>
+                  </label>
+                </div>
+                <div class="method-option">
+                  <input type="radio" name="payment_method" id="pay-check" value="Check made out to MCC" />
+                  <label class="method-option__label" for="pay-check">
+                    <span class="method-option__icon">📝</span>
+                    <span class="method-option__name">Check</span>
+                    <span class="method-option__desc">Mail or deliver a check to MCC</span>
+                  </label>
+                </div>
+                <div class="method-option">
+                  <input type="radio" name="payment_method" id="pay-zelle" value="Zelle / bank transfer" />
+                  <label class="method-option__label" for="pay-zelle">
+                    <span class="method-option__icon">📱</span>
+                    <span class="method-option__name">Zelle / Transfer</span>
+                    <span class="method-option__desc">MCC will provide banking details</span>
+                  </label>
+                </div>
+                <div class="method-option">
+                  <input type="radio" name="payment_method" id="pay-discuss" value="Discuss with MCC" />
+                  <label class="method-option__label" for="pay-discuss">
+                    <span class="method-option__icon">💬</span>
+                    <span class="method-option__name">Discuss</span>
+                    <span class="method-option__desc">MCC will contact me to arrange</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="give_notes">Additional Notes (optional)</label>
+                <textarea class="form-textarea" id="give_notes" name="give_notes" placeholder="Any instructions, conditions on use, or questions for the MCC Zakat team." style="min-height:80px;"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Your Info -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">3</div>
+              <div>
+                <h3>Your Information</h3>
+                <p>So we can coordinate and provide your receipt.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label" for="give_first">First Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="give_first" name="give_first" placeholder="First name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="give_last">Last Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="give_last" name="give_last" placeholder="Last name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="give_phone">Phone Number <span class="required">*</span></label>
+                  <input class="form-input" type="tel" id="give_phone" name="give_phone" placeholder="(312) 555-0100" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="give_email">Email Address <span class="required">*</span></label>
+                  <input class="form-input" type="email" id="give_email" name="give_email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Would you like a receipt / documentation?</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="receipt" value="Yes – email receipt" />
+                      Yes – email me a receipt
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="receipt" value="No receipt needed" />
+                      No receipt needed
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-submit-section">
+            <p class="form-submit-section__note">
+              🔒 Your information is kept confidential. After submitting, our Zakat coordinator will contact you within <strong>1–2 business days</strong>.
+              For questions, call MCC at <strong>(773) 725-9047</strong>.
+            </p>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
+              <a href="services.html#zakat" style="font-size:0.85rem;color:var(--color-text-muted);text-decoration:none;">← Back to Services</a>
+              <button type="submit" class="btn btn--primary btn--lg" id="giveSubmitBtn">Submit Zakat</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ══════════════════════════════════════
+           PANEL: REQUEST ASSISTANCE
+           ══════════════════════════════════════ -->
+      <div class="zakat-panel" id="panel-request">
+
+        <div class="info-banner info-banner--dark">
+          <div class="info-banner__icon">🔒</div>
+          <div class="info-banner__text">
+            <strong>Your dignity and privacy are protected.</strong>
+            Requesting Zakat assistance is a right in Islam for those who qualify. All applications are handled
+            with complete confidentiality by trained MCC staff. No information is shared outside of the Zakat
+            committee without your consent.
+          </div>
+        </div>
+
+        <div class="success-card" id="request-success">
+          <div class="success-card__icon">🙏</div>
+          <h2>Application Received</h2>
+          <p>
+            May Allah ease your situation and grant you barakah. Our Zakat committee will review your
+            application and contact you within <strong>2–3 business days</strong>.
+          </p>
+          <a href="services.html" class="btn btn--primary">Return to Services</a>
+        </div>
+
+        <!--
+          SETUP: Replace YOUR_REQUEST_FORM_ID with your Formspree form ID for Zakat requests.
+          Use a DIFFERENT form ID from the give form, routed to your Zakat committee.
+        -->
+        <form id="requestForm" action="https://formspree.io/f/YOUR_REQUEST_FORM_ID" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Zakat Assistance Request – MCC Chicago" />
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <!-- Section 1: Type of Need -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">1</div>
+              <div>
+                <h3>Type of Assistance Needed</h3>
+                <p>Select all areas where you need support.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="need-grid">
+                <div class="need-option">
+                  <input type="checkbox" id="need-rent" name="needs[]" value="Rent / housing" />
+                  <label class="need-option__label" for="need-rent">🏠 Rent / Housing</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-utilities" name="needs[]" value="Utilities (gas, electric, water)" />
+                  <label class="need-option__label" for="need-utilities">💡 Utilities</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-food" name="needs[]" value="Food / groceries" />
+                  <label class="need-option__label" for="need-food">🍽️ Food / Groceries</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-medical" name="needs[]" value="Medical / health expenses" />
+                  <label class="need-option__label" for="need-medical">🏥 Medical Expenses</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-education" name="needs[]" value="Education / school fees" />
+                  <label class="need-option__label" for="need-education">📚 Education Fees</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-debt" name="needs[]" value="Debt relief" />
+                  <label class="need-option__label" for="need-debt">💳 Debt Relief</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-transport" name="needs[]" value="Transportation" />
+                  <label class="need-option__label" for="need-transport">🚗 Transportation</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-emergency" name="needs[]" value="Emergency / crisis situation" />
+                  <label class="need-option__label" for="need-emergency">🆘 Emergency / Crisis</label>
+                </div>
+                <div class="need-option">
+                  <input type="checkbox" id="need-other" name="needs[]" value="Other (described below)" />
+                  <label class="need-option__label" for="need-other">📝 Other</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Household Information -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">2</div>
+              <div>
+                <h3>Household Information</h3>
+                <p>Used to assess eligibility. All information is confidential.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="form-grid form-grid--3" style="margin-bottom:var(--space-md);">
+                <div class="form-group">
+                  <label class="form-label" for="adults">Number of Adults in Household <span class="required">*</span></label>
+                  <select class="form-select" id="adults" name="adults" required>
+                    <option value="">Select</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="children">Number of Children</label>
+                  <select class="form-select" id="children" name="children">
+                    <option value="">Select</option>
+                    <option>0</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5+</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="monthly_income">Combined Monthly Income</label>
+                  <select class="form-select" id="monthly_income" name="monthly_income">
+                    <option value="">Prefer not to say</option>
+                    <option>No current income</option>
+                    <option>Under $1,000</option>
+                    <option>$1,000 – $2,000</option>
+                    <option>$2,000 – $3,500</option>
+                    <option>$3,500 – $5,000</option>
+                    <option>Over $5,000</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label">Employment Status <span class="required">*</span></label>
+                  <div class="radio-group" style="flex-direction:column;gap:var(--space-sm);">
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Employed (full-time)" required />
+                      Employed (full-time)
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Employed (part-time)" />
+                      Employed (part-time)
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Unemployed – seeking work" />
+                      Unemployed – seeking work
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Unable to work (disability/illness)" />
+                      Unable to work
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Student" />
+                      Student
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="employment" value="Retired" />
+                      Retired
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Are you currently receiving government assistance?</label>
+                  <div class="radio-group" style="flex-direction:column;gap:var(--space-sm);">
+                    <label class="radio-option">
+                      <input type="radio" name="govt_assistance" value="Yes" />
+                      Yes
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="govt_assistance" value="No" />
+                      No
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="govt_assistance" value="Applied but not yet receiving" />
+                      Applied, pending
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Your Situation -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">3</div>
+              <div>
+                <h3>Your Situation</h3>
+                <p>Please share as much or as little as you are comfortable with.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="situation">Brief Description of Your Situation</label>
+                  <textarea class="form-textarea" id="situation" name="situation" placeholder="Please describe your current situation and why you are seeking assistance. You are only required to share what you are comfortable with."></textarea>
+                  <span class="form-hint">This information is only seen by the MCC Zakat committee and is strictly confidential.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Have you received Zakat assistance from MCC before?</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="prev_assistance" value="Yes" />
+                      Yes
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="prev_assistance" value="No – first time" />
+                      No – first time
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">How urgent is your need? <span class="required">*</span></label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="urgency" value="Within the next week" required />
+                      Within the next week
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="urgency" value="Within the next 2–4 weeks" />
+                      Within 2–4 weeks
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="urgency" value="Immediate – within 24–48 hours" />
+                      Immediate (24–48 hrs)
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Contact Info -->
+          <div class="form-card">
+            <div class="form-card__header">
+              <div class="step-badge">4</div>
+              <div>
+                <h3>Your Contact Information</h3>
+                <p>Used only to follow up on your application. Never shared without consent.</p>
+              </div>
+            </div>
+            <div class="form-card__body">
+              <div class="form-grid form-grid--2">
+                <div class="form-group">
+                  <label class="form-label" for="req_first">First Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="req_first" name="req_first" placeholder="First name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req_last">Last Name <span class="required">*</span></label>
+                  <input class="form-input" type="text" id="req_last" name="req_last" placeholder="Last name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req_phone">Phone Number <span class="required">*</span></label>
+                  <input class="form-input" type="tel" id="req_phone" name="req_phone" placeholder="(312) 555-0100" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="req_email">Email Address</label>
+                  <input class="form-input" type="email" id="req_email" name="req_email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="req_address">Home Address</label>
+                  <input class="form-input" type="text" id="req_address" name="req_address" placeholder="Street address, city, state, zip" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Preferred Contact Method</label>
+                  <div class="radio-group">
+                    <label class="radio-option">
+                      <input type="radio" name="req_contact_method" value="Phone call" />
+                      Phone call
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="req_contact_method" value="Text message" />
+                      Text message
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="req_contact_method" value="Email" />
+                      Email
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-submit-section">
+            <p class="form-submit-section__note">
+              🔒 All information is strictly confidential and seen only by the MCC Zakat committee.
+              After submitting, our team will contact you within <strong>2–3 business days</strong>.
+              For urgent needs, call MCC directly at <strong>(773) 725-9047</strong>.
+            </p>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
+              <a href="services.html#zakat" style="font-size:0.85rem;color:var(--color-text-muted);text-decoration:none;">← Back to Services</a>
+              <button type="submit" class="btn btn--primary btn--lg" id="requestSubmitBtn">Submit Application</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="nikah-services.html">Nikah Services</a></li>
+            <li><a href="funeral-services.html">Funeral Services</a></li>
+            <li><a href="hall-reservation.html">Hall Reservations</a></li>
+            <li><a href="zakat.html">Zakat</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8475819410">MEC: (847) 581-9410</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Tab switching ── */
+    const tabBtns = document.querySelectorAll('.zakat-tab-btn');
+    const panels  = document.querySelectorAll('.zakat-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected','true');
+        document.getElementById(btn.dataset.panel).classList.add('active');
+      });
+    });
+
+    /* ── URL param pre-select tab ── */
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      if (tab === 'request') {
+        document.getElementById('tab-request').click();
+      }
+    })();
+
+    /* ── Generic form submitter ── */
+    function setupForm(formId, submitBtnId, successId) {
+      const form = document.getElementById(formId);
+      const btn  = document.getElementById(submitBtnId);
+      const originalText = btn.textContent.trim();
+
+      function markError(el, msg) {
+        el.classList.add('error');
+        const err = document.createElement('p');
+        err.className = 'field-error';
+        err.textContent = msg;
+        el.after(err);
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+        form.querySelectorAll('.field-error').forEach(el => el.remove());
+
+        let valid = true;
+
+        form.querySelectorAll('input[required], select[required]').forEach(field => {
+          if (field.type === 'radio') {
+            const group = form.querySelectorAll(`[name="${field.name}"]`);
+            const checked = Array.from(group).some(r => r.checked);
+            if (!checked) {
+              valid = false;
+              const container = field.closest('.form-group');
+              if (container && !container.querySelector('.field-error')) {
+                const err = document.createElement('p');
+                err.className = 'field-error';
+                err.textContent = 'Please select an option.';
+                container.appendChild(err);
+              }
+            }
+          } else {
+            if (!field.value.trim()) {
+              valid = false;
+              markError(field, 'This field is required.');
+            }
+          }
+        });
+
+        if (!valid) {
+          document.querySelector('.error, .field-error')
+            ?.closest('.form-card, .form-group')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Submitting…';
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            form.style.display = 'none';
+            const success = document.getElementById(successId);
+            success.style.display = 'block';
+            success.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            const json = await res.json().catch(() => ({}));
+            alert(json.error || 'Submission failed. Please call MCC at (773) 725-9047.');
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        } catch {
+          alert('Network error. Please call MCC at (773) 725-9047.');
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }
+      });
+    }
+
+    setupForm('giveForm',    'giveSubmitBtn',    'give-success');
+    setupForm('requestForm', 'requestSubmitBtn', 'request-success');
+  </script>
+
+</body>
+</html>

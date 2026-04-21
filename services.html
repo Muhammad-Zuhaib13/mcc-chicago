@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Services – MCC Chicago</title>
+  <meta name="description" content="MCC Chicago offers marriage services, funeral arrangements, hall reservations, counseling, zakat assistance, and more for the Muslim community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Service detail section */
+    .service-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .service-detail.reverse {
+      direction: rtl;
+    }
+
+    .service-detail.reverse > * {
+      direction: ltr;
+    }
+
+    .service-detail__visual {
+      background: linear-gradient(135deg, var(--color-bg-soft), var(--color-border));
+      border-radius: var(--radius-xl);
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .service-detail__content h2 {
+      font-size: 1.75rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .service-detail__content p {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.75;
+    }
+
+    .service-list {
+      margin: var(--space-lg) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+
+    .service-list li::before {
+      content: '✓';
+      color: var(--color-primary);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Contact/request card */
+    .request-card {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .request-card p {
+      flex: 1;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin: 0;
+      min-width: 200px;
+    }
+
+    /* Section divider */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .service-detail,
+      .service-detail.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .service-detail__visual {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="prayer-times.html" class="nav-link">Prayer Times</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="#marriage">Marriage Services</a>
+              <a href="#funeral">Funeral Services</a>
+              <a href="#halls">Hall Reservations</a>
+              <a href="#counseling">Counseling</a>
+              <a href="#zakat">Zakat Assistance</a>
+              <a href="#interfaith">Interfaith Outreach</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="events.html" class="nav-link">Events &amp; News</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link btn btn--primary btn--sm" style="border-radius:999px;">Donate</a>
+          </li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Next: Asr at 4:32 PM</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color: var(--color-primary); font-weight: 700;">Donate</a>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>Community Services</span>
+      </div>
+      <h1 style="margin-top:var(--space-md);">Community Services</h1>
+      <p style="color:rgba(255,255,255,0.75);margin-top:var(--space-sm);font-size:1.05rem;">
+        Serving the Muslim community through life's most important moments since 1969
+      </p>
+    </div>
+  </div>
+
+  <!-- Services Quick Nav -->
+  <div style="background:#fff;border-bottom:1px solid var(--color-border);position:sticky;top:var(--nav-height);z-index:100;">
+    <div class="container">
+      <div style="display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <a href="#marriage" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">💍 Marriage</a>
+        <a href="#funeral" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">🕊️ Funeral</a>
+        <a href="#halls" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">🏛️ Hall Reservations</a>
+        <a href="#counseling" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">🧠 Counseling</a>
+        <a href="#zakat" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">🤲 Zakat</a>
+        <a href="#interfaith" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">🌍 Interfaith</a>
+        <a href="#donate" style="padding:1rem 1.25rem;font-size:0.82rem;font-weight:500;color:var(--color-text-muted);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;transition:all 0.2s;">❤️ Donate</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MARRIAGE SERVICES
+       ========================================================= -->
+  <section class="section" id="marriage">
+    <div class="container">
+      <div class="service-detail">
+        <div class="service-detail__visual">💍</div>
+        <div class="service-detail__content">
+          <span class="section__label">Marriage</span>
+          <h2>Marriage Services</h2>
+          <p>
+            MCC provides comprehensive Islamic marriage services to help couples begin their lives together
+            in accordance with Islamic tradition. Our imams and staff are experienced in guiding couples
+            through the nikah process with care and respect.
+          </p>
+          <ul class="service-list">
+            <li>Nikah ceremony officiation by qualified imams</li>
+            <li>Pre-marital counseling and education</li>
+            <li>Marriage documentation and certificates</li>
+            <li>Wedding hall availability at MCC and MEC</li>
+            <li>Guidance for interfaith marriage considerations</li>
+          </ul>
+          <div class="request-card">
+            <p>To schedule a nikah ceremony, complete our online request form and an MCC imam will follow up within 1–2 business days.</p>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <a href="nikah-services.html" class="btn btn--primary">💍 Request Nikah Services</a>
+              <a href="tel:7737259047" class="btn btn--outline">📞 Call MCC Office</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- =========================================================
+       FUNERAL SERVICES
+       ========================================================= -->
+  <section class="section" id="funeral">
+    <div class="container">
+      <div class="service-detail reverse">
+        <div class="service-detail__visual">🕊️</div>
+        <div class="service-detail__content">
+          <span class="section__label">Funeral</span>
+          <h2>Funeral Services</h2>
+          <p>
+            At the most difficult time for any family, MCC is here to help with compassion and professionalism.
+            Our funeral services follow Islamic guidelines with dignity and respect for the deceased and
+            comfort for the bereaved.
+          </p>
+          <ul class="service-list">
+            <li>Ghusl (ritual washing) of the deceased</li>
+            <li>Kafan (Islamic shrouding)</li>
+            <li>Janazah (funeral) prayer coordination</li>
+            <li>Cemetery and burial arrangement assistance</li>
+            <li>Grief support and dua requests for the deceased</li>
+          </ul>
+          <div class="request-card">
+            <p>For urgent funeral assistance, please call MCC directly. We are available to help families 24/7 in cases of need.</p>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <a href="funeral-services.html" class="btn btn--primary">🕊️ Request Funeral Services</a>
+              <a href="tel:7737259047" class="btn btn--outline">📞 Urgent: Call MCC</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- =========================================================
+       HALL RESERVATIONS
+       ========================================================= -->
+  <section class="section section--soft" id="halls">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">Venues</span>
+        <h2 class="section__title">Hall Reservations</h2>
+        <div class="divider"></div>
+        <p class="section__desc">MCC and MEC offer beautiful, spacious halls for a variety of events. Available for the Muslim community and beyond.</p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__img--placeholder" style="height:200px;">🏛️</div>
+          <div class="card__body">
+            <h3 class="card__title">MCC Hall – Elston Ave</h3>
+            <p class="card__desc">Our main hall on Elston Avenue accommodates up to 500 guests and is ideal for weddings, banquets, and large community gatherings. Fully equipped kitchen available.</p>
+            <ul class="service-list" style="margin-bottom:var(--space-md);">
+              <li>Capacity: Up to 500 guests</li>
+              <li>Full kitchen access</li>
+              <li>Prayer room available</li>
+              <li>Ample parking</li>
+            </ul>
+            <a href="hall-reservation.html?location=mcc" class="btn btn--primary btn--sm">Reserve MCC Hall</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__img--placeholder" style="height:200px;">🕌</div>
+          <div class="card__body">
+            <h3 class="card__title">MEC Hall – Morton Grove</h3>
+            <p class="card__desc">Our Morton Grove facility offers a versatile hall space suitable for seminars, workshops, smaller gatherings, and community dinners.</p>
+            <ul class="service-list" style="margin-bottom:var(--space-md);">
+              <li>Capacity: Up to 200 guests</li>
+              <li>Kitchen facilities</li>
+              <li>AV equipment available</li>
+              <li>Suburban location with easy access</li>
+            </ul>
+            <a href="hall-reservation.html?location=mec" class="btn btn--primary btn--sm">Reserve MEC Hall</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:var(--space-xl);">
+        <p style="color:var(--color-text-muted);font-size:0.9rem;margin-bottom:var(--space-md);">
+          For pricing and availability, please contact the MCC office directly.
+        </p>
+        <a href="tel:7737259047" class="btn btn--outline">📞 (773) 725-9047</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       COUNSELING
+       ========================================================= -->
+  <section class="section" id="counseling">
+    <div class="container">
+      <div class="service-detail">
+        <div class="service-detail__visual">🧠</div>
+        <div class="service-detail__content">
+          <span class="section__label">Mental Health &amp; Support</span>
+          <h2>Counseling Services</h2>
+          <p>
+            MCC's counseling program provides confidential, culturally sensitive support for individuals,
+            couples, and families. Our counselors integrate Islamic values with professional mental health
+            practices to offer holistic care.
+          </p>
+          <ul class="service-list">
+            <li>Individual counseling sessions</li>
+            <li>Marriage and couples counseling</li>
+            <li>Family conflict resolution</li>
+            <li>Grief and trauma support</li>
+            <li>Teen and youth counseling</li>
+            <li>Evening appointment slots available</li>
+          </ul>
+          <div class="request-card">
+            <p>All sessions are confidential. Complete our online request form and a counselor will contact you within 1–2 business days.</p>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <a href="counseling-services.html" class="btn btn--primary">🧠 Request Appointment</a>
+              <a href="tel:7737259047" class="btn btn--outline">📞 Call MCC Office</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- =========================================================
+       ZAKAT
+       ========================================================= -->
+  <section class="section section--soft" id="zakat">
+    <div class="container">
+      <div class="service-detail reverse">
+        <div class="service-detail__visual">🤲</div>
+        <div class="service-detail__content">
+          <span class="section__label">Financial Assistance</span>
+          <h2>Zakat Assistance</h2>
+          <p>
+            MCC administers zakat funds to support qualifying community members in need. Whether you
+            wish to give your zakat through MCC or are seeking assistance, our team handles all requests
+            with discretion and compassion.
+          </p>
+          <ul class="service-list">
+            <li>Submit zakat to be distributed to local families in need</li>
+            <li>Apply for zakat assistance if eligible</li>
+            <li>All requests handled with complete confidentiality</li>
+            <li>Donations are properly documented for your records</li>
+          </ul>
+          <div style="display:flex;gap:var(--space-md);flex-wrap:wrap;margin-top:var(--space-lg);">
+            <a href="zakat.html?tab=give" class="btn btn--primary">Give Zakat</a>
+            <a href="zakat.html?tab=request" class="btn btn--outline">Request Zakat Assistance</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERFAITH
+       ========================================================= -->
+  <section class="section" id="interfaith">
+    <div class="container">
+      <div class="service-detail">
+        <div class="service-detail__visual">🌍</div>
+        <div class="service-detail__content">
+          <span class="section__label">Community Relations</span>
+          <h2>Interfaith &amp; Dawah Outreach</h2>
+          <p>
+            MCC is committed to building bridges of understanding between the Muslim community and
+            our neighbors of all faiths. Through interfaith dialogue, educational tours, and dawah
+            (outreach) programs, we foster mutual respect and cooperation.
+          </p>
+          <ul class="service-list">
+            <li>Interfaith dialogue and panel discussions</li>
+            <li>Open mosque events and tours for non-Muslims</li>
+            <li>Educational materials about Islam</li>
+            <li>Dawah training and resources</li>
+            <li>Collaborative community service initiatives</li>
+          </ul>
+          <div class="request-card">
+            <p>Interested in visiting MCC or scheduling a presentation? We'd love to connect with you.</p>
+            <a href="mailto:info@mccchicago.org" class="btn btn--primary">📧 Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ADDITIONAL SERVICES GRID
+       ========================================================= -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label">More Ways We Help</span>
+        <h2 class="section__title">Additional Services</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="grid grid--4">
+        <div class="service-card">
+          <div class="service-card__icon">🚗</div>
+          <div class="service-card__title">Vehicle Donations</div>
+          <p class="service-card__desc">Donate your used vehicle to support MCC's programs and receive a tax deduction.</p>
+          <a href="#" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">📚</div>
+          <div class="service-card__title">Library</div>
+          <p class="service-card__desc">Access our Islamic library with books, DVDs, and resources for community members.</p>
+          <a href="#" class="btn btn--sm btn--outline">Library Access</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🤝</div>
+          <div class="service-card__title">Membership</div>
+          <p class="service-card__desc">Become an MCC member and support the community while enjoying member benefits.</p>
+          <a href="#" class="btn btn--sm btn--outline">Join Now</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">💼</div>
+          <div class="service-card__title">Business Directory</div>
+          <p class="service-card__desc">Find and list Muslim-owned businesses in the greater Chicago area.</p>
+          <a href="#" class="btn btn--sm btn--outline">View Directory</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DONATE CTA
+       ========================================================= -->
+  <section id="donate" style="background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)); padding:var(--space-3xl) 0; text-align:center; color:#fff;">
+    <div class="container">
+      <div class="section__label" style="color:var(--color-gold-light);">Support Our Mission</div>
+      <h2 style="color:#fff;font-family:var(--font-heading);font-size:clamp(1.75rem,4vw,2.5rem);margin:var(--space-md) 0;">Help MCC Continue Serving the Community</h2>
+      <div class="divider"></div>
+      <p style="color:rgba(255,255,255,0.8);max-width:560px;margin:var(--space-md) auto var(--space-xl);">
+        Your generosity funds our masjids, educational programs, and the community services listed above.
+        Every contribution — large or small — makes a meaningful difference.
+      </p>
+      <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;">
+        <a href="#" class="btn btn--gold btn--lg">Donate Now</a>
+        <a href="#" class="btn btn--outline-white btn--lg">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="#marriage">Marriage Services</a></li>
+            <li><a href="#funeral">Funeral Services</a></li>
+            <li><a href="#halls">Hall Reservations</a></li>
+            <li><a href="#counseling">Counseling</a></li>
+            <li><a href="#zakat">Zakat</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8479667034">MEC: (847) 966-7034</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.4)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.4)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

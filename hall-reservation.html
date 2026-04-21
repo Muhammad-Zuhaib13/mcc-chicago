@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hall Reservation – MCC Chicago</title>
+  <meta name="description" content="Reserve the MCC or MEC hall for your wedding, banquet, seminar, or community event." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── Form page styles ── */
+
+    .form-page {
+      background: var(--color-bg-soft);
+      min-height: 100vh;
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Location selector */
+    .location-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .location-option {
+      position: relative;
+    }
+
+    .location-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .location-option__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .location-option__label:hover {
+      border-color: var(--color-primary);
+    }
+
+    .location-option input:checked + .location-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.04);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.12);
+    }
+
+    .location-option__icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .location-option__text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .location-option__text span {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .location-option__radio-ring {
+      margin-left: auto;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .location-option input:checked + .location-option__label .location-option__radio-ring {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    .location-option input:checked + .location-option__label .location-option__radio-ring::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .form-section {
+      padding: var(--space-xl) var(--space-2xl);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .form-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .form-section__title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .form-section__title .step {
+      width: 26px; height: 26px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Form grid */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-grid--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .form-grid--3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    /* Form fields */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required {
+      color: #e53e3e;
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    /* Radio / checkbox groups */
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .radio-option,
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+      width: 18px; height: 18px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* Field hint */
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Policy box */
+    .policy-box {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .policy-box h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--color-dark);
+    }
+
+    .policy-box ul {
+      list-style: disc;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .policy-box ul li {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Form footer */
+    .form-footer {
+      background: var(--color-bg-soft);
+      padding: var(--space-xl) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .form-footer__note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Success state */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .success-message__icon {
+      font-size: 4rem;
+      margin-bottom: var(--space-lg);
+    }
+
+    .success-message h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      margin-bottom: var(--space-md);
+      color: var(--color-primary);
+    }
+
+    .success-message p {
+      color: var(--color-text-muted);
+      max-width: 480px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+    }
+
+    /* Validation */
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: #e53e3e;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .location-selector    { grid-template-columns: 1fr; }
+      .form-grid--2         { grid-template-columns: 1fr; }
+      .form-grid--3         { grid-template-columns: 1fr; }
+      .form-section         { padding: var(--space-lg); }
+      .form-footer          { flex-direction: column; align-items: stretch; }
+      .form-footer .btn     { justify-content: center; }
+    }
+
+    /* ── Availability calendar section ── */
+    .avail-section {
+      background: #fff;
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-2xl) 0;
+    }
+
+    .avail-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .avail-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--color-dark);
+      margin-bottom: 4px;
+    }
+
+    .avail-header p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    .avail-tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: 2px solid var(--color-border);
+    }
+
+    .avail-tab {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.18s ease;
+    }
+
+    .avail-tab:hover { color: var(--color-primary); }
+
+    .avail-tab.avail-tab--active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .avail-panel { display: block; }
+    .avail-panel--hidden { display: none; }
+
+    .cal-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-soft);
+      min-height: 500px;
+    }
+
+    .cal-frame iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      display: block;
+    }
+
+    .cal-setup-notice {
+      background: #fffbeb;
+      border: 1.5px dashed #f6ad55;
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-md);
+    }
+
+    .cal-setup-notice h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cal-setup-notice ol {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cal-setup-notice ol li {
+      font-size: 0.82rem;
+      color: #78350f;
+      line-height: 1.55;
+    }
+
+    .cal-setup-notice code {
+      background: rgba(0,0,0,0.07);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 768px) {
+      .cal-frame, .cal-frame iframe { min-height: 380px; height: 380px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="prayer-times.html" class="nav-link">Prayer Times</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="services.html#marriage">Marriage Services</a>
+              <a href="services.html#funeral">Funeral Services</a>
+              <a href="hall-reservation.html">Hall Reservations</a>
+              <a href="services.html#counseling">Counseling</a>
+              <a href="services.html#zakat">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events &amp; News</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#" class="btn btn--gold btn--sm">Donate</a></li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Prayer Times</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color:var(--color-gold);font-weight:700;">Donate</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE HEADER
+       ═══════════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="services.html">Services</a>
+        <span>›</span>
+        <span>Hall Reservation</span>
+      </div>
+      <h1>Reserve a Hall</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:var(--space-sm);font-size:1rem;">
+        Complete the form below and our team will contact you within 1–2 business days.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       AVAILABILITY CALENDAR
+       ═══════════════════════════════════════════════
+       SETUP INSTRUCTIONS (Google Calendar + Zapier):
+
+       STEP 1 – Create Google Calendars
+         a. Go to calendar.google.com → Settings → Add Calendar → Create new calendar
+         b. Create one named "MCC Elston Hall" and another "MEC Morton Grove Hall"
+         c. For each: Settings → Share with specific people → Make public (view only)
+         d. Settings → Integrate calendar → copy the "Public URL to this calendar"
+            It looks like: https://calendar.google.com/calendar/embed?src=xxxx%40group.calendar.google.com&ctz=America%2FChicago
+
+       STEP 2 – Paste embed URLs below
+         Replace MCC_GOOGLE_CALENDAR_EMBED_URL and MEC_GOOGLE_CALENDAR_EMBED_URL
+         with your actual URLs. Also append these params to the URL for a clean look:
+           &mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0
+
+       STEP 3 – Set up Zapier auto-blocking (free tier: 100 events/month)
+         a. Go to zapier.com → Create Zap
+         b. Trigger: Formspree → New Submission
+         c. Action: Google Calendar → Create Detailed Event
+            - Title: "PENDING: {{event_name}} ({{event_type}})"
+            - Date: {{event_date}}
+            - Start time: {{start_time}} / End time: {{end_time}}
+            - Calendar: Use a Filter step to route by hall_location:
+              If "Elston" → MCC Elston Hall calendar
+              If "Morton Grove" → MEC Morton Grove Hall calendar
+            - Description: Include contact name, phone, email, guest count
+         d. Admin reviews "PENDING" events in Google Calendar and either
+            confirms (renames event) or declines (deletes event)
+       ═══════════════════════════════════════════════ -->
+  <div class="avail-section">
+    <div class="container" style="max-width:820px;">
+
+      <div class="avail-header">
+        <h2>Check Availability</h2>
+        <p>View the hall calendar before submitting your request. Pending and confirmed reservations are shown.</p>
+      </div>
+
+      <!-- Location tabs -->
+      <div class="avail-tabs" role="tablist">
+        <button class="avail-tab avail-tab--active" data-cal="mcc" role="tab" aria-selected="true" aria-controls="cal-mcc">
+          🕌 MCC Masjid – Elston
+        </button>
+        <button class="avail-tab" data-cal="mec" role="tab" aria-selected="false" aria-controls="cal-mec">
+          🕌 MEC – Morton Grove
+        </button>
+      </div>
+
+      <!-- MCC Calendar Panel -->
+      <div class="avail-panel" id="cal-mcc" role="tabpanel">
+        <!--
+          ADMIN: Remove the setup notice below once you add the real Google Calendar embed URL.
+          Replace MCC_GOOGLE_CALENDAR_EMBED_URL with your actual embed URL.
+        -->
+        <div class="cal-setup-notice" id="cal-mcc-notice">
+          <h4>⚙️ Calendar Setup Required (Admin)</h4>
+          <ol>
+            <li>Create a Google Calendar named <strong>"MCC Elston Hall"</strong> and make it public.</li>
+            <li>Go to Settings → Integrate Calendar → copy the <strong>Public embed URL</strong>.</li>
+            <li>In <code>hall-reservation.html</code>, find <code>MCC_GOOGLE_CALENDAR_EMBED_URL</code> and replace it with that URL.</li>
+            <li>Remove this notice block once done.</li>
+          </ol>
+        </div>
+        <div class="cal-frame">
+          <iframe
+            src="MCC_GOOGLE_CALENDAR_EMBED_URL"
+            title="MCC Masjid Elston Hall Availability"
+            frameborder="0"
+            scrolling="no"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- MEC Calendar Panel -->
+      <div class="avail-panel avail-panel--hidden" id="cal-mec" role="tabpanel">
+        <!--
+          ADMIN: Remove the setup notice below once you add the real Google Calendar embed URL.
+          Replace MEC_GOOGLE_CALENDAR_EMBED_URL with your actual embed URL.
+        -->
+        <div class="cal-setup-notice" id="cal-mec-notice">
+          <h4>⚙️ Calendar Setup Required (Admin)</h4>
+          <ol>
+            <li>Create a Google Calendar named <strong>"MEC Morton Grove Hall"</strong> and make it public.</li>
+            <li>Go to Settings → Integrate Calendar → copy the <strong>Public embed URL</strong>.</li>
+            <li>In <code>hall-reservation.html</code>, find <code>MEC_GOOGLE_CALENDAR_EMBED_URL</code> and replace it with that URL.</li>
+            <li>Remove this notice block once done.</li>
+          </ol>
+        </div>
+        <div class="cal-frame">
+          <iframe
+            src="MEC_GOOGLE_CALENDAR_EMBED_URL"
+            title="MEC Morton Grove Hall Availability"
+            frameborder="0"
+            scrolling="no"
+          ></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       FORM
+       ═══════════════════════════════════════════════ -->
+  <div class="form-page">
+    <div class="container" style="max-width:820px;padding-top:var(--space-2xl);">
+
+      <!-- ─── Success message (shown after submit) ─── -->
+      <div class="form-card success-message" id="successMessage">
+        <div class="success-message__icon">✅</div>
+        <h2>Request Submitted!</h2>
+        <p>
+          Thank you for your hall reservation request. Our team will review your
+          submission and reach out to you within <strong>1–2 business days</strong>
+          to confirm availability and discuss next steps.
+        </p>
+        <a href="index.html" class="btn btn--primary">Return to Homepage</a>
+      </div>
+
+      <!-- ─── The form ─── -->
+      <!--
+        SETUP INSTRUCTIONS – READ BEFORE GOING LIVE
+        1. Go to https://formspree.io and sign up free
+        2. Click "New Form" → enter the recipient email address(es)
+        3. Copy the form endpoint ID (e.g. abcdef12)
+        4. Replace YOUR_FORM_ID below with that ID
+      -->
+      <form
+        id="reservationForm"
+        action="https://formspree.io/f/YOUR_FORM_ID"
+        method="POST"
+        novalidate
+      >
+        <!-- Hidden metadata fields sent in the email -->
+        <input type="hidden" name="_subject" value="Hall Reservation Request – MCC Chicago" />
+        <input type="hidden" name="_next"    value="" /><!-- handled by JS -->
+        <input type="text"   name="_gotcha"  style="display:none" tabindex="-1" autocomplete="off" /><!-- honeypot spam trap -->
+
+        <!-- ── Section 1: Venue ── -->
+        <div class="form-card" style="margin-bottom:var(--space-lg);">
+          <div class="form-section">
+            <div class="form-section__title">
+              <span class="step">1</span> Select a Venue
+            </div>
+
+            <div class="location-selector">
+              <div class="location-option">
+                <input type="radio" name="hall_location" id="loc-mcc" value="MCC Masjid – Elston Ave, Chicago" required />
+                <label class="location-option__label" for="loc-mcc">
+                  <span class="location-option__icon">🕌</span>
+                  <span class="location-option__text">
+                    <strong>MCC Masjid – Elston</strong>
+                    <span>4380 N. Elston Ave, Chicago · Up to 500 guests · (773) 725-9047</span>
+                  </span>
+                  <span class="location-option__radio-ring"></span>
+                </label>
+              </div>
+
+              <div class="location-option">
+                <input type="radio" name="hall_location" id="loc-mec" value="MEC – Morton Grove, IL" required />
+                <label class="location-option__label" for="loc-mec">
+                  <span class="location-option__icon">🕌</span>
+                  <span class="location-option__text">
+                    <strong>MEC – Morton Grove</strong>
+                    <span>8601 Menard Ave, Morton Grove, IL 60053 · Up to 200 guests · (847) 581-9410</span>
+                  </span>
+                  <span class="location-option__radio-ring"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Section 2: Event Details ── -->
+          <div class="form-section">
+            <div class="form-section__title">
+              <span class="step">2</span> Event Details
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="event_type">
+                  Event Type <span class="required">*</span>
+                </label>
+                <select class="form-select" id="event_type" name="event_type" required>
+                  <option value="" disabled selected>Select event type…</option>
+                  <option>Wedding / Nikah Reception</option>
+                  <option>Banquet / Dinner</option>
+                  <option>Seminar / Workshop</option>
+                  <option>Community Gathering</option>
+                  <option>Aqiqah / Baby Shower</option>
+                  <option>Birthday / Celebration</option>
+                  <option>Corporate Event</option>
+                  <option>Fundraiser</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="event_name">Event Name / Title</label>
+                <input class="form-input" type="text" id="event_name" name="event_name" placeholder="e.g. Smith–Ahmed Wedding Reception" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="event_date">
+                  Event Date <span class="required">*</span>
+                </label>
+                <input class="form-input" type="date" id="event_date" name="event_date" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="guest_count">
+                  Expected Guests <span class="required">*</span>
+                </label>
+                <input class="form-input" type="number" id="guest_count" name="expected_guests" min="1" max="600" placeholder="e.g. 150" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="start_time">
+                  Start Time <span class="required">*</span>
+                </label>
+                <input class="form-input" type="time" id="start_time" name="start_time" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="end_time">
+                  End Time <span class="required">*</span>
+                </label>
+                <input class="form-input" type="time" id="end_time" name="end_time" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Section 3: Contact Info ── -->
+          <div class="form-section">
+            <div class="form-section__title">
+              <span class="step">3</span> Your Contact Information
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="first_name">
+                  First Name <span class="required">*</span>
+                </label>
+                <input class="form-input" type="text" id="first_name" name="first_name" placeholder="Ahmed" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="last_name">
+                  Last Name <span class="required">*</span>
+                </label>
+                <input class="form-input" type="text" id="last_name" name="last_name" placeholder="Khan" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">
+                  Email Address <span class="required">*</span>
+                </label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="ahmed@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">
+                  Phone Number <span class="required">*</span>
+                </label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(312) 555-0100" required />
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="organization">Organization / Group Name</label>
+                <input class="form-input" type="text" id="organization" name="organization" placeholder="Leave blank if personal event" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Section 4: Additional Needs ── -->
+          <div class="form-section">
+            <div class="form-section__title">
+              <span class="step">4</span> Additional Requirements
+            </div>
+
+            <div class="form-grid form-grid--2" style="margin-bottom:var(--space-lg);">
+              <div class="form-group">
+                <label class="form-label">Will food be served?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="food_served" value="Yes" /> Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="food_served" value="No" /> No
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="food_served" value="Light refreshments" /> Light refreshments
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Kitchen access needed?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="kitchen_needed" value="Yes" /> Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="kitchen_needed" value="No" /> No
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">AV / Projector equipment needed?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="av_needed" value="Yes" /> Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="av_needed" value="No" /> No
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Prayer space access needed?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="prayer_space" value="Yes" /> Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="prayer_space" value="No" /> No
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="special_requests">
+                Special Requests / Additional Notes
+              </label>
+              <textarea class="form-textarea" id="special_requests" name="special_requests"
+                placeholder="Any special setup needs, accessibility requirements, or other details we should know…"></textarea>
+            </div>
+          </div>
+
+          <!-- ── Section 5: Agreement ── -->
+          <div class="form-section">
+            <div class="form-section__title">
+              <span class="step">5</span> Hall Use Policy
+            </div>
+
+            <div class="policy-box">
+              <h4>Please read before submitting:</h4>
+              <ul>
+                <li>Alcohol and all intoxicants are strictly prohibited on MCC/MEC premises.</li>
+                <li>Music must remain appropriate and comply with Islamic guidelines.</li>
+                <li>The hall must be left clean. A cleaning deposit may be required.</li>
+                <li>Reservation is not confirmed until you receive written confirmation from MCC staff.</li>
+                <li>Cancellations must be made at least 14 days in advance for deposit refund.</li>
+                <li>MCC reserves the right to decline any booking that conflicts with its values.</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <label class="checkbox-option">
+                <input type="checkbox" name="agree_policy" value="Agreed" required id="agree_policy" />
+                <span>I have read and agree to the MCC Hall Use Policy. <span class="required">*</span></span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="agree_alcohol" value="Confirmed" required id="agree_alcohol" />
+                <span>I confirm that no alcohol or prohibited items will be brought onto the premises. <span class="required">*</span></span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="agree_deposit" value="Understood" id="agree_deposit" />
+                <span>I understand a security deposit may be required to confirm the booking.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ── Form footer / submit ── -->
+          <div class="form-footer">
+            <div class="form-footer__note">
+              🔒 Your information is kept private and used only for this reservation.
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+              Submit Reservation Request
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Info sidebar below form -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);margin-top:var(--space-lg);">
+        <div style="background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-lg);">
+          <div style="font-size:1.5rem;margin-bottom:var(--space-sm);">📞</div>
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:var(--space-xs);">Prefer to call?</div>
+          <div style="font-size:0.82rem;color:var(--color-text-muted);margin-bottom:var(--space-sm);">Our staff can assist with availability and pricing.</div>
+          <a href="tel:7737259047" style="font-size:0.875rem;font-weight:600;color:var(--color-primary);">(773) 725-9047</a>
+        </div>
+        <div style="background:#fff;border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-lg);">
+          <div style="font-size:1.5rem;margin-bottom:var(--space-sm);">⏱️</div>
+          <div style="font-weight:700;font-size:0.9rem;margin-bottom:var(--space-xs);">Response Time</div>
+          <div style="font-size:0.82rem;color:var(--color-text-muted);">We aim to respond to all reservation requests within <strong>1–2 business days</strong>. Requests are reviewed in order received.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="services.html#marriage">Marriage Services</a></li>
+            <li><a href="services.html#funeral">Funeral Services</a></li>
+            <li><a href="hall-reservation.html">Hall Reservations</a></li>
+            <li><a href="services.html#counseling">Counseling</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8479667034">MEC: (847) 966-7034</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Calendar tab switching ── */
+    function switchCalTab(loc) {
+      document.querySelectorAll('.avail-tab').forEach(t => {
+        t.classList.toggle('avail-tab--active', t.dataset.cal === loc);
+        t.setAttribute('aria-selected', t.dataset.cal === loc);
+      });
+      document.querySelectorAll('.avail-panel').forEach(p => {
+        p.classList.toggle('avail-panel--hidden', p.id !== 'cal-' + loc);
+      });
+    }
+
+    document.querySelectorAll('.avail-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchCalTab(tab.dataset.cal));
+    });
+
+    /* ── Sync venue radio → calendar tab ── */
+    document.querySelectorAll('[name="hall_location"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const loc = radio.id === 'loc-mcc' ? 'mcc' : 'mec';
+        switchCalTab(loc);
+        document.querySelector('.avail-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ── Pre-select location from URL param ── */
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const loc = params.get('location');
+      if (loc === 'mcc') {
+        document.getElementById('loc-mcc').checked = true;
+        switchCalTab('mcc');
+      }
+      if (loc === 'mec') {
+        document.getElementById('loc-mec').checked = true;
+        switchCalTab('mec');
+      }
+    })();
+
+    /* ── Form validation & submission ── */
+    const form = document.getElementById('reservationForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Basic validation
+      let valid = true;
+      const required = form.querySelectorAll('[required]');
+
+      required.forEach(field => {
+        field.classList.remove('error');
+        const next = field.nextElementSibling;
+        if (next && next.classList.contains('field-error')) next.remove();
+
+        const isRadio = field.type === 'radio';
+        const isCheck = field.type === 'checkbox';
+
+        if (isRadio) {
+          const group = form.querySelectorAll(`[name="${field.name}"]`);
+          const checked = Array.from(group).some(r => r.checked);
+          if (!checked) { valid = false; markError(field, 'Please select an option.'); }
+        } else if (isCheck) {
+          if (!field.checked) { valid = false; markError(field, 'This agreement is required.'); }
+        } else {
+          if (!field.value.trim()) { valid = false; markError(field, 'This field is required.'); }
+        }
+      });
+
+      // Location radio validation
+      const locChecked = form.querySelector('[name="hall_location"]:checked');
+      if (!locChecked) {
+        valid = false;
+        const firstLoc = document.querySelector('.location-selector');
+        if (firstLoc && !firstLoc.querySelector('.field-error')) {
+          const err = document.createElement('p');
+          err.className = 'field-error';
+          err.textContent = 'Please select a venue.';
+          firstLoc.after(err);
+        }
+      }
+
+      if (!valid) {
+        form.querySelector('.error, [required]:invalid, .field-error')
+            ?.closest('.form-section, .form-card')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      // Submit to Formspree
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        const data = new FormData(form);
+        const res  = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          const success = document.getElementById('successMessage');
+          success.style.display = 'block';
+          success.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          const json = await res.json().catch(() => ({}));
+          throw new Error(json.error || 'Submission failed');
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Reservation Request';
+        alert('There was a problem submitting your request. Please call us at (773) 725-9047 or try again.');
+        console.error(err);
+      }
+    });
+
+    function markError(field, msg) {
+      field.classList.add('error');
+      const err = document.createElement('p');
+      err.className = 'field-error';
+      err.textContent = msg;
+      field.parentNode.appendChild(err);
+    }
+  </script>
+</body>
+</html>

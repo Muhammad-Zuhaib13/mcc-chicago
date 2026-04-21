@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikah Services Request – MCC Chicago</title>
+  <meta name="description" content="Request nikah ceremony officiation and marriage services from MCC Chicago. Performed by qualified imams in accordance with Islamic tradition." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .form-page {
+      background: var(--color-bg-soft);
+      min-height: 100vh;
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Mubarak strip */
+    .mubarak-strip {
+      text-align: center;
+      padding: var(--space-lg) 0;
+      margin-bottom: var(--space-xl);
+    }
+
+    .mubarak-strip .arabic {
+      font-size: 1.4rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+      letter-spacing: 0.02em;
+    }
+
+    .mubarak-strip .transliteration {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+
+    .form-card__header {
+      background: linear-gradient(135deg, var(--color-primary), #0f5c2e);
+      padding: var(--space-lg) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .form-card__header .step-badge {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-card__header h3 {
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-card__header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .form-card__body {
+      padding: var(--space-xl) var(--space-2xl);
+    }
+
+    /* Form grid */
+    .form-grid { display: grid; gap: var(--space-md); }
+    .form-grid--2 { grid-template-columns: 1fr 1fr; }
+    .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required { color: #e53e3e; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Radio / checkbox groups */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+      width: 18px; height: 18px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* Divider within card */
+    .form-card__divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: var(--space-xl) 0;
+    }
+
+    .form-card__sub-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Witness card */
+    .witness-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    .witness-block {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+    }
+
+    .witness-block h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Location selector cards */
+    .location-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .location-option { position: relative; }
+
+    .location-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .location-option__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .location-option__label:hover { border-color: var(--color-primary); }
+
+    .location-option input:checked + .location-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.04);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.12);
+    }
+
+    .location-option__text strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .location-option__text span {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .location-option__radio-ring {
+      margin-left: auto;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .location-option input:checked + .location-option__label .location-option__radio-ring {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    .location-option input:checked + .location-option__label .location-option__radio-ring::after {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    /* Policy box */
+    .policy-box {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .policy-box h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--color-dark);
+    }
+
+    .policy-box ul {
+      list-style: disc;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .policy-box ul li {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    /* Submit section */
+    .form-submit-section {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-2xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-submit-section__note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+
+    /* Success card */
+    .success-card {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .success-card__icon { font-size: 3.5rem; margin-bottom: var(--space-lg); }
+
+    .success-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .success-card p {
+      color: var(--color-text-muted);
+      max-width: 500px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    /* Validation */
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error { border-color: #e53e3e; background: #fff5f5; }
+
+    .field-error { font-size: 0.75rem; color: #e53e3e; margin-top: 3px; }
+
+    @media (max-width: 768px) {
+      .form-grid--2    { grid-template-columns: 1fr; }
+      .form-grid--3    { grid-template-columns: 1fr; }
+      .witness-pair    { grid-template-columns: 1fr; }
+      .location-selector { grid-template-columns: 1fr; }
+      .form-card__body { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="prayer-times.html" class="nav-link">Prayer Times</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="services.html#marriage">Marriage Services</a>
+              <a href="services.html#funeral">Funeral Services</a>
+              <a href="hall-reservation.html">Hall Reservations</a>
+              <a href="services.html#counseling">Counseling</a>
+              <a href="services.html#zakat">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events &amp; News</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#" class="btn btn--gold btn--sm">Donate</a></li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Prayer Times</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color:var(--color-gold);font-weight:700;">Donate</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="services.html">Services</a>
+        <span>›</span>
+        <a href="services.html#marriage">Marriage Services</a>
+        <span>›</span>
+        <span>Nikah Request</span>
+      </div>
+      <h1>Nikah Services Request</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:var(--space-sm);font-size:1rem;">
+        May Allah bless your union. Complete the form below and our team will contact you to schedule your nikah ceremony.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORM PAGE -->
+  <div class="form-page">
+    <div class="container" style="max-width:860px;padding-top:var(--space-2xl);">
+
+      <!-- Mubarak strip -->
+      <div class="mubarak-strip">
+        <span class="arabic">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</span>
+        <span class="transliteration">"May Allah bless you both, and may He unite you in goodness." — Du'a for the newlyweds</span>
+      </div>
+
+      <!-- Success card -->
+      <div class="success-card" id="successCard">
+        <div class="success-card__icon">💍</div>
+        <h2>Request Received — Mubarak!</h2>
+        <p>
+          Congratulations and may Allah bless your upcoming nikah. Our team will review your request
+          and reach out within <strong>1–2 business days</strong> to confirm the date and discuss next steps.
+        </p>
+        <a href="services.html" class="btn btn--primary">Return to Services</a>
+      </div>
+
+      <!--
+        SETUP: Replace YOUR_FORM_ID with your Formspree form ID.
+        Set recipient emails to your nikah/marriage services coordinator(s).
+      -->
+      <form id="nikahForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nikah Services Request – MCC Chicago" />
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- ── SECTION 1: Groom Information ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">1</div>
+            <div>
+              <h3>Groom Information</h3>
+              <p>Details about the groom (ʿāqid).</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="groom_first">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="groom_first" name="groom_first" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="groom_last">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="groom_last" name="groom_last" placeholder="Last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="groom_dob">Date of Birth <span class="required">*</span></label>
+                <input class="form-input" type="date" id="groom_dob" name="groom_dob" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="groom_nationality">Nationality / Country of Origin</label>
+                <input class="form-input" type="text" id="groom_nationality" name="groom_nationality" placeholder="e.g. American, Pakistani, Egyptian" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="groom_phone">Phone Number <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="groom_phone" name="groom_phone" placeholder="(312) 555-0100" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="groom_email">Email Address <span class="required">*</span></label>
+                <input class="form-input" type="email" id="groom_email" name="groom_email" placeholder="groom@example.com" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Marital Status <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="groom_marital_status" value="Single (never married)" required />
+                    Single (never married)
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="groom_marital_status" value="Divorced" />
+                    Divorced
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="groom_marital_status" value="Widowed" />
+                    Widowed
+                  </label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Is the groom Muslim? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="groom_muslim" value="Yes" required />
+                    Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="groom_muslim" value="No – converting before nikah" />
+                    No – converting before nikah (Shahada required prior to ceremony)
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: Bride Information ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">2</div>
+            <div>
+              <h3>Bride Information</h3>
+              <p>Details about the bride (maktūba lahā).</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="bride_first">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="bride_first" name="bride_first" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bride_last">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="bride_last" name="bride_last" placeholder="Last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bride_dob">Date of Birth <span class="required">*</span></label>
+                <input class="form-input" type="date" id="bride_dob" name="bride_dob" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bride_nationality">Nationality / Country of Origin</label>
+                <input class="form-input" type="text" id="bride_nationality" name="bride_nationality" placeholder="e.g. American, Moroccan, Syrian" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bride_phone">Phone Number <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="bride_phone" name="bride_phone" placeholder="(312) 555-0200" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bride_email">Email Address <span class="required">*</span></label>
+                <input class="form-input" type="email" id="bride_email" name="bride_email" placeholder="bride@example.com" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Marital Status <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="bride_marital_status" value="Single (never married)" required />
+                    Single (never married)
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="bride_marital_status" value="Divorced" />
+                    Divorced
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="bride_marital_status" value="Widowed" />
+                    Widowed
+                  </label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Is the bride Muslim? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="bride_muslim" value="Yes" required />
+                    Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="bride_muslim" value="No – converting before nikah" />
+                    No – converting before nikah (Shahada required prior to ceremony)
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: Wali (Guardian) ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">3</div>
+            <div>
+              <h3>Wali (Bride's Guardian)</h3>
+              <p>The wali must be present at the nikah ceremony.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="wali_first">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="wali_first" name="wali_first" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wali_last">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="wali_last" name="wali_last" placeholder="Last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wali_relation">Relationship to Bride <span class="required">*</span></label>
+                <select class="form-select" id="wali_relation" name="wali_relation" required>
+                  <option value="">Select relationship</option>
+                  <option>Father</option>
+                  <option>Brother</option>
+                  <option>Uncle (paternal)</option>
+                  <option>Grandfather (paternal)</option>
+                  <option>MCC Imam (if no male relative available)</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="wali_phone">Phone Number <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="wali_phone" name="wali_phone" placeholder="(312) 555-0300" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 4: Witnesses ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">4</div>
+            <div>
+              <h3>Witnesses (Shahidayn)</h3>
+              <p>Two adult Muslim male witnesses are required for the nikah to be valid.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="witness-pair">
+              <div class="witness-block">
+                <h4>👤 Witness 1</h4>
+                <div class="form-grid" style="gap:var(--space-md);">
+                  <div class="form-group">
+                    <label class="form-label" for="w1_name">Full Name <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="w1_name" name="witness1_name" placeholder="Full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w1_phone">Phone Number</label>
+                    <input class="form-input" type="tel" id="w1_phone" name="witness1_phone" placeholder="(312) 555-0401" />
+                  </div>
+                </div>
+              </div>
+              <div class="witness-block">
+                <h4>👤 Witness 2</h4>
+                <div class="form-grid" style="gap:var(--space-md);">
+                  <div class="form-group">
+                    <label class="form-label" for="w2_name">Full Name <span class="required">*</span></label>
+                    <input class="form-input" type="text" id="w2_name" name="witness2_name" placeholder="Full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="w2_phone">Phone Number</label>
+                    <input class="form-input" type="tel" id="w2_phone" name="witness2_phone" placeholder="(312) 555-0402" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="form-hint" style="margin-top:var(--space-md);">If you do not have witnesses, please note this in the Additional Notes section and MCC can assist in arranging witnesses.</p>
+          </div>
+        </div>
+
+        <!-- ── SECTION 5: Ceremony Details ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">5</div>
+            <div>
+              <h3>Ceremony Details</h3>
+              <p>Date, location, and mahr information.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+
+            <div class="form-grid form-grid--2" style="margin-bottom:var(--space-lg);">
+              <div class="form-group">
+                <label class="form-label" for="ceremony_date">Preferred Ceremony Date <span class="required">*</span></label>
+                <input class="form-input" type="date" id="ceremony_date" name="ceremony_date" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ceremony_date_alt">Alternate Date (optional)</label>
+                <input class="form-input" type="date" id="ceremony_date_alt" name="ceremony_date_alt" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ceremony_time">Preferred Time</label>
+                <select class="form-select" id="ceremony_time" name="ceremony_time">
+                  <option value="">Select a time</option>
+                  <option>Morning (before Dhuhr)</option>
+                  <option>After Dhuhr</option>
+                  <option>After Asr</option>
+                  <option>After Maghrib</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="expected_guests">Expected Number of Guests</label>
+                <select class="form-select" id="expected_guests" name="expected_guests">
+                  <option value="">Select estimate</option>
+                  <option>Immediate family only (under 20)</option>
+                  <option>Small (20–50)</option>
+                  <option>Medium (50–150)</option>
+                  <option>Large (150+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:var(--space-lg);">
+              <label class="form-label">Ceremony Location <span class="required">*</span></label>
+              <div class="location-selector">
+                <div class="location-option">
+                  <input type="radio" name="ceremony_location" id="loc-mcc" value="MCC Masjid – Elston Ave, Chicago" required />
+                  <label class="location-option__label" for="loc-mcc">
+                    <span style="font-size:1.6rem;">🕌</span>
+                    <span class="location-option__text">
+                      <strong>MCC Masjid – Elston</strong>
+                      <span>4380 N. Elston Ave, Chicago · (773) 725-9047</span>
+                    </span>
+                    <span class="location-option__radio-ring"></span>
+                  </label>
+                </div>
+                <div class="location-option">
+                  <input type="radio" name="ceremony_location" id="loc-mec" value="MEC – Morton Grove" />
+                  <label class="location-option__label" for="loc-mec">
+                    <span style="font-size:1.6rem;">🕌</span>
+                    <span class="location-option__text">
+                      <strong>MEC – Morton Grove</strong>
+                      <span>8601 Menard Ave, Morton Grove · (847) 581-9410</span>
+                    </span>
+                    <span class="location-option__radio-ring"></span>
+                  </label>
+                </div>
+                <div class="location-option">
+                  <input type="radio" name="ceremony_location" id="loc-offsite" value="Off-site (we will travel)" />
+                  <label class="location-option__label" for="loc-offsite">
+                    <span style="font-size:1.6rem;">📍</span>
+                    <span class="location-option__text">
+                      <strong>Off-site</strong>
+                      <span>Imam travels to your chosen venue</span>
+                    </span>
+                    <span class="location-option__radio-ring"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" id="offsite_address_group" style="display:none;margin-bottom:var(--space-lg);">
+              <label class="form-label" for="offsite_address">Off-site Venue Address</label>
+              <input class="form-input" type="text" id="offsite_address" name="offsite_address" placeholder="Full venue address including city, state, zip" />
+            </div>
+
+            <hr class="form-card__divider" />
+            <div class="form-card__sub-heading">Mahr (Dowry)</div>
+
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="mahr_amount">Mahr Amount / Description <span class="required">*</span></label>
+                <input class="form-input" type="text" id="mahr_amount" name="mahr_amount" placeholder="e.g. $5,000 cash  or  Gold ring  or  Quran" required />
+                <span class="form-hint">The mahr is the bride's right and must be agreed upon by both parties.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mahr Payment Timing</label>
+                <div class="radio-group" style="margin-top:4px;">
+                  <label class="radio-option">
+                    <input type="radio" name="mahr_timing" value="Prompt (paid at ceremony)" />
+                    Prompt (at ceremony)
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="mahr_timing" value="Deferred (agreed upon later)" />
+                    Deferred
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="mahr_timing" value="Partial prompt, partial deferred" />
+                    Partial / Both
+                  </label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECTION 6: Pre-Marital Counseling & Documentation ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">6</div>
+            <div>
+              <h3>Counseling &amp; Documentation</h3>
+              <p>Pre-marital counseling and civil marriage documentation.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+
+            <div class="form-grid" style="margin-bottom:var(--space-lg);">
+              <div class="form-group">
+                <label class="form-label">Would you like pre-marital counseling with an MCC imam? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="counseling" value="Yes" required />
+                    Yes, please schedule
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="counseling" value="No" />
+                    No, not at this time
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="counseling" value="Already completed" />
+                    Already completed
+                  </label>
+                </div>
+                <span class="form-hint">MCC strongly encourages pre-marital counseling for all couples.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Do you have a valid Illinois marriage license? <span class="required">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="marriage_license" value="Yes – will bring to ceremony" required />
+                    Yes – will bring to ceremony
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="marriage_license" value="No – Islamic nikah only" />
+                    No – Islamic nikah only
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="marriage_license" value="Not yet – need guidance" />
+                    Not yet – need guidance
+                  </label>
+                </div>
+                <span class="form-hint">An Illinois marriage license must be obtained from the Cook County Clerk's office before MCC can sign as officiant for a civil ceremony.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECTION 7: MCC Nikah Policy ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">7</div>
+            <div>
+              <h3>MCC Nikah Policy Agreement</h3>
+              <p>Please read and acknowledge the following before submitting.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="policy-box">
+              <h4>Please read before submitting:</h4>
+              <ul>
+                <li>Both parties must be of legal age and enter the nikah freely and without coercion.</li>
+                <li>The wali (guardian) of the bride must be present at the ceremony.</li>
+                <li>Two adult Muslim male witnesses must be present.</li>
+                <li>The mahr must be agreed upon and stated at the ceremony.</li>
+                <li>MCC reserves the right to decline officiating if Islamic requirements are not met.</li>
+                <li>A nikah fee may apply — our team will discuss this with you upon confirmation.</li>
+                <li>Submission of this form does not confirm your date; confirmation will be provided by MCC staff.</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+              <label class="checkbox-option">
+                <input type="checkbox" name="agree_policy" value="Agreed" required id="agree_policy" />
+                <span>I have read and agree to MCC's Nikah Policy. <span class="required">*</span></span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" name="agree_requirements" value="Confirmed" required id="agree_requirements" />
+                <span>I confirm that all Islamic requirements (wali, witnesses, mahr) will be fulfilled at the ceremony. <span class="required">*</span></span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-top:var(--space-lg);">
+              <label class="form-label" for="additional_notes">Additional Notes or Questions</label>
+              <textarea class="form-textarea" id="additional_notes" name="additional_notes" placeholder="Anything else MCC should know — special requests, questions about the process, etc."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-submit-section">
+          <p class="form-submit-section__note">
+            🔒 Your information is kept private and used only to coordinate your nikah ceremony.
+            After submitting, a member of our team will contact you within <strong>1–2 business days</strong> to confirm your date and discuss next steps.
+            For questions, call MCC at <strong>(773) 725-9047</strong> or MEC at <strong>(847) 581-9410</strong>.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
+            <a href="services.html#marriage" style="font-size:0.85rem;color:var(--color-text-muted);text-decoration:none;">← Back to Marriage Services</a>
+            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+              Submit Nikah Request
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="nikah-services.html">Nikah Services</a></li>
+            <li><a href="funeral-services.html">Funeral Services</a></li>
+            <li><a href="hall-reservation.html">Hall Reservations</a></li>
+            <li><a href="services.html#counseling">Counseling</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8475819410">MEC: (847) 581-9410</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Show off-site address field when off-site is selected ── */
+    document.querySelectorAll('[name="ceremony_location"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const group = document.getElementById('offsite_address_group');
+        group.style.display = radio.value === 'Off-site (we will travel)' ? 'flex' : 'none';
+      });
+    });
+
+    /* ── Form validation & submission ── */
+    const form = document.getElementById('nikahForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function markError(el, msg) {
+      el.classList.add('error');
+      const err = document.createElement('p');
+      err.className = 'field-error';
+      err.textContent = msg;
+      el.after(err);
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+
+      let valid = true;
+
+      form.querySelectorAll('input[required], select[required], textarea[required]').forEach(field => {
+        if (field.type === 'radio') {
+          const group = form.querySelectorAll(`[name="${field.name}"]`);
+          const checked = Array.from(group).some(r => r.checked);
+          if (!checked) {
+            valid = false;
+            const container = field.closest('.form-group');
+            if (container && !container.querySelector('.field-error')) {
+              const err = document.createElement('p');
+              err.className = 'field-error';
+              err.textContent = 'Please select an option.';
+              container.appendChild(err);
+            }
+          }
+        } else if (field.type === 'checkbox') {
+          if (!field.checked) {
+            valid = false;
+            const err = document.createElement('p');
+            err.className = 'field-error';
+            err.textContent = 'This agreement is required.';
+            field.closest('.checkbox-option').after(err);
+          }
+        } else {
+          if (!field.value.trim()) {
+            valid = false;
+            markError(field, 'This field is required.');
+          }
+        }
+      });
+
+      if (!valid) {
+        document.querySelector('.error, .field-error')
+          ?.closest('.form-card, .form-group')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          const success = document.getElementById('successCard');
+          success.style.display = 'block';
+          success.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg = json.error || 'Submission failed. Please call MCC at (773) 725-9047.';
+          alert(msg);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Nikah Request';
+        }
+      } catch {
+        alert('Network error. Please call MCC at (773) 725-9047.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Nikah Request';
+      }
+    });
+  </script>
+
+</body>
+</html>

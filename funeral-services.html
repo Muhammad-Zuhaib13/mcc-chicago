@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funeral Services Request – MCC Chicago</title>
+  <meta name="description" content="Request janazah prayer, burial, grave site, and headstone services from MCC Chicago. We are here for you 24/7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .form-page {
+      background: var(--color-bg-soft);
+      min-height: 100vh;
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Urgent call banner */
+    .urgent-banner {
+      background: linear-gradient(135deg, #1a3a2a, #0f2218);
+      border-left: 4px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+
+    .urgent-banner__text {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .urgent-banner__text strong {
+      color: #fff;
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .urgent-banner__actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Inna lillahi strip */
+    .inna-strip {
+      text-align: center;
+      padding: var(--space-lg) 0;
+      margin-bottom: var(--space-xl);
+    }
+
+    .inna-strip .arabic {
+      font-size: 1.4rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+      letter-spacing: 0.02em;
+    }
+
+    .inna-strip .transliteration {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+
+    .form-card__header {
+      background: linear-gradient(135deg, var(--color-primary), #0f5c2e);
+      padding: var(--space-lg) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .form-card__header .step-badge {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-card__header h3 {
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-card__header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .form-card__body {
+      padding: var(--space-xl) var(--space-2xl);
+    }
+
+    /* Cemetery option cards */
+    .cemetery-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .cemetery-option {
+      position: relative;
+    }
+
+    .cemetery-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .cemetery-option__label {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-lg);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 100%;
+    }
+
+    .cemetery-option__label:hover {
+      border-color: var(--color-primary);
+    }
+
+    .cemetery-option input:checked + .cemetery-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.04);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.12);
+    }
+
+    .cemetery-option__name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--color-dark);
+    }
+
+    .cemetery-option__addr {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .cemetery-option__tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(26,107,53,0.1);
+      color: var(--color-primary);
+      margin-top: auto;
+    }
+
+    /* Form grid */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-grid--2 { grid-template-columns: 1fr 1fr; }
+    .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required { color: #e53e3e; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* Radio / checkbox groups */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+      width: 18px; height: 18px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* Service toggle cards */
+    .service-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .service-toggle {
+      position: relative;
+    }
+
+    .service-toggle input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .service-toggle__label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .service-toggle__label:hover {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.02);
+    }
+
+    .service-toggle input:checked + .service-toggle__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.05);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .service-toggle__icon { font-size: 1.6rem; }
+
+    .service-toggle__name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .service-toggle__desc {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    /* Headstone section (conditional) */
+    .headstone-details {
+      display: none;
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--color-border);
+    }
+
+    .headstone-details.visible { display: block; }
+
+    /* Form submit footer */
+    .form-submit-section {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-2xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-submit-section__note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+
+    /* Success state */
+    .success-card {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .success-card__icon { font-size: 3.5rem; margin-bottom: var(--space-lg); }
+
+    .success-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .success-card p {
+      color: var(--color-text-muted);
+      max-width: 500px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    /* Validation */
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: #e53e3e;
+      margin-top: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .cemetery-selector  { grid-template-columns: 1fr; }
+      .form-grid--2       { grid-template-columns: 1fr; }
+      .form-grid--3       { grid-template-columns: 1fr; }
+      .form-card__body    { padding: var(--space-lg); }
+      .urgent-banner      { flex-direction: column; }
+      .urgent-banner__actions { width: 100%; }
+      .urgent-banner__actions .btn { flex: 1; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="prayer-times.html" class="nav-link">Prayer Times</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="services.html#marriage">Marriage Services</a>
+              <a href="services.html#funeral">Funeral Services</a>
+              <a href="hall-reservation.html">Hall Reservations</a>
+              <a href="services.html#counseling">Counseling</a>
+              <a href="services.html#zakat">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events &amp; News</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#" class="btn btn--gold btn--sm">Donate</a></li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Prayer Times</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color:var(--color-gold);font-weight:700;">Donate</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="services.html">Services</a>
+        <span>›</span>
+        <span>Funeral Services</span>
+      </div>
+      <h1>Funeral Services</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:var(--space-sm);font-size:1rem;">
+        We are deeply sorry for your loss. MCC is here to guide and support your family every step of the way.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORM PAGE -->
+  <div class="form-page">
+    <div class="container" style="max-width:860px;padding-top:var(--space-2xl);">
+
+      <!-- Inna lillahi strip -->
+      <div class="inna-strip">
+        <span class="arabic">إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</span>
+        <span class="transliteration">Inna lillahi wa inna ilayhi raji'un — "Indeed, to Allah we belong and to Him we shall return." (Qur'an 2:156)</span>
+      </div>
+
+      <!-- Urgent call banner -->
+      <div class="urgent-banner">
+        <div class="urgent-banner__text">
+          <strong>🕊️ Need immediate assistance?</strong>
+          MCC staff are available around the clock for families in need. For same-day or next-day janazah arrangements, please call us directly — do not rely on this form for urgent situations.
+        </div>
+        <div class="urgent-banner__actions">
+          <a href="tel:7737259047" class="btn btn--gold btn--sm">📞 MCC: (773) 725-9047</a>
+          <a href="tel:8475819410" class="btn btn--outline-white btn--sm">📞 MEC: (847) 581-9410</a>
+        </div>
+      </div>
+
+      <!-- Success card -->
+      <div class="success-card" id="successCard">
+        <div class="success-card__icon">🕊️</div>
+        <h2>Request Received</h2>
+        <p>
+          May Allah grant your loved one Jannatul Firdaus and grant your family patience and comfort during this time.
+          Our team will contact you within the next few hours to coordinate arrangements.
+        </p>
+        <a href="services.html" class="btn btn--primary">Return to Services</a>
+      </div>
+
+      <!--
+        SETUP: Replace YOUR_FORM_ID below with your Formspree form ID.
+        Set recipient emails to your funeral services coordinator(s).
+      -->
+      <form id="funeralForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Funeral Services Request – MCC Chicago" />
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- ── SECTION 1: Deceased Information ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">1</div>
+            <div>
+              <h3>Information About the Deceased</h3>
+              <p>Please provide the following details about your loved one.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2" style="margin-bottom:var(--space-md);">
+              <div class="form-group">
+                <label class="form-label" for="dec_first_name">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="dec_first_name" name="dec_first_name" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dec_last_name">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="dec_last_name" name="dec_last_name" placeholder="Last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dec_gender">Gender <span class="required">*</span></label>
+                <select class="form-select" id="dec_gender" name="dec_gender" required>
+                  <option value="">Select gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dec_age">Age at Time of Passing</label>
+                <input class="form-input" type="number" id="dec_age" name="dec_age" placeholder="e.g. 72" min="0" max="130" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dec_dob">Date of Birth</label>
+                <input class="form-input" type="date" id="dec_dob" name="dec_dob" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dec_dod">Date of Passing <span class="required">*</span></label>
+                <input class="form-input" type="date" id="dec_dod" name="dec_dod" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="dec_location">Current Location of the Deceased <span class="required">*</span></label>
+                <select class="form-select" id="dec_location" name="dec_location" required>
+                  <option value="">Select current location</option>
+                  <option>Hospital</option>
+                  <option>Home</option>
+                  <option>Funeral Home</option>
+                  <option>Medical Examiner / Coroner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="dec_location_detail">Location Name &amp; Address (if known)</label>
+                <input class="form-input" type="text" id="dec_location_detail" name="dec_location_detail" placeholder="e.g. Northwestern Memorial Hospital, 251 E Huron St, Chicago" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: Janazah Prayer ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">2</div>
+            <div>
+              <h3>Janazah Prayer</h3>
+              <p>Coordination of the funeral prayer (Salat al-Janazah).</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid" style="margin-bottom:var(--space-lg);">
+
+              <div class="form-group">
+                <label class="form-label">Janazah Location</label>
+                <input type="hidden" name="janazah_location" value="MCC Masjid – Elston Ave, Chicago" />
+                <p style="font-size:0.875rem;color:var(--color-text);padding:0.7rem 1rem;background:var(--color-bg-soft);border:1.5px solid var(--color-border);border-radius:var(--radius-md);">
+                  🕌 MCC Masjid – Elston Ave, Chicago &nbsp;·&nbsp; 4380 N. Elston Ave, Chicago, IL
+                </p>
+                <span class="form-hint">All janazah prayers are conducted at MCC Masjid – Elston.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="janazah_date">Preferred Date <span class="required">*</span></label>
+                <input class="form-input" type="date" id="janazah_date" name="janazah_date" required />
+                <span class="form-hint">Islamic tradition encourages burial within 24 hours.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="janazah_attendees">Estimated Number of Attendees</label>
+                <select class="form-select" id="janazah_attendees" name="janazah_attendees">
+                  <option value="">Select estimate</option>
+                  <option>Immediate family only (under 20)</option>
+                  <option>Small gathering (20–50)</option>
+                  <option>Medium (50–150)</option>
+                  <option>Large (150–300)</option>
+                  <option>Very large (300+)</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: Grave Site & Burial ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">3</div>
+            <div>
+              <h3>Grave Site &amp; Burial</h3>
+              <p>MCC can assist with purchasing a plot at either of our partner cemeteries.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+
+            <div class="form-group" style="margin-bottom:var(--space-lg);">
+              <label class="form-label">Cemetery Preference <span class="required">*</span></label>
+              <div class="cemetery-selector">
+                <div class="cemetery-option">
+                  <input type="radio" name="cemetery" id="cem-bohemian" value="Bohemian National Cemetery" required />
+                  <label class="cemetery-option__label" for="cem-bohemian">
+                    <span class="cemetery-option__name">⚘ Bohemian National Cemetery</span>
+                    <span class="cemetery-option__addr">5255 N. Pulaski Rd<br>Chicago, IL 60630</span>
+                    <span class="cemetery-option__tag">MCC-coordinated plots available</span>
+                  </label>
+                </div>
+                <div class="cemetery-option">
+                  <input type="radio" name="cemetery" id="cem-rosehill" value="Rosehill Cemetery" />
+                  <label class="cemetery-option__label" for="cem-rosehill">
+                    <span class="cemetery-option__name">⚘ Rosehill Cemetery</span>
+                    <span class="cemetery-option__addr">5800 N. Ravenswood Ave<br>Chicago, IL 60660</span>
+                    <span class="cemetery-option__tag">MCC-coordinated plots available</span>
+                  </label>
+                </div>
+                <div class="cemetery-option">
+                  <input type="radio" name="cemetery" id="cem-other" value="Other / Already have a plot" />
+                  <label class="cemetery-option__label" for="cem-other">
+                    <span class="cemetery-option__name">📍 Other / Already Have a Plot</span>
+                    <span class="cemetery-option__addr">Please provide details in the notes section below.</span>
+                    <span class="cemetery-option__tag">No purchase needed</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="plot_type">Plot Type</label>
+                <select class="form-select" id="plot_type" name="plot_type">
+                  <option value="">Select plot type</option>
+                  <option>Single (individual)</option>
+                  <option>Companion (side by side)</option>
+                  <option>Family plot</option>
+                  <option>Not sure – need guidance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Islamic Burial Orientation</label>
+                <input type="hidden" name="qibla_facing" value="Yes – facing Qibla" />
+                <p style="font-size:0.875rem;color:var(--color-text);padding:0.7rem 1rem;background:var(--color-bg-soft);border:1.5px solid var(--color-border);border-radius:var(--radius-md);">
+                  🧭 Facing Qibla (toward Mecca)
+                </p>
+                <span class="form-hint">All MCC burials are conducted with the deceased facing the Qibla.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECTION 4: Headstone ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">4</div>
+            <div>
+              <h3>Headstone</h3>
+              <p>MCC can assist with ordering and placing an Islamic headstone.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+
+            <div class="form-group" style="margin-bottom:var(--space-lg);">
+              <label class="form-label">Would you like assistance purchasing a headstone? <span class="required">*</span></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="headstone" id="headstone-yes" value="Yes" required />
+                  Yes, please assist
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="headstone" id="headstone-no" value="No" />
+                  No, we will arrange separately
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="headstone" id="headstone-later" value="Decide later" />
+                  Decide later
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional headstone details -->
+            <div class="headstone-details" id="headstoneDetails">
+              <div class="form-grid form-grid--2" style="margin-bottom:var(--space-md);">
+                <div class="form-group">
+                  <label class="form-label" for="hs_name_english">Name in English (for headstone)</label>
+                  <input class="form-input" type="text" id="hs_name_english" name="hs_name_english" placeholder="e.g. Ahmed Hassan Al-Rashid" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hs_name_arabic">Name in Arabic (optional)</label>
+                  <input class="form-input" type="text" id="hs_name_arabic" name="hs_name_arabic" placeholder="أحمد حسن الراشد" dir="rtl" style="text-align:right;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hs_dob">Date of Birth (to inscribe)</label>
+                  <input class="form-input" type="date" id="hs_dob" name="hs_dob" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hs_dod">Date of Passing (to inscribe)</label>
+                  <input class="form-input" type="date" id="hs_dod" name="hs_dod" />
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="hs_inscription">Qur'anic Verse or Inscription (optional)</label>
+                  <input class="form-input" type="text" id="hs_inscription" name="hs_inscription" placeholder="e.g. إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ  or  Beloved father and husband" />
+                  <span class="form-hint">Leave blank to discuss with our team. Default inscription includes Inna lillahi.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hs_material">Headstone Material Preference</label>
+                  <select class="form-select" id="hs_material" name="hs_material">
+                    <option value="">No preference</option>
+                    <option>Granite (standard)</option>
+                    <option>Marble</option>
+                    <option>Simple flat marker</option>
+                    <option>Discuss with MCC team</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hs_shape">Headstone Shape Preference</label>
+                  <select class="form-select" id="hs_shape" name="hs_shape">
+                    <option value="">No preference</option>
+                    <option>Upright tablet</option>
+                    <option>Flat ground marker</option>
+                    <option>Arch-top</option>
+                    <option>Discuss with MCC team</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECTION 5: Additional Services ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">5</div>
+            <div>
+              <h3>Additional Services</h3>
+              <p>Select any additional services you would like MCC to coordinate.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="service-toggles" style="margin-bottom:var(--space-lg);">
+              <div class="service-toggle">
+                <input type="checkbox" id="svc-ghusl" name="services[]" value="Ghusl (ritual washing)" />
+                <label class="service-toggle__label" for="svc-ghusl">
+                  <span class="service-toggle__icon">🤲</span>
+                  <span class="service-toggle__name">Ghusl</span>
+                  <span class="service-toggle__desc">Islamic ritual washing of the deceased</span>
+                </label>
+              </div>
+              <div class="service-toggle">
+                <input type="checkbox" id="svc-kafan" name="services[]" value="Kafan (shrouding)" />
+                <label class="service-toggle__label" for="svc-kafan">
+                  <span class="service-toggle__icon">🕊️</span>
+                  <span class="service-toggle__name">Kafan</span>
+                  <span class="service-toggle__desc">Provision of Islamic burial shroud</span>
+                </label>
+              </div>
+              <div class="service-toggle">
+                <input type="checkbox" id="svc-transport" name="services[]" value="Transportation coordination" />
+                <label class="service-toggle__label" for="svc-transport">
+                  <span class="service-toggle__icon">🚐</span>
+                  <span class="service-toggle__name">Transportation</span>
+                  <span class="service-toggle__desc">Coordination of transport to masjid &amp; cemetery</span>
+                </label>
+              </div>
+              <div class="service-toggle">
+                <input type="checkbox" id="svc-grief" name="services[]" value="Grief counseling referral" />
+                <label class="service-toggle__label" for="svc-grief">
+                  <span class="service-toggle__icon">💚</span>
+                  <span class="service-toggle__name">Grief Support</span>
+                  <span class="service-toggle__desc">Referral to Islamic grief counseling</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="additional_notes">Additional Notes or Special Requests</label>
+              <textarea class="form-textarea" id="additional_notes" name="additional_notes" placeholder="Any other information MCC should know — special circumstances, family wishes, previous arrangements, etc."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 6: Family Contact ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">6</div>
+            <div>
+              <h3>Family Contact Information</h3>
+              <p>Primary contact for coordinating arrangements.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="contact_first">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="contact_first" name="contact_first" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact_last">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="contact_last" name="contact_last" placeholder="Your last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact_relation">Relationship to Deceased <span class="required">*</span></label>
+                <select class="form-select" id="contact_relation" name="contact_relation" required>
+                  <option value="">Select relationship</option>
+                  <option>Spouse</option>
+                  <option>Child (son/daughter)</option>
+                  <option>Parent</option>
+                  <option>Sibling</option>
+                  <option>Extended family member</option>
+                  <option>Family friend</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact_phone">Primary Phone <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="contact_phone" name="contact_phone" placeholder="(312) 555-0100" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact_phone_alt">Alternate Phone</label>
+                <input class="form-input" type="tel" id="contact_phone_alt" name="contact_phone_alt" placeholder="(312) 555-0101" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact_email">Email Address <span class="required">*</span></label>
+                <input class="form-input" type="email" id="contact_email" name="contact_email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="contact_address">Home Address</label>
+                <input class="form-input" type="text" id="contact_address" name="contact_address" placeholder="Street address, city, state, zip" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-submit-section">
+          <p class="form-submit-section__note">
+            🔒 Your information is kept strictly private and used solely to coordinate funeral arrangements.
+            After submitting, a member of our team will contact you as soon as possible — typically within a few hours.
+            For urgent needs, please call MCC directly at <strong>(773) 725-9047</strong>.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);">
+            <a href="services.html#funeral" style="font-size:0.85rem;color:var(--color-text-muted);text-decoration:none;">← Back to Services</a>
+            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+              Submit Funeral Services Request
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="services.html#marriage">Marriage Services</a></li>
+            <li><a href="funeral-services.html">Funeral Services</a></li>
+            <li><a href="hall-reservation.html">Hall Reservations</a></li>
+            <li><a href="services.html#counseling">Counseling</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8475819410">MEC: (847) 581-9410</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Headstone conditional reveal ── */
+    document.querySelectorAll('[name="headstone"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const details = document.getElementById('headstoneDetails');
+        details.classList.toggle('visible', radio.value === 'Yes');
+      });
+    });
+
+    /* ── Form validation & submission ── */
+    const form = document.getElementById('funeralForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function markError(el, msg) {
+      el.classList.add('error');
+      const err = document.createElement('p');
+      err.className = 'field-error';
+      err.textContent = msg;
+      el.after(err);
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Clear previous errors
+      form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+
+      let valid = true;
+
+      // Validate required text/select/email/tel/date inputs
+      form.querySelectorAll('input[required], select[required], textarea[required]').forEach(field => {
+        if (field.type === 'radio') {
+          const group = form.querySelectorAll(`[name="${field.name}"]`);
+          const checked = Array.from(group).some(r => r.checked);
+          if (!checked) {
+            valid = false;
+            const container = field.closest('.form-group') || field.closest('.radio-group');
+            if (container && !container.querySelector('.field-error')) {
+              const err = document.createElement('p');
+              err.className = 'field-error';
+              err.textContent = 'Please select an option.';
+              container.appendChild(err);
+            }
+          }
+        } else {
+          if (!field.value.trim()) {
+            valid = false;
+            markError(field, 'This field is required.');
+          }
+        }
+      });
+
+      // Validate cemetery radio (required but not using required attr on radio)
+      const cemChecked = form.querySelector('[name="cemetery"]:checked');
+      if (!cemChecked) {
+        valid = false;
+        const cemSel = document.querySelector('.cemetery-selector');
+        if (cemSel && !cemSel.nextElementSibling?.classList.contains('field-error')) {
+          const err = document.createElement('p');
+          err.className = 'field-error';
+          err.textContent = 'Please select a cemetery preference.';
+          cemSel.after(err);
+        }
+      }
+
+      if (!valid) {
+        document.querySelector('.error, .field-error')
+          ?.closest('.form-card, .form-group')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          const success = document.getElementById('successCard');
+          success.style.display = 'block';
+          success.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg = json.error || 'Submission failed. Please call us directly at (773) 725-9047.';
+          alert(msg);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Funeral Services Request';
+        }
+      } catch {
+        alert('Network error. Please call us directly at (773) 725-9047.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Funeral Services Request';
+      }
+    });
+  </script>
+
+</body>
+</html>

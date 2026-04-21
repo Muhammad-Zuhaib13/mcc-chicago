@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:mccchicago.org)",
+      "Bash(curl:*)",
+      "Bash(pkill -f mcc-server.rb)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(kill 86781 86912)",
+      "Bash(ruby /tmp/mcc-server.rb)",
+      "Bash(ln -sfn \"/Users/asrar/Desktop/MCC Website\" /tmp/mccsite)",
+      "Bash(cp \"/Users/asrar/Desktop/MCC Website/\"*.html /tmp/mccsite/)",
+      "Bash(cp \"/Users/asrar/Desktop/MCC Website/images/\"* /tmp/mccsite/images/)",
+      "Bash(cat)",
+      "Bash(rm -rf /tmp/mccsite)",
+      "Bash(mkdir -p /tmp/mccsite/css /tmp/mccsite/js /tmp/mccsite/images)",
+      "Bash(cp \"/Users/asrar/Desktop/MCC Website/css/styles.css\" /tmp/mccsite/css/)",
+      "Bash(/usr/bin/curl -s -o /dev/null -w \"/ → %{http_code}\\\\n\" http://localhost:3000/)",
+      "Bash(/usr/bin/curl -s -o /dev/null -w \"/prayer-times.html → %{http_code}\\\\n\" http://localhost:3000/prayer-times.html)",
+      "Bash(/usr/bin/curl -s -o /dev/null -w \"/services.html → %{http_code}\\\\n\" http://localhost:3000/services.html)"
+    ]
+  }
+}

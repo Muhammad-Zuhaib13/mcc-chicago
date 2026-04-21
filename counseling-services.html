@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counseling Services Request – MCC Chicago</title>
+  <meta name="description" content="Request a confidential counseling appointment at MCC Chicago. Culturally sensitive, Islamically grounded support for individuals, couples, and families." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .form-page {
+      background: var(--color-bg-soft);
+      min-height: 100vh;
+      padding-bottom: var(--space-3xl);
+    }
+
+    /* Confidentiality banner */
+    .confidential-banner {
+      background: linear-gradient(135deg, #1a3a2a, #0f2218);
+      border-left: 4px solid var(--color-gold);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .confidential-banner__icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+    .confidential-banner__text {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .confidential-banner__text strong { color: #fff; }
+
+    /* Form card */
+    .form-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+
+    .form-card__header {
+      background: linear-gradient(135deg, var(--color-primary), #0f5c2e);
+      padding: var(--space-lg) var(--space-2xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .form-card__header .step-badge {
+      width: 32px; height: 32px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .form-card__header h3 {
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-card__header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .form-card__body {
+      padding: var(--space-xl) var(--space-2xl);
+    }
+
+    /* Service type cards */
+    .service-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .service-type-option { position: relative; }
+
+    .service-type-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .service-type-option__label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 100%;
+    }
+
+    .service-type-option__label:hover {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.02);
+    }
+
+    .service-type-option input:checked + .service-type-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.05);
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .service-type-option__icon { font-size: 1.6rem; }
+    .service-type-option__name { font-size: 0.82rem; font-weight: 700; color: var(--color-dark); }
+    .service-type-option__desc { font-size: 0.72rem; color: var(--color-text-muted); line-height: 1.4; }
+
+    /* Form grid */
+    .form-grid { display: grid; gap: var(--space-md); }
+    .form-grid--2 { grid-template-columns: 1fr 1fr; }
+    .form-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: 0.01em;
+    }
+
+    .form-label .required { color: #e53e3e; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg-soft);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26,107,53,0.1);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a7060' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .form-hint { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 2px; }
+
+    /* Radio / checkbox groups */
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .radio-option, .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--color-text);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+      width: 18px; height: 18px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    /* Concern checkboxes */
+    .concern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .concern-option { position: relative; }
+
+    .concern-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .concern-option__label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.6rem 0.9rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--color-text);
+      transition: all 0.18s ease;
+    }
+
+    .concern-option__label:hover {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.02);
+    }
+
+    .concern-option input:checked + .concern-option__label {
+      border-color: var(--color-primary);
+      background: rgba(26,107,53,0.06);
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .concern-option__label::before {
+      content: '';
+      width: 16px; height: 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 4px;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .concern-option input:checked + .concern-option__label::before {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M2 6l3 3 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Availability time slots */
+    .timeslot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .timeslot-option { position: relative; }
+
+    .timeslot-option input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .timeslot-option__label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .timeslot-option__label:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    .timeslot-option input:checked + .timeslot-option__label {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Submit section */
+    .form-submit-section {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-2xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-submit-section__note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+    }
+
+    /* Success card */
+    .success-card {
+      display: none;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .success-card__icon { font-size: 3.5rem; margin-bottom: var(--space-lg); }
+
+    .success-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .success-card p {
+      color: var(--color-text-muted);
+      max-width: 500px;
+      margin: 0 auto var(--space-xl);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    /* Validation */
+    .form-input.error, .form-select.error, .form-textarea.error {
+      border-color: #e53e3e;
+      background: #fff5f5;
+    }
+
+    .field-error { font-size: 0.75rem; color: #e53e3e; margin-top: 3px; }
+
+    @media (max-width: 768px) {
+      .form-grid--2  { grid-template-columns: 1fr; }
+      .form-grid--3  { grid-template-columns: 1fr; }
+      .form-card__body { padding: var(--space-lg); }
+      .concern-grid  { grid-template-columns: 1fr 1fr; }
+      .timeslot-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="prayer-times.html" class="nav-link">Prayer Times</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link active">Services ▾</a>
+            <div class="dropdown">
+              <a href="services.html#marriage">Marriage Services</a>
+              <a href="services.html#funeral">Funeral Services</a>
+              <a href="hall-reservation.html">Hall Reservations</a>
+              <a href="services.html#counseling">Counseling</a>
+              <a href="services.html#zakat">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events &amp; News</a></li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#" class="btn btn--gold btn--sm">Donate</a></li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Prayer Times</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color:var(--color-gold);font-weight:700;">Donate</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <a href="services.html">Services</a>
+        <span>›</span>
+        <span>Counseling Services</span>
+      </div>
+      <h1>Counseling Services</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:var(--space-sm);font-size:1rem;">
+        Confidential, culturally sensitive support grounded in Islamic values. You are not alone.
+      </p>
+    </div>
+  </div>
+
+  <!-- FORM PAGE -->
+  <div class="form-page">
+    <div class="container" style="max-width:860px;padding-top:var(--space-2xl);">
+
+      <!-- Confidentiality notice -->
+      <div class="confidential-banner">
+        <div class="confidential-banner__icon">🔒</div>
+        <div class="confidential-banner__text">
+          <strong>Your privacy is protected.</strong>
+          All information shared in this form and in counseling sessions is strictly confidential.
+          MCC counselors follow professional ethical guidelines. Information is never shared without your written consent,
+          except as required by law (imminent harm to self or others).
+        </div>
+      </div>
+
+      <!-- Success card -->
+      <div class="success-card" id="successCard">
+        <div class="success-card__icon">💚</div>
+        <h2>Request Received</h2>
+        <p>
+          Thank you for reaching out. It takes courage, and we are honored to support you.
+          A member of our counseling team will contact you within <strong>1–2 business days</strong>
+          to schedule your appointment.
+        </p>
+        <a href="services.html" class="btn btn--primary">Return to Services</a>
+      </div>
+
+      <!--
+        SETUP: Replace YOUR_FORM_ID with your Formspree form ID.
+        Set recipient to your counseling coordinator's email.
+      -->
+      <form id="counselingForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Counseling Services Request – MCC Chicago" />
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <!-- ── SECTION 1: Type of Counseling ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">1</div>
+            <div>
+              <h3>Type of Counseling</h3>
+              <p>Select the type of support you are seeking.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="service-type-grid" style="margin-bottom:var(--space-md);">
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-individual" value="Individual counseling" required />
+                <label class="service-type-option__label" for="type-individual">
+                  <span class="service-type-option__icon">🧍</span>
+                  <span class="service-type-option__name">Individual</span>
+                  <span class="service-type-option__desc">One-on-one personal support</span>
+                </label>
+              </div>
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-couples" value="Marriage / couples counseling" />
+                <label class="service-type-option__label" for="type-couples">
+                  <span class="service-type-option__icon">💑</span>
+                  <span class="service-type-option__name">Marriage / Couples</span>
+                  <span class="service-type-option__desc">Support for partners together</span>
+                </label>
+              </div>
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-family" value="Family counseling" />
+                <label class="service-type-option__label" for="type-family">
+                  <span class="service-type-option__icon">👨‍👩‍👧‍👦</span>
+                  <span class="service-type-option__name">Family</span>
+                  <span class="service-type-option__desc">Family conflict and dynamics</span>
+                </label>
+              </div>
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-youth" value="Teen / youth counseling" />
+                <label class="service-type-option__label" for="type-youth">
+                  <span class="service-type-option__icon">🧒</span>
+                  <span class="service-type-option__name">Teen / Youth</span>
+                  <span class="service-type-option__desc">Support for teens ages 12–17</span>
+                </label>
+              </div>
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-grief" value="Grief and trauma support" />
+                <label class="service-type-option__label" for="type-grief">
+                  <span class="service-type-option__icon">🕊️</span>
+                  <span class="service-type-option__name">Grief &amp; Trauma</span>
+                  <span class="service-type-option__desc">Loss, bereavement, trauma</span>
+                </label>
+              </div>
+              <div class="service-type-option">
+                <input type="radio" name="counseling_type" id="type-premarital" value="Pre-marital counseling" />
+                <label class="service-type-option__label" for="type-premarital">
+                  <span class="service-type-option__icon">💍</span>
+                  <span class="service-type-option__name">Pre-Marital</span>
+                  <span class="service-type-option__desc">Preparation for marriage</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 2: Areas of Concern ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">2</div>
+            <div>
+              <h3>Areas of Concern</h3>
+              <p>Select all that apply. This helps us match you with the right counselor.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="concern-grid">
+              <div class="concern-option">
+                <input type="checkbox" id="c-anxiety" name="concerns[]" value="Anxiety / stress" />
+                <label class="concern-option__label" for="c-anxiety">Anxiety / Stress</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-depression" name="concerns[]" value="Depression / low mood" />
+                <label class="concern-option__label" for="c-depression">Depression / Low Mood</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-marriage" name="concerns[]" value="Marital conflict" />
+                <label class="concern-option__label" for="c-marriage">Marital Conflict</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-divorce" name="concerns[]" value="Divorce / separation" />
+                <label class="concern-option__label" for="c-divorce">Divorce / Separation</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-parenting" name="concerns[]" value="Parenting challenges" />
+                <label class="concern-option__label" for="c-parenting">Parenting Challenges</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-grief" name="concerns[]" value="Grief / loss" />
+                <label class="concern-option__label" for="c-grief">Grief / Loss</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-trauma" name="concerns[]" value="Trauma / PTSD" />
+                <label class="concern-option__label" for="c-trauma">Trauma / PTSD</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-identity" name="concerns[]" value="Identity / faith struggles" />
+                <label class="concern-option__label" for="c-identity">Identity / Faith Struggles</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-family" name="concerns[]" value="Family conflict" />
+                <label class="concern-option__label" for="c-family">Family Conflict</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-domestic" name="concerns[]" value="Domestic concerns" />
+                <label class="concern-option__label" for="c-domestic">Domestic Concerns</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-substance" name="concerns[]" value="Substance use" />
+                <label class="concern-option__label" for="c-substance">Substance Use</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-youth" name="concerns[]" value="Youth / teen issues" />
+                <label class="concern-option__label" for="c-youth">Youth / Teen Issues</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-work" name="concerns[]" value="Work / life stress" />
+                <label class="concern-option__label" for="c-work">Work / Life Stress</label>
+              </div>
+              <div class="concern-option">
+                <input type="checkbox" id="c-other" name="concerns[]" value="Other (described in notes)" />
+                <label class="concern-option__label" for="c-other">Other</label>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:var(--space-lg);">
+              <label class="form-label">Urgency Level <span class="required">*</span></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="urgency" value="Routine – within 2 weeks is fine" required />
+                  Routine (within 2 weeks)
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="urgency" value="Soon – within the next few days" />
+                  Soon (within a few days)
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="urgency" value="Urgent – need to speak with someone as soon as possible" />
+                  Urgent (as soon as possible)
+                </label>
+              </div>
+              <span class="form-hint">If you are in crisis or immediate danger, please call 988 (Suicide &amp; Crisis Lifeline) or 911.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SECTION 3: Appointment Preferences ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">3</div>
+            <div>
+              <h3>Appointment Preferences</h3>
+              <p>Let us know when and how you'd like to meet.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+
+            <div class="form-grid form-grid--2" style="margin-bottom:var(--space-lg);">
+              <div class="form-group">
+                <label class="form-label">Session Format <span class="required">*</span></label>
+                <div class="radio-group" style="flex-direction:column;gap:var(--space-sm);">
+                  <label class="radio-option">
+                    <input type="radio" name="session_format" value="In-person at MCC (Elston)" required />
+                    In-person – MCC Elston
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="session_format" value="In-person at MEC (Morton Grove)" />
+                    In-person – MEC Morton Grove
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="session_format" value="Video / phone (remote)" />
+                    Video / Phone (remote)
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="session_format" value="No preference" />
+                    No preference
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Preferred Language</label>
+                <select class="form-select" name="preferred_language">
+                  <option value="">No preference / English</option>
+                  <option>English</option>
+                  <option>Arabic</option>
+                  <option>Urdu</option>
+                  <option>Hindi</option>
+                  <option>Gujarati</option>
+                  <option>Somali</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:var(--space-lg);">
+              <label class="form-label">Preferred Days <span class="required">*</span></label>
+              <div class="timeslot-grid">
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-mon" name="preferred_days[]" value="Monday" required />
+                  <label class="timeslot-option__label" for="day-mon">Monday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-tue" name="preferred_days[]" value="Tuesday" />
+                  <label class="timeslot-option__label" for="day-tue">Tuesday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-wed" name="preferred_days[]" value="Wednesday" />
+                  <label class="timeslot-option__label" for="day-wed">Wednesday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-thu" name="preferred_days[]" value="Thursday" />
+                  <label class="timeslot-option__label" for="day-thu">Thursday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-fri" name="preferred_days[]" value="Friday" />
+                  <label class="timeslot-option__label" for="day-fri">Friday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-sat" name="preferred_days[]" value="Saturday" />
+                  <label class="timeslot-option__label" for="day-sat">Saturday</label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="day-sun" name="preferred_days[]" value="Sunday" />
+                  <label class="timeslot-option__label" for="day-sun">Sunday</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Preferred Time of Day</label>
+              <div class="timeslot-grid">
+                <div class="timeslot-option">
+                  <input type="checkbox" id="time-morning" name="preferred_times[]" value="Morning (9am–12pm)" />
+                  <label class="timeslot-option__label" for="time-morning">Morning<br><span style="font-size:0.7rem;opacity:0.8;">9am–12pm</span></label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="time-afternoon" name="preferred_times[]" value="Afternoon (12pm–4pm)" />
+                  <label class="timeslot-option__label" for="time-afternoon">Afternoon<br><span style="font-size:0.7rem;opacity:0.8;">12pm–4pm</span></label>
+                </div>
+                <div class="timeslot-option">
+                  <input type="checkbox" id="time-evening" name="preferred_times[]" value="Evening (4pm–8pm)" />
+                  <label class="timeslot-option__label" for="time-evening">Evening<br><span style="font-size:0.7rem;opacity:0.8;">4pm–8pm</span></label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── SECTION 4: Your Information ── -->
+        <div class="form-card">
+          <div class="form-card__header">
+            <div class="step-badge">4</div>
+            <div>
+              <h3>Your Information</h3>
+              <p>Used only to schedule your appointment. Never shared without your consent.</p>
+            </div>
+          </div>
+          <div class="form-card__body">
+            <div class="form-grid form-grid--2">
+              <div class="form-group">
+                <label class="form-label" for="first_name">First Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="first_name" name="first_name" placeholder="Your first name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last_name">Last Name <span class="required">*</span></label>
+                <input class="form-input" type="text" id="last_name" name="last_name" placeholder="Your last name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="age_range">Age Range</label>
+                <select class="form-select" id="age_range" name="age_range">
+                  <option value="">Prefer not to say</option>
+                  <option>Under 18</option>
+                  <option>18–24</option>
+                  <option>25–34</option>
+                  <option>35–44</option>
+                  <option>45–54</option>
+                  <option>55–64</option>
+                  <option>65+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gender">Gender</label>
+                <select class="form-select" id="gender" name="gender">
+                  <option value="">Prefer not to say</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+                <span class="form-hint">Used to help match you with an appropriately assigned counselor.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="(312) 555-0100" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Contact Method</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="contact_method" value="Phone call" />
+                    Phone call
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="contact_method" value="Text message" />
+                    Text message
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="contact_method" value="Email" />
+                    Email
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Have you received counseling at MCC before?</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="returning_client" value="Yes" />
+                    Yes
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="returning_client" value="No – first time" />
+                    No – first time
+                  </label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="additional_notes">Additional Information (optional)</label>
+                <textarea class="form-textarea" id="additional_notes" name="additional_notes" placeholder="Anything else you'd like the counseling team to know before your appointment. You may also share here if you selected 'Other' as an area of concern."></textarea>
+                <span class="form-hint">You are not required to share anything in detail here — you can share more in your session.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="form-submit-section">
+          <p class="form-submit-section__note">
+            🔒 All information is strictly confidential and protected. After submitting, a member of our counseling team will contact you within <strong>1–2 business days</strong> to schedule your appointment. For urgent support, call MCC at <strong>(773) 725-9047</strong> or MEC at <strong>(847) 581-9410</strong>.
+          </p>
+          <p class="form-submit-section__note" style="margin-bottom:0;padding-top:var(--space-sm);border-top:1px solid var(--color-border);">
+            ⚠️ If you are experiencing a mental health crisis or thoughts of self-harm, please call <strong>988</strong> (Suicide &amp; Crisis Lifeline) or go to your nearest emergency room immediately.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md);margin-top:var(--space-lg);">
+            <a href="services.html#counseling" style="font-size:0.85rem;color:var(--color-text-muted);text-decoration:none;">← Back to Services</a>
+            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">
+              Request Counseling Appointment
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="nikah-services.html">Nikah Services</a></li>
+            <li><a href="funeral-services.html">Funeral Services</a></li>
+            <li><a href="hall-reservation.html">Hall Reservations</a></li>
+            <li><a href="counseling-services.html">Counseling</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8475819410">MEC: (847) 581-9410</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ── Require at least one day selected ── */
+    function atLeastOneDayChecked() {
+      return Array.from(document.querySelectorAll('[name="preferred_days[]"]')).some(cb => cb.checked);
+    }
+
+    /* ── Form validation & submission ── */
+    const form = document.getElementById('counselingForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function markError(el, msg) {
+      el.classList.add('error');
+      const err = document.createElement('p');
+      err.className = 'field-error';
+      err.textContent = msg;
+      el.after(err);
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+
+      let valid = true;
+
+      // Validate required radio groups and text fields
+      form.querySelectorAll('input[required], select[required]').forEach(field => {
+        if (field.type === 'radio') {
+          const group = form.querySelectorAll(`[name="${field.name}"]`);
+          const checked = Array.from(group).some(r => r.checked);
+          if (!checked) {
+            valid = false;
+            const container = field.closest('.form-group');
+            if (container && !container.querySelector('.field-error')) {
+              const err = document.createElement('p');
+              err.className = 'field-error';
+              err.textContent = 'Please select an option.';
+              container.appendChild(err);
+            }
+          }
+        } else {
+          if (!field.value.trim()) {
+            valid = false;
+            markError(field, 'This field is required.');
+          }
+        }
+      });
+
+      // Validate counseling type radio
+      const typeChecked = form.querySelector('[name="counseling_type"]:checked');
+      if (!typeChecked) {
+        valid = false;
+        const grid = document.querySelector('.service-type-grid');
+        if (grid && !grid.nextElementSibling?.classList.contains('field-error')) {
+          const err = document.createElement('p');
+          err.className = 'field-error';
+          err.textContent = 'Please select a counseling type.';
+          grid.after(err);
+        }
+      }
+
+      // Validate at least one day selected
+      if (!atLeastOneDayChecked()) {
+        valid = false;
+        const dayGrid = document.querySelector('.timeslot-grid');
+        if (dayGrid && !dayGrid.nextElementSibling?.classList.contains('field-error')) {
+          const err = document.createElement('p');
+          err.className = 'field-error';
+          err.textContent = 'Please select at least one preferred day.';
+          dayGrid.after(err);
+        }
+      }
+
+      if (!valid) {
+        document.querySelector('.error, .field-error')
+          ?.closest('.form-card, .form-group')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          const success = document.getElementById('successCard');
+          success.style.display = 'block';
+          success.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg = json.error || 'Submission failed. Please call MCC at (773) 725-9047.';
+          alert(msg);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Request Counseling Appointment';
+        }
+      } catch {
+        alert('Network error. Please call MCC at (773) 725-9047.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Counseling Appointment';
+      }
+    });
+  </script>
+
+</body>
+</html>

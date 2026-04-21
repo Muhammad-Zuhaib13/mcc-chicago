@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<title>Page not found &#8211; Muslim Community Center</title>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//js.stripe.com' />
+<link rel="alternate" type="application/rss+xml" title="Muslim Community Center &raquo; Feed" href="https://mccchicago.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Muslim Community Center &raquo; Comments Feed" href="https://mccchicago.org/comments/feed/" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v9.5.3 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script src="//www.googletagmanager.com/gtag/js?id=G-N8C39Y18KD"  data-cfasync="false" data-wpfc-render="false" async></script>
+			<script data-cfasync="false" data-wpfc-render="false">
+				var mi_version = '9.5.3';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/mccchicago.org\/wp-content\/uploads\/2016\/05\/logo.png\/"};
+				if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
+				} else {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
+				}
+
+								var disableStrs = [
+										'ga-disable-G-N8C39Y18KD',
+									];
+
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+						} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+					if ( MonsterInsightsLocations.page_location ) {
+						__gtagTracker('set', MonsterInsightsLocations);
+					}
+										__gtagTracker('config', 'G-N8C39Y18KD', {"forceSSL":"true","page_path":'\/404.html?page=' + document.location.pathname + document.location.search + '&from=' + document.referrer} );
+															window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+									'referrer' : 'page_referrer',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+				<!-- / Google Analytics by MonsterInsights -->
+		<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/mccchicago.org\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.3"}};
+/*! This file is auto-generated */
+!function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<link rel='stylesheet' id='sgdg_block-css' href='https://mccchicago.org/wp-content/plugins/skaut-google-drive-gallery/frontend/css/block.min.css?ver=1729788594' media='all' />
+<link rel='stylesheet' id='mec-select2-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.min.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-font-icons-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/css/iconfonts.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-frontend-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/css/frontend.min.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-tooltip-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-tooltip-shadow-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltipster-sideTip-shadow.min.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='featherlight-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-lity-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mec-general-calendar-style-css' href='https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/css/mec-general-calendar.css?ver=7.22.0' media='all' />
+<link rel='stylesheet' id='mp-theme-css' href='https://mccchicago.org/wp-content/plugins/memberpress/css/ui/theme.css?ver=1.12.2' media='all' />
+<link rel='stylesheet' id='premium-addons-css' href='https://mccchicago.org/wp-content/plugins/premium-addons-for-elementor/assets/frontend/min-css/premium-addons.min.css?ver=4.11.9' media='all' />
+<link rel='stylesheet' id='premium-pro-css' href='https://mccchicago.org/wp-content/plugins/premium-addons-pro/assets/frontend/min-css/premium-addons.min.css?ver=2.9.33' media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://mccchicago.org/wp-includes/css/dist/block-library/style.min.css?ver=6.8.3' media='all' />
+<style id='pdfemb-pdf-embedder-viewer-style-inline-css'>
+.wp-block-pdfemb-pdf-embedder-viewer{max-width:none}
+
+</style>
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){text-decoration: underline;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;line-height: inherit;padding: calc(0.667em + 2px) calc(1.333em + 2px);text-decoration: none;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='jamaat-timings-style-css' href='https://mccchicago.org/wp-content/plugins/jamaat-timings/assets/css/jt-style.css?ver=1772261136' media='all' />
+<link rel='stylesheet' id='mec-virtual-style-css' href='https://mccchicago.org/wp-content/plugins/mec-virtual-events/assets/mec-virtual.css?ver=6.8.3' media='all' />
+<link rel='stylesheet' id='simple-restrict-css' href='https://mccchicago.org/wp-content/plugins/simple-restrict/public/css/simple-restrict-public.css?ver=1.2.8' media='all' />
+<link rel='stylesheet' id='gravityview-featured-entries-css' href='https://mccchicago.org/wp-content/plugins/gravityview-featured-entries/assets/css/featured-entries.css?ver=2.0.9' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://mccchicago.org/wp-content/themes/hello-elementor/style.min.css?ver=3.4.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://mccchicago.org/wp-content/themes/hello-elementor/theme.min.css?ver=3.4.2' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://mccchicago.org/wp-content/themes/hello-elementor/header-footer.min.css?ver=3.4.2' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.29.0' media='all' />
+<style id='elementor-frontend-inline-css'>
+@-webkit-keyframes ha_fadeIn{0%{opacity:0}to{opacity:1}}@keyframes ha_fadeIn{0%{opacity:0}to{opacity:1}}@-webkit-keyframes ha_zoomIn{0%{opacity:0;-webkit-transform:scale3d(.3,.3,.3);transform:scale3d(.3,.3,.3)}50%{opacity:1}}@keyframes ha_zoomIn{0%{opacity:0;-webkit-transform:scale3d(.3,.3,.3);transform:scale3d(.3,.3,.3)}50%{opacity:1}}@-webkit-keyframes ha_rollIn{0%{opacity:0;-webkit-transform:translate3d(-100%,0,0) rotate3d(0,0,1,-120deg);transform:translate3d(-100%,0,0) rotate3d(0,0,1,-120deg)}to{opacity:1}}@keyframes ha_rollIn{0%{opacity:0;-webkit-transform:translate3d(-100%,0,0) rotate3d(0,0,1,-120deg);transform:translate3d(-100%,0,0) rotate3d(0,0,1,-120deg)}to{opacity:1}}@-webkit-keyframes ha_bounce{0%,20%,53%,to{-webkit-animation-timing-function:cubic-bezier(.215,.61,.355,1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}40%,43%{-webkit-transform:translate3d(0,-30px,0) scaleY(1.1);transform:translate3d(0,-30px,0) scaleY(1.1);-webkit-animation-timing-function:cubic-bezier(.755,.05,.855,.06);animation-timing-function:cubic-bezier(.755,.05,.855,.06)}70%{-webkit-transform:translate3d(0,-15px,0) scaleY(1.05);transform:translate3d(0,-15px,0) scaleY(1.05);-webkit-animation-timing-function:cubic-bezier(.755,.05,.855,.06);animation-timing-function:cubic-bezier(.755,.05,.855,.06)}80%{-webkit-transition-timing-function:cubic-bezier(.215,.61,.355,1);transition-timing-function:cubic-bezier(.215,.61,.355,1);-webkit-transform:translate3d(0,0,0) scaleY(.95);transform:translate3d(0,0,0) scaleY(.95)}90%{-webkit-transform:translate3d(0,-4px,0) scaleY(1.02);transform:translate3d(0,-4px,0) scaleY(1.02)}}@keyframes ha_bounce{0%,20%,53%,to{-webkit-animation-timing-function:cubic-bezier(.215,.61,.355,1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}40%,43%{-webkit-transform:translate3d(0,-30px,0) scaleY(1.1);transform:translate3d(0,-30px,0) scaleY(1.1);-webkit-animation-timing-function:cubic-bezier(.755,.05,.855,.06);animation-timing-function:cubic-bezier(.755,.05,.855,.06)}70%{-webkit-transform:translate3d(0,-15px,0) scaleY(1.05);transform:translate3d(0,-15px,0) scaleY(1.05);-webkit-animation-timing-function:cubic-bezier(.755,.05,.855,.06);animation-timing-function:cubic-bezier(.755,.05,.855,.06)}80%{-webkit-transition-timing-function:cubic-bezier(.215,.61,.355,1);transition-timing-function:cubic-bezier(.215,.61,.355,1);-webkit-transform:translate3d(0,0,0) scaleY(.95);transform:translate3d(0,0,0) scaleY(.95)}90%{-webkit-transform:translate3d(0,-4px,0) scaleY(1.02);transform:translate3d(0,-4px,0) scaleY(1.02)}}@-webkit-keyframes ha_bounceIn{0%,20%,40%,60%,80%,to{-webkit-animation-timing-function:cubic-bezier(.215,.61,.355,1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;-webkit-transform:scale3d(.3,.3,.3);transform:scale3d(.3,.3,.3)}20%{-webkit-transform:scale3d(1.1,1.1,1.1);transform:scale3d(1.1,1.1,1.1)}40%{-webkit-transform:scale3d(.9,.9,.9);transform:scale3d(.9,.9,.9)}60%{opacity:1;-webkit-transform:scale3d(1.03,1.03,1.03);transform:scale3d(1.03,1.03,1.03)}80%{-webkit-transform:scale3d(.97,.97,.97);transform:scale3d(.97,.97,.97)}to{opacity:1}}@keyframes ha_bounceIn{0%,20%,40%,60%,80%,to{-webkit-animation-timing-function:cubic-bezier(.215,.61,.355,1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}0%{opacity:0;-webkit-transform:scale3d(.3,.3,.3);transform:scale3d(.3,.3,.3)}20%{-webkit-transform:scale3d(1.1,1.1,1.1);transform:scale3d(1.1,1.1,1.1)}40%{-webkit-transform:scale3d(.9,.9,.9);transform:scale3d(.9,.9,.9)}60%{opacity:1;-webkit-transform:scale3d(1.03,1.03,1.03);transform:scale3d(1.03,1.03,1.03)}80%{-webkit-transform:scale3d(.97,.97,.97);transform:scale3d(.97,.97,.97)}to{opacity:1}}@-webkit-keyframes ha_flipInX{0%{opacity:0;-webkit-transform:perspective(400px) rotate3d(1,0,0,90deg);transform:perspective(400px) rotate3d(1,0,0,90deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}40%{-webkit-transform:perspective(400px) rotate3d(1,0,0,-20deg);transform:perspective(400px) rotate3d(1,0,0,-20deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}60%{opacity:1;-webkit-transform:perspective(400px) rotate3d(1,0,0,10deg);transform:perspective(400px) rotate3d(1,0,0,10deg)}80%{-webkit-transform:perspective(400px) rotate3d(1,0,0,-5deg);transform:perspective(400px) rotate3d(1,0,0,-5deg)}}@keyframes ha_flipInX{0%{opacity:0;-webkit-transform:perspective(400px) rotate3d(1,0,0,90deg);transform:perspective(400px) rotate3d(1,0,0,90deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}40%{-webkit-transform:perspective(400px) rotate3d(1,0,0,-20deg);transform:perspective(400px) rotate3d(1,0,0,-20deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}60%{opacity:1;-webkit-transform:perspective(400px) rotate3d(1,0,0,10deg);transform:perspective(400px) rotate3d(1,0,0,10deg)}80%{-webkit-transform:perspective(400px) rotate3d(1,0,0,-5deg);transform:perspective(400px) rotate3d(1,0,0,-5deg)}}@-webkit-keyframes ha_flipInY{0%{opacity:0;-webkit-transform:perspective(400px) rotate3d(0,1,0,90deg);transform:perspective(400px) rotate3d(0,1,0,90deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}40%{-webkit-transform:perspective(400px) rotate3d(0,1,0,-20deg);transform:perspective(400px) rotate3d(0,1,0,-20deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}60%{opacity:1;-webkit-transform:perspective(400px) rotate3d(0,1,0,10deg);transform:perspective(400px) rotate3d(0,1,0,10deg)}80%{-webkit-transform:perspective(400px) rotate3d(0,1,0,-5deg);transform:perspective(400px) rotate3d(0,1,0,-5deg)}}@keyframes ha_flipInY{0%{opacity:0;-webkit-transform:perspective(400px) rotate3d(0,1,0,90deg);transform:perspective(400px) rotate3d(0,1,0,90deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}40%{-webkit-transform:perspective(400px) rotate3d(0,1,0,-20deg);transform:perspective(400px) rotate3d(0,1,0,-20deg);-webkit-animation-timing-function:ease-in;animation-timing-function:ease-in}60%{opacity:1;-webkit-transform:perspective(400px) rotate3d(0,1,0,10deg);transform:perspective(400px) rotate3d(0,1,0,10deg)}80%{-webkit-transform:perspective(400px) rotate3d(0,1,0,-5deg);transform:perspective(400px) rotate3d(0,1,0,-5deg)}}@-webkit-keyframes ha_swing{20%{-webkit-transform:rotate3d(0,0,1,15deg);transform:rotate3d(0,0,1,15deg)}40%{-webkit-transform:rotate3d(0,0,1,-10deg);transform:rotate3d(0,0,1,-10deg)}60%{-webkit-transform:rotate3d(0,0,1,5deg);transform:rotate3d(0,0,1,5deg)}80%{-webkit-transform:rotate3d(0,0,1,-5deg);transform:rotate3d(0,0,1,-5deg)}}@keyframes ha_swing{20%{-webkit-transform:rotate3d(0,0,1,15deg);transform:rotate3d(0,0,1,15deg)}40%{-webkit-transform:rotate3d(0,0,1,-10deg);transform:rotate3d(0,0,1,-10deg)}60%{-webkit-transform:rotate3d(0,0,1,5deg);transform:rotate3d(0,0,1,5deg)}80%{-webkit-transform:rotate3d(0,0,1,-5deg);transform:rotate3d(0,0,1,-5deg)}}@-webkit-keyframes ha_slideInDown{0%{visibility:visible;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}}@keyframes ha_slideInDown{0%{visibility:visible;-webkit-transform:translate3d(0,-100%,0);transform:translate3d(0,-100%,0)}}@-webkit-keyframes ha_slideInUp{0%{visibility:visible;-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0)}}@keyframes ha_slideInUp{0%{visibility:visible;-webkit-transform:translate3d(0,100%,0);transform:translate3d(0,100%,0)}}@-webkit-keyframes ha_slideInLeft{0%{visibility:visible;-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}}@keyframes ha_slideInLeft{0%{visibility:visible;-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0)}}@-webkit-keyframes ha_slideInRight{0%{visibility:visible;-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0)}}@keyframes ha_slideInRight{0%{visibility:visible;-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0)}}.ha_fadeIn{-webkit-animation-name:ha_fadeIn;animation-name:ha_fadeIn}.ha_zoomIn{-webkit-animation-name:ha_zoomIn;animation-name:ha_zoomIn}.ha_rollIn{-webkit-animation-name:ha_rollIn;animation-name:ha_rollIn}.ha_bounce{-webkit-transform-origin:center bottom;-ms-transform-origin:center bottom;transform-origin:center bottom;-webkit-animation-name:ha_bounce;animation-name:ha_bounce}.ha_bounceIn{-webkit-animation-name:ha_bounceIn;animation-name:ha_bounceIn;-webkit-animation-duration:.75s;-webkit-animation-duration:calc(var(--animate-duration)*.75);animation-duration:.75s;animation-duration:calc(var(--animate-duration)*.75)}.ha_flipInX,.ha_flipInY{-webkit-animation-name:ha_flipInX;animation-name:ha_flipInX;-webkit-backface-visibility:visible!important;backface-visibility:visible!important}.ha_flipInY{-webkit-animation-name:ha_flipInY;animation-name:ha_flipInY}.ha_swing{-webkit-transform-origin:top center;-ms-transform-origin:top center;transform-origin:top center;-webkit-animation-name:ha_swing;animation-name:ha_swing}.ha_slideInDown{-webkit-animation-name:ha_slideInDown;animation-name:ha_slideInDown}.ha_slideInUp{-webkit-animation-name:ha_slideInUp;animation-name:ha_slideInUp}.ha_slideInLeft{-webkit-animation-name:ha_slideInLeft;animation-name:ha_slideInLeft}.ha_slideInRight{-webkit-animation-name:ha_slideInRight;animation-name:ha_slideInRight}.ha-css-transform-yes{-webkit-transition-duration:var(--ha-tfx-transition-duration, .2s);transition-duration:var(--ha-tfx-transition-duration, .2s);-webkit-transition-property:-webkit-transform;transition-property:transform;transition-property:transform,-webkit-transform;-webkit-transform:translate(var(--ha-tfx-translate-x, 0),var(--ha-tfx-translate-y, 0)) scale(var(--ha-tfx-scale-x, 1),var(--ha-tfx-scale-y, 1)) skew(var(--ha-tfx-skew-x, 0),var(--ha-tfx-skew-y, 0)) rotateX(var(--ha-tfx-rotate-x, 0)) rotateY(var(--ha-tfx-rotate-y, 0)) rotateZ(var(--ha-tfx-rotate-z, 0));transform:translate(var(--ha-tfx-translate-x, 0),var(--ha-tfx-translate-y, 0)) scale(var(--ha-tfx-scale-x, 1),var(--ha-tfx-scale-y, 1)) skew(var(--ha-tfx-skew-x, 0),var(--ha-tfx-skew-y, 0)) rotateX(var(--ha-tfx-rotate-x, 0)) rotateY(var(--ha-tfx-rotate-y, 0)) rotateZ(var(--ha-tfx-rotate-z, 0))}.ha-css-transform-yes:hover{-webkit-transform:translate(var(--ha-tfx-translate-x-hover, var(--ha-tfx-translate-x, 0)),var(--ha-tfx-translate-y-hover, var(--ha-tfx-translate-y, 0))) scale(var(--ha-tfx-scale-x-hover, var(--ha-tfx-scale-x, 1)),var(--ha-tfx-scale-y-hover, var(--ha-tfx-scale-y, 1))) skew(var(--ha-tfx-skew-x-hover, var(--ha-tfx-skew-x, 0)),var(--ha-tfx-skew-y-hover, var(--ha-tfx-skew-y, 0))) rotateX(var(--ha-tfx-rotate-x-hover, var(--ha-tfx-rotate-x, 0))) rotateY(var(--ha-tfx-rotate-y-hover, var(--ha-tfx-rotate-y, 0))) rotateZ(var(--ha-tfx-rotate-z-hover, var(--ha-tfx-rotate-z, 0)));transform:translate(var(--ha-tfx-translate-x-hover, var(--ha-tfx-translate-x, 0)),var(--ha-tfx-translate-y-hover, var(--ha-tfx-translate-y, 0))) scale(var(--ha-tfx-scale-x-hover, var(--ha-tfx-scale-x, 1)),var(--ha-tfx-scale-y-hover, var(--ha-tfx-scale-y, 1))) skew(var(--ha-tfx-skew-x-hover, var(--ha-tfx-skew-x, 0)),var(--ha-tfx-skew-y-hover, var(--ha-tfx-skew-y, 0))) rotateX(var(--ha-tfx-rotate-x-hover, var(--ha-tfx-rotate-x, 0))) rotateY(var(--ha-tfx-rotate-y-hover, var(--ha-tfx-rotate-y, 0))) rotateZ(var(--ha-tfx-rotate-z-hover, var(--ha-tfx-rotate-z, 0)))}.happy-addon>.elementor-widget-container{word-wrap:break-word;overflow-wrap:break-word}.happy-addon>.elementor-widget-container,.happy-addon>.elementor-widget-container *{-webkit-box-sizing:border-box;box-sizing:border-box}.happy-addon:not(:has(.elementor-widget-container)),.happy-addon:not(:has(.elementor-widget-container)) *{-webkit-box-sizing:border-box;box-sizing:border-box;word-wrap:break-word;overflow-wrap:break-word}.happy-addon p:empty{display:none}.happy-addon .elementor-inline-editing{min-height:auto!important}.happy-addon-pro img{max-width:100%;height:auto;-o-object-fit:cover;object-fit:cover}.ha-screen-reader-text{position:absolute;overflow:hidden;clip:rect(1px,1px,1px,1px);margin:-1px;padding:0;width:1px;height:1px;border:0;word-wrap:normal!important;-webkit-clip-path:inset(50%);clip-path:inset(50%)}.ha-has-bg-overlay>.elementor-widget-container{position:relative;z-index:1}.ha-has-bg-overlay>.elementor-widget-container:before{position:absolute;top:0;left:0;z-index:-1;width:100%;height:100%;content:""}.ha-has-bg-overlay:not(:has(.elementor-widget-container)){position:relative;z-index:1}.ha-has-bg-overlay:not(:has(.elementor-widget-container)):before{position:absolute;top:0;left:0;z-index:-1;width:100%;height:100%;content:""}.ha-popup--is-enabled .ha-js-popup,.ha-popup--is-enabled .ha-js-popup img{cursor:-webkit-zoom-in!important;cursor:zoom-in!important}.mfp-wrap .mfp-arrow,.mfp-wrap .mfp-close{background-color:transparent}.mfp-wrap .mfp-arrow:focus,.mfp-wrap .mfp-close:focus{outline-width:thin}.ha-advanced-tooltip-enable{position:relative;cursor:pointer;--ha-tooltip-arrow-color:black;--ha-tooltip-arrow-distance:0}.ha-advanced-tooltip-enable .ha-advanced-tooltip-content{position:absolute;z-index:999;display:none;padding:5px 0;width:120px;height:auto;border-radius:6px;background-color:#000;color:#fff;text-align:center;opacity:0}.ha-advanced-tooltip-enable .ha-advanced-tooltip-content::after{position:absolute;border-width:5px;border-style:solid;content:""}.ha-advanced-tooltip-enable .ha-advanced-tooltip-content.no-arrow::after{visibility:hidden}.ha-advanced-tooltip-enable .ha-advanced-tooltip-content.show{display:inline-block;opacity:1}.ha-advanced-tooltip-enable.ha-advanced-tooltip-top .ha-advanced-tooltip-content,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-top .ha-advanced-tooltip-content{top:unset;right:0;bottom:calc(101% + var(--ha-tooltip-arrow-distance));left:0;margin:0 auto}.ha-advanced-tooltip-enable.ha-advanced-tooltip-top .ha-advanced-tooltip-content::after,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-top .ha-advanced-tooltip-content::after{top:100%;right:unset;bottom:unset;left:50%;border-color:var(--ha-tooltip-arrow-color) transparent transparent transparent;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}.ha-advanced-tooltip-enable.ha-advanced-tooltip-bottom .ha-advanced-tooltip-content,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-bottom .ha-advanced-tooltip-content{top:calc(101% + var(--ha-tooltip-arrow-distance));right:0;bottom:unset;left:0;margin:0 auto}.ha-advanced-tooltip-enable.ha-advanced-tooltip-bottom .ha-advanced-tooltip-content::after,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-bottom .ha-advanced-tooltip-content::after{top:unset;right:unset;bottom:100%;left:50%;border-color:transparent transparent var(--ha-tooltip-arrow-color) transparent;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}.ha-advanced-tooltip-enable.ha-advanced-tooltip-left .ha-advanced-tooltip-content,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-left .ha-advanced-tooltip-content{top:50%;right:calc(101% + var(--ha-tooltip-arrow-distance));bottom:unset;left:unset;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}.ha-advanced-tooltip-enable.ha-advanced-tooltip-left .ha-advanced-tooltip-content::after,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-left .ha-advanced-tooltip-content::after{top:50%;right:unset;bottom:unset;left:100%;border-color:transparent transparent transparent var(--ha-tooltip-arrow-color);-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}.ha-advanced-tooltip-enable.ha-advanced-tooltip-right .ha-advanced-tooltip-content,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-right .ha-advanced-tooltip-content{top:50%;right:unset;bottom:unset;left:calc(101% + var(--ha-tooltip-arrow-distance));-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}.ha-advanced-tooltip-enable.ha-advanced-tooltip-right .ha-advanced-tooltip-content::after,body[data-elementor-device-mode=tablet] .ha-advanced-tooltip-enable.ha-advanced-tooltip-tablet-right .ha-advanced-tooltip-content::after{top:50%;right:100%;bottom:unset;left:unset;border-color:transparent var(--ha-tooltip-arrow-color) transparent transparent;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-top .ha-advanced-tooltip-content{top:unset;right:0;bottom:calc(101% + var(--ha-tooltip-arrow-distance));left:0;margin:0 auto}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-top .ha-advanced-tooltip-content::after{top:100%;right:unset;bottom:unset;left:50%;border-color:var(--ha-tooltip-arrow-color) transparent transparent transparent;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-bottom .ha-advanced-tooltip-content{top:calc(101% + var(--ha-tooltip-arrow-distance));right:0;bottom:unset;left:0;margin:0 auto}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-bottom .ha-advanced-tooltip-content::after{top:unset;right:unset;bottom:100%;left:50%;border-color:transparent transparent var(--ha-tooltip-arrow-color) transparent;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-left .ha-advanced-tooltip-content{top:50%;right:calc(101% + var(--ha-tooltip-arrow-distance));bottom:unset;left:unset;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-left .ha-advanced-tooltip-content::after{top:50%;right:unset;bottom:unset;left:100%;border-color:transparent transparent transparent var(--ha-tooltip-arrow-color);-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-right .ha-advanced-tooltip-content{top:50%;right:unset;bottom:unset;left:calc(101% + var(--ha-tooltip-arrow-distance));-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}body[data-elementor-device-mode=mobile] .ha-advanced-tooltip-enable.ha-advanced-tooltip-mobile-right .ha-advanced-tooltip-content::after{top:50%;right:100%;bottom:unset;left:unset;border-color:transparent var(--ha-tooltip-arrow-color) transparent transparent;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}body.elementor-editor-active .happy-addon.ha-gravityforms .gform_wrapper{display:block!important}.ha-scroll-to-top-wrap.ha-scroll-to-top-hide{display:none}.ha-scroll-to-top-wrap.edit-mode,.ha-scroll-to-top-wrap.single-page-off{display:none!important}.ha-scroll-to-top-button{position:fixed;right:15px;bottom:15px;z-index:9999;display:-webkit-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-ms-flex-align:center;-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center;width:50px;height:50px;border-radius:50px;background-color:#5636d1;color:#fff;text-align:center;opacity:1;cursor:pointer;-webkit-transition:all .3s;transition:all .3s}.ha-scroll-to-top-button i{color:#fff;font-size:16px}.ha-scroll-to-top-button:hover{background-color:#e2498a}.ha-particle-wrapper{position:absolute;top:0;left:0;width:100%;height:100%}.ha-floating-element{position:fixed;z-index:999}.ha-floating-element-align-top-left .ha-floating-element{top:0;left:0}.ha-floating-element-align-top-right .ha-floating-element{top:0;right:0}.ha-floating-element-align-top-center .ha-floating-element{top:0;left:50%;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}.ha-floating-element-align-middle-left .ha-floating-element{top:50%;left:0;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}.ha-floating-element-align-middle-right .ha-floating-element{top:50%;right:0;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%)}.ha-floating-element-align-bottom-left .ha-floating-element{bottom:0;left:0}.ha-floating-element-align-bottom-right .ha-floating-element{right:0;bottom:0}.ha-floating-element-align-bottom-center .ha-floating-element{bottom:0;left:50%;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%)}.ha-editor-placeholder{padding:20px;border:5px double #f1f1f1;background:#f8f8f8;text-align:center;opacity:.5}.ha-editor-placeholder-title{margin-top:0;margin-bottom:8px;font-weight:700;font-size:16px}.ha-editor-placeholder-content{margin:0;font-size:12px}.ha-p-relative{position:relative}.ha-p-absolute{position:absolute}.ha-p-fixed{position:fixed}.ha-w-1{width:1%}.ha-h-1{height:1%}.ha-w-2{width:2%}.ha-h-2{height:2%}.ha-w-3{width:3%}.ha-h-3{height:3%}.ha-w-4{width:4%}.ha-h-4{height:4%}.ha-w-5{width:5%}.ha-h-5{height:5%}.ha-w-6{width:6%}.ha-h-6{height:6%}.ha-w-7{width:7%}.ha-h-7{height:7%}.ha-w-8{width:8%}.ha-h-8{height:8%}.ha-w-9{width:9%}.ha-h-9{height:9%}.ha-w-10{width:10%}.ha-h-10{height:10%}.ha-w-11{width:11%}.ha-h-11{height:11%}.ha-w-12{width:12%}.ha-h-12{height:12%}.ha-w-13{width:13%}.ha-h-13{height:13%}.ha-w-14{width:14%}.ha-h-14{height:14%}.ha-w-15{width:15%}.ha-h-15{height:15%}.ha-w-16{width:16%}.ha-h-16{height:16%}.ha-w-17{width:17%}.ha-h-17{height:17%}.ha-w-18{width:18%}.ha-h-18{height:18%}.ha-w-19{width:19%}.ha-h-19{height:19%}.ha-w-20{width:20%}.ha-h-20{height:20%}.ha-w-21{width:21%}.ha-h-21{height:21%}.ha-w-22{width:22%}.ha-h-22{height:22%}.ha-w-23{width:23%}.ha-h-23{height:23%}.ha-w-24{width:24%}.ha-h-24{height:24%}.ha-w-25{width:25%}.ha-h-25{height:25%}.ha-w-26{width:26%}.ha-h-26{height:26%}.ha-w-27{width:27%}.ha-h-27{height:27%}.ha-w-28{width:28%}.ha-h-28{height:28%}.ha-w-29{width:29%}.ha-h-29{height:29%}.ha-w-30{width:30%}.ha-h-30{height:30%}.ha-w-31{width:31%}.ha-h-31{height:31%}.ha-w-32{width:32%}.ha-h-32{height:32%}.ha-w-33{width:33%}.ha-h-33{height:33%}.ha-w-34{width:34%}.ha-h-34{height:34%}.ha-w-35{width:35%}.ha-h-35{height:35%}.ha-w-36{width:36%}.ha-h-36{height:36%}.ha-w-37{width:37%}.ha-h-37{height:37%}.ha-w-38{width:38%}.ha-h-38{height:38%}.ha-w-39{width:39%}.ha-h-39{height:39%}.ha-w-40{width:40%}.ha-h-40{height:40%}.ha-w-41{width:41%}.ha-h-41{height:41%}.ha-w-42{width:42%}.ha-h-42{height:42%}.ha-w-43{width:43%}.ha-h-43{height:43%}.ha-w-44{width:44%}.ha-h-44{height:44%}.ha-w-45{width:45%}.ha-h-45{height:45%}.ha-w-46{width:46%}.ha-h-46{height:46%}.ha-w-47{width:47%}.ha-h-47{height:47%}.ha-w-48{width:48%}.ha-h-48{height:48%}.ha-w-49{width:49%}.ha-h-49{height:49%}.ha-w-50{width:50%}.ha-h-50{height:50%}.ha-w-51{width:51%}.ha-h-51{height:51%}.ha-w-52{width:52%}.ha-h-52{height:52%}.ha-w-53{width:53%}.ha-h-53{height:53%}.ha-w-54{width:54%}.ha-h-54{height:54%}.ha-w-55{width:55%}.ha-h-55{height:55%}.ha-w-56{width:56%}.ha-h-56{height:56%}.ha-w-57{width:57%}.ha-h-57{height:57%}.ha-w-58{width:58%}.ha-h-58{height:58%}.ha-w-59{width:59%}.ha-h-59{height:59%}.ha-w-60{width:60%}.ha-h-60{height:60%}.ha-w-61{width:61%}.ha-h-61{height:61%}.ha-w-62{width:62%}.ha-h-62{height:62%}.ha-w-63{width:63%}.ha-h-63{height:63%}.ha-w-64{width:64%}.ha-h-64{height:64%}.ha-w-65{width:65%}.ha-h-65{height:65%}.ha-w-66{width:66%}.ha-h-66{height:66%}.ha-w-67{width:67%}.ha-h-67{height:67%}.ha-w-68{width:68%}.ha-h-68{height:68%}.ha-w-69{width:69%}.ha-h-69{height:69%}.ha-w-70{width:70%}.ha-h-70{height:70%}.ha-w-71{width:71%}.ha-h-71{height:71%}.ha-w-72{width:72%}.ha-h-72{height:72%}.ha-w-73{width:73%}.ha-h-73{height:73%}.ha-w-74{width:74%}.ha-h-74{height:74%}.ha-w-75{width:75%}.ha-h-75{height:75%}.ha-w-76{width:76%}.ha-h-76{height:76%}.ha-w-77{width:77%}.ha-h-77{height:77%}.ha-w-78{width:78%}.ha-h-78{height:78%}.ha-w-79{width:79%}.ha-h-79{height:79%}.ha-w-80{width:80%}.ha-h-80{height:80%}.ha-w-81{width:81%}.ha-h-81{height:81%}.ha-w-82{width:82%}.ha-h-82{height:82%}.ha-w-83{width:83%}.ha-h-83{height:83%}.ha-w-84{width:84%}.ha-h-84{height:84%}.ha-w-85{width:85%}.ha-h-85{height:85%}.ha-w-86{width:86%}.ha-h-86{height:86%}.ha-w-87{width:87%}.ha-h-87{height:87%}.ha-w-88{width:88%}.ha-h-88{height:88%}.ha-w-89{width:89%}.ha-h-89{height:89%}.ha-w-90{width:90%}.ha-h-90{height:90%}.ha-w-91{width:91%}.ha-h-91{height:91%}.ha-w-92{width:92%}.ha-h-92{height:92%}.ha-w-93{width:93%}.ha-h-93{height:93%}.ha-w-94{width:94%}.ha-h-94{height:94%}.ha-w-95{width:95%}.ha-h-95{height:95%}.ha-w-96{width:96%}.ha-h-96{height:96%}.ha-w-97{width:97%}.ha-h-97{height:97%}.ha-w-98{width:98%}.ha-h-98{height:98%}.ha-w-99{width:99%}.ha-h-99{height:99%}.ha-w-100{width:100%}.ha-h-100{height:100%}.ha-flex{display:-webkit-box!important;display:-webkit-flex!important;display:-ms-flexbox!important;display:flex!important}.ha-flex-inline{display:-webkit-inline-box!important;display:-webkit-inline-flex!important;display:-ms-inline-flexbox!important;display:inline-flex!important}.ha-flex-x-start{-webkit-box-pack:start;-ms-flex-pack:start;-webkit-justify-content:flex-start;justify-content:flex-start}.ha-flex-x-end{-webkit-box-pack:end;-ms-flex-pack:end;-webkit-justify-content:flex-end;justify-content:flex-end}.ha-flex-x-between{-webkit-box-pack:justify;-ms-flex-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}.ha-flex-x-around{-ms-flex-pack:distribute;-webkit-justify-content:space-around;justify-content:space-around}.ha-flex-x-even{-webkit-box-pack:space-evenly;-ms-flex-pack:space-evenly;-webkit-justify-content:space-evenly;justify-content:space-evenly}.ha-flex-x-center{-webkit-box-pack:center;-ms-flex-pack:center;-webkit-justify-content:center;justify-content:center}.ha-flex-y-top{-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;-ms-flex-align:start}.ha-flex-y-center{-webkit-box-align:center;-webkit-align-items:center;align-items:center;-ms-flex-align:center}.ha-flex-y-bottom{-webkit-box-align:end;-webkit-align-items:flex-end;align-items:flex-end;-ms-flex-align:end}
+</style>
+<link rel='stylesheet' id='widget-image-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://mccchicago.org/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=3.30.0' media='all' />
+<link rel='stylesheet' id='e-animation-grow-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-grow.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='widget-social-icons-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='e-apple-webkit-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='e-sticky-css' href='https://mccchicago.org/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css?ver=3.30.0' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='widget-form-css' href='https://mccchicago.org/wp-content/plugins/elementor-pro/assets/css/widget-form.min.css?ver=3.30.0' media='all' />
+<link rel='stylesheet' id='e-animation-pulse-grow-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/animations/styles/e-animation-pulse-grow.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.40.0' media='all' />
+<link rel='stylesheet' id='elementor-post-14183-css' href='https://mccchicago.org/wp-content/uploads/elementor/css/post-14183.css?ver=1772216017' media='all' />
+<link rel='stylesheet' id='uael-frontend-css' href='https://mccchicago.org/wp-content/plugins/ultimate-elementor/assets/min-css/uael-frontend.min.css?ver=1.39.6' media='all' />
+<link rel='stylesheet' id='uael-teammember-social-icons-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=3.24.0' media='all' />
+<link rel='stylesheet' id='uael-social-share-icons-brands-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='uael-social-share-icons-fontawesome-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='uael-nav-menu-icons-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='jet-blog-css' href='https://mccchicago.org/wp-content/plugins/jet-blog/assets/css/jet-blog.css?ver=2.4.4' media='all' />
+<link rel='stylesheet' id='font-awesome-5-all-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=4.11.9' media='all' />
+<link rel='stylesheet' id='font-awesome-4-shim-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=3.29.0' media='all' />
+<link rel='stylesheet' id='pp-extensions-css' href='https://mccchicago.org/wp-content/plugins/powerpack-elements/assets/css/min/extensions.min.css?ver=2.12.2' media='all' />
+<link rel='stylesheet' id='pp-tooltip-css' href='https://mccchicago.org/wp-content/plugins/powerpack-elements/assets/css/min/tooltip.min.css?ver=2.12.2' media='all' />
+<link rel='stylesheet' id='elementor-post-22471-css' href='https://mccchicago.org/wp-content/uploads/elementor/css/post-22471.css?ver=1772216018' media='all' />
+<link rel='stylesheet' id='happy-icons-css' href='https://mccchicago.org/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=3.16.5' media='all' />
+<link rel='stylesheet' id='font-awesome-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css?ver=4.7.0' media='all' />
+<link rel='stylesheet' id='elementor-post-22493-css' href='https://mccchicago.org/wp-content/uploads/elementor/css/post-22493.css?ver=1772216018' media='all' />
+<link rel='stylesheet' id='mec-single-builder-css' href='https://mccchicago.org/wp-content/plugins/mec-single-builder/inc/frontend/css/mec-single-builder-frontend.css?ver=1.11.0' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-opensans-css' href='https://mccchicago.org/wp-content/uploads/elementor/google-fonts/css/opensans.css?ver=1743513094' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-playfairdisplay-css' href='https://mccchicago.org/wp-content/uploads/elementor/google-fonts/css/playfairdisplay.css?ver=1743513095' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-poppins-css' href='https://mccchicago.org/wp-content/uploads/elementor/google-fonts/css/poppins.css?ver=1743513096' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-montserrat-css' href='https://mccchicago.org/wp-content/uploads/elementor/google-fonts/css/montserrat.css?ver=1743513099' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-regular-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-brands-css' href='https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.15.3' media='all' />
+<script id="jquery-core-js-extra">
+var pp = {"ajax_url":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php"};
+</script>
+<script src="https://mccchicago.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://mccchicago.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=9.5.3" id="monsterinsights-frontend-script-js" async data-wp-strategy="async"></script>
+<script data-cfasync="false" data-wpfc-render="false" id='monsterinsights-frontend-script-js-extra'>var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[]","home_url":"https:\/\/mccchicago.org","hash_tracking":"false","v4_id":"G-N8C39Y18KD"};</script>
+<script id="breeze-prefetch-js-extra">
+var breeze_prefetch = {"local_url":"https:\/\/mccchicago.org","ignore_remote_prefetch":"1","ignore_list":["\/account\/","\/login\/","\/thank-you\/","\/funeral-services-charge\/","\/zakat-form\/","\/?mailpoet_router&endpoint=view_in_browser&action=view&data=WzE3OCwiMmI3Y2QxZTZjM2MzIiw1MDE2LCJhMTJhN2ZjNTU0NGIxOThlMDM5NmJkMDE3OGY5YWZiNSIsMTUyLDBd","\/mcc-tv\/","wp-admin","wp-login.php"]};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/breeze/assets/js/js-front-end/breeze-prefetch-links.min.js?ver=2.2.14" id="breeze-prefetch-js"></script>
+<script src="https://js.stripe.com/v3/?ver=6.8.3" id="mec-stripe-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/simple-restrict/public/js/simple-restrict-public.js?ver=1.2.8" id="simple-restrict-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js?ver=3.29.0" id="font-awesome-4-shim-js"></script>
+<link rel="https://api.w.org/" href="https://mccchicago.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://mccchicago.org/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.8.3" />
+		<style>
+			.mec-success .mec-invoice-download {
+				background-color: #2CA84C;
+				color: white;
+				padding: 8px 25px;
+				border-radius: 5px;
+				line-height: 20px;
+				display: block;
+				text-align: center;
+				margin: 20px 0 0 0;
+			}
+		</style>
+			<script type="text/javascript">
+				(function(c,l,a,r,i,t,y){
+					c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;
+					t.src="https://www.clarity.ms/tag/"+i+"?ref=wordpress";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+				})(window, document, "clarity", "script", "vcuawiekt8");
+		</script>
+		<meta name="generator" content="Elementor 3.29.0; features: additional_custom_breakpoints, e_local_google_fonts; settings: css_print_method-external, google_font-enabled, font_display-auto">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://mccchicago.org/wp-content/uploads/2016/05/logo-100x100.png" sizes="32x32" />
+<link rel="icon" href="https://mccchicago.org/wp-content/uploads/2016/05/logo.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://mccchicago.org/wp-content/uploads/2016/05/logo.png" />
+<meta name="msapplication-TileImage" content="https://mccchicago.org/wp-content/uploads/2016/05/logo.png" />
+<style>:root,::before,::after{--mec-color-skin: #45ab48;--mec-color-skin-rgba-1: rgba(69,171,72,.25);--mec-color-skin-rgba-2: rgba(69,171,72,.5);--mec-color-skin-rgba-3: rgba(69,171,72,.75);--mec-color-skin-rgba-4: rgba(69,171,72,.11);--mec-primary-border-radius: ;--mec-secondary-border-radius: ;--mec-container-normal-width: 1196px;--mec-container-large-width: 1690px;--mec-fes-main-color: #40d9f1;--mec-fes-main-color-rgba-1: rgba(64, 217, 241, 0.12);--mec-fes-main-color-rgba-2: rgba(64, 217, 241, 0.23);--mec-fes-main-color-rgba-3: rgba(64, 217, 241, 0.03);--mec-fes-main-color-rgba-4: rgba(64, 217, 241, 0.3);--mec-fes-main-color-rgba-5: rgb(64 217 241 / 7%);--mec-fes-main-color-rgba-6: rgba(64, 217, 241, 0.2);</style></head>
+<body class="error404 wp-embed-responsive wp-theme-hello-elementor mec-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-14183">
+
+
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<div data-elementor-type="header" data-elementor-id="22471" class="elementor elementor-22471 elementor-location-header" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="elementor_library">
+					<header class="elementor-section elementor-top-section elementor-element elementor-element-fb1db2e elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="fb1db2e" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;,&quot;sticky&quot;:&quot;top&quot;,&quot;_ha_eqh_enable&quot;:false,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-b9c6c86" data-id="b9c6c86" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-6f99650 elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6f99650" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;_ha_eqh_enable&quot;:false}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-e52a7c0" data-id="e52a7c0" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c3a03c6 elementor-widget elementor-widget-image" data-id="c3a03c6" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://mccchicago.org">
+							<img fetchpriority="high" width="400" height="400" src="https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo.png" class="attachment-full size-full wp-image-13259" alt="" srcset="https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo.png 400w, https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo-300x300.png 300w, https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo-100x100.png 100w" sizes="(max-width: 400px) 100vw, 400px" />								</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-f9cfff9" data-id="f9cfff9" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-90d21c0 elementor-nav-menu--stretch elementor-widget__width-auto elementor-hidden-phone elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="90d21c0" data-element_type="widget" data-settings="{&quot;full_width&quot;:&quot;stretch&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-chevron-down\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-text e--animation-none">
+				<ul id="menu-1-90d21c0" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34001"><a href="#" class="elementor-item elementor-item-anchor">About Us</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4422"><a href="https://mccchicago.org/about-us/" class="elementor-sub-item">About Us</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-36887"><a href="https://mccchicago.org/meet-our-scholars/" class="elementor-sub-item">Meet Our Scholars</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2371"><a href="https://mccchicago.org/mcc-past-and-present/" class="elementor-sub-item">MCC: Past and Present</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-354"><a href="https://mccchicago.org/departments-committees/" class="elementor-sub-item">Departments/ Committees</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-352"><a href="https://mccchicago.org/mission-vision/" class="elementor-sub-item">MCC/MEC Mission &#038; Vision</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-355"><a href="https://mccchicago.org/terms-and-conditions/" class="elementor-sub-item">Disclaimer</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34072"><a href="https://mccchicago.org/privacy-policy/" class="elementor-sub-item">Privacy Policy</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-9"><a href="#" class="elementor-item elementor-item-anchor">Services</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-33324"><a href="https://mccchicago.org/dua-request/" class="elementor-sub-item">Dua Request</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7382"><a href="https://mccchicago.org/marriage-services/" class="elementor-sub-item">Marriage Services</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20043"><a href="https://mccchicago.org/funeral-services/" class="elementor-sub-item">Funeral Services</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-360"><a href="https://mccchicago.org/hall-reservation/" class="elementor-sub-item">Hall Reservation</a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3601"><a href="https://mccchicago.org/mcc-hall-reservation/" class="elementor-sub-item">MCC Hall Reservation</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3598"><a href="https://mccchicago.org/mec-banquet-hall/" class="elementor-sub-item">MEC Banquet Hall</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-35697"><a href="https://mccchicago.org/business-listing/" class="elementor-sub-item">MCC Community Business Directory</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-356"><a href="https://mccchicago.org/counseling/" class="elementor-sub-item">Counseling</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3633"><a href="https://mccchicago.org/interfaith/" class="elementor-sub-item">Interfaith &#038; Outreach</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28866"><a href="https://mccchicago.org/dawah/" class="elementor-sub-item">Dawah</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-357"><a href="https://mccchicago.org/membership-application-form/" class="elementor-sub-item">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-363"><a href="https://mccchicago.org/zakat-request/" class="elementor-sub-item">Zakat Request</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-post menu-item-3015"><a href="https://mccchicago.org/mccs-partnership-with-muhsen-for-special-needs-families/" class="elementor-sub-item">Special Needs Families Form</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-33983"><a href="https://mccchicago.org/vehicle-donation/" class="elementor-sub-item">Vehicle Donation</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-371"><a href="#" class="elementor-item elementor-item-anchor">Islam</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-373"><a href="https://mccchicago.org/about-the-quran/" class="elementor-sub-item">Qur&#8217;an</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-374"><a href="https://mccchicago.org/hadith/" class="elementor-sub-item">Hadith</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-375"><a href="https://mccchicago.org/praying/" class="elementor-sub-item">Praying</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-376"><a href="https://mccchicago.org/charity/" class="elementor-sub-item">Charity</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-377"><a href="https://mccchicago.org/fasting/" class="elementor-sub-item">Fasting</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-378"><a href="https://mccchicago.org/hajj/" class="elementor-sub-item">Pilgrimage “Hajj”</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34002"><a href="#" class="elementor-item elementor-item-anchor">News &#038; Events</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9938"><a href="https://mccchicago.org/all-events/" class="elementor-sub-item">Event Calendar</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21738"><a href="https://mccchicago.org/news-and-events/" class="elementor-sub-item">News and Events</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3969"><a href="https://mccchicago.org/the-message/" class="elementor-sub-item">The Message</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-14"><a href="#" class="elementor-item elementor-item-anchor">Youth</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-570"><a href="https://mccchicago.org/mcc-youth-council/" class="elementor-sub-item">MCC Youth Council</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-36415"><a href="https://mccchicago.org/mec-youth-council/" class="elementor-sub-item">MEC Youth Council</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10"><a href="#" class="elementor-item elementor-item-anchor">Schools</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1737"><a target="_blank" href="http://www.mccacademy.org/" class="elementor-sub-item">Mcc Academy (FTS)</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12113"><a target="_blank" href="http://www.mccchicagosundayschool.org/" class="elementor-sub-item">MCC Sunday School</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1738"><a target="_blank" href="http://www.mecsundayschool.org" class="elementor-sub-item">MEC Sunday School</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-368"><a href="https://mccchicago.org/darul-uloom/" class="elementor-sub-item">MCC Darul Uloom &#038; Sat School</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34003"><a href="#" class="elementor-item elementor-item-anchor">Contact</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2216"><a href="https://mccchicago.org/contact-us/" class="elementor-sub-item">Contact Us</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34004"><a href="https://mccchicago.org/visit-mcc/" class="elementor-sub-item">Visit MCC</a></li>
+</ul>
+</li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-90d21c0" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34001"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">About Us</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4422"><a href="https://mccchicago.org/about-us/" class="elementor-sub-item" tabindex="-1">About Us</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-36887"><a href="https://mccchicago.org/meet-our-scholars/" class="elementor-sub-item" tabindex="-1">Meet Our Scholars</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2371"><a href="https://mccchicago.org/mcc-past-and-present/" class="elementor-sub-item" tabindex="-1">MCC: Past and Present</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-354"><a href="https://mccchicago.org/departments-committees/" class="elementor-sub-item" tabindex="-1">Departments/ Committees</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-352"><a href="https://mccchicago.org/mission-vision/" class="elementor-sub-item" tabindex="-1">MCC/MEC Mission &#038; Vision</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-355"><a href="https://mccchicago.org/terms-and-conditions/" class="elementor-sub-item" tabindex="-1">Disclaimer</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34072"><a href="https://mccchicago.org/privacy-policy/" class="elementor-sub-item" tabindex="-1">Privacy Policy</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-9"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Services</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-33324"><a href="https://mccchicago.org/dua-request/" class="elementor-sub-item" tabindex="-1">Dua Request</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7382"><a href="https://mccchicago.org/marriage-services/" class="elementor-sub-item" tabindex="-1">Marriage Services</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-20043"><a href="https://mccchicago.org/funeral-services/" class="elementor-sub-item" tabindex="-1">Funeral Services</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-360"><a href="https://mccchicago.org/hall-reservation/" class="elementor-sub-item" tabindex="-1">Hall Reservation</a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3601"><a href="https://mccchicago.org/mcc-hall-reservation/" class="elementor-sub-item" tabindex="-1">MCC Hall Reservation</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3598"><a href="https://mccchicago.org/mec-banquet-hall/" class="elementor-sub-item" tabindex="-1">MEC Banquet Hall</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-35697"><a href="https://mccchicago.org/business-listing/" class="elementor-sub-item" tabindex="-1">MCC Community Business Directory</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-356"><a href="https://mccchicago.org/counseling/" class="elementor-sub-item" tabindex="-1">Counseling</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3633"><a href="https://mccchicago.org/interfaith/" class="elementor-sub-item" tabindex="-1">Interfaith &#038; Outreach</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28866"><a href="https://mccchicago.org/dawah/" class="elementor-sub-item" tabindex="-1">Dawah</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-357"><a href="https://mccchicago.org/membership-application-form/" class="elementor-sub-item" tabindex="-1">Membership</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-363"><a href="https://mccchicago.org/zakat-request/" class="elementor-sub-item" tabindex="-1">Zakat Request</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-post menu-item-3015"><a href="https://mccchicago.org/mccs-partnership-with-muhsen-for-special-needs-families/" class="elementor-sub-item" tabindex="-1">Special Needs Families Form</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-33983"><a href="https://mccchicago.org/vehicle-donation/" class="elementor-sub-item" tabindex="-1">Vehicle Donation</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-371"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Islam</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-373"><a href="https://mccchicago.org/about-the-quran/" class="elementor-sub-item" tabindex="-1">Qur&#8217;an</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-374"><a href="https://mccchicago.org/hadith/" class="elementor-sub-item" tabindex="-1">Hadith</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-375"><a href="https://mccchicago.org/praying/" class="elementor-sub-item" tabindex="-1">Praying</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-376"><a href="https://mccchicago.org/charity/" class="elementor-sub-item" tabindex="-1">Charity</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-377"><a href="https://mccchicago.org/fasting/" class="elementor-sub-item" tabindex="-1">Fasting</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-378"><a href="https://mccchicago.org/hajj/" class="elementor-sub-item" tabindex="-1">Pilgrimage “Hajj”</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34002"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">News &#038; Events</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9938"><a href="https://mccchicago.org/all-events/" class="elementor-sub-item" tabindex="-1">Event Calendar</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21738"><a href="https://mccchicago.org/news-and-events/" class="elementor-sub-item" tabindex="-1">News and Events</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3969"><a href="https://mccchicago.org/the-message/" class="elementor-sub-item" tabindex="-1">The Message</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-14"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Youth</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-570"><a href="https://mccchicago.org/mcc-youth-council/" class="elementor-sub-item" tabindex="-1">MCC Youth Council</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-36415"><a href="https://mccchicago.org/mec-youth-council/" class="elementor-sub-item" tabindex="-1">MEC Youth Council</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Schools</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1737"><a target="_blank" href="http://www.mccacademy.org/" class="elementor-sub-item" tabindex="-1">Mcc Academy (FTS)</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12113"><a target="_blank" href="http://www.mccchicagosundayschool.org/" class="elementor-sub-item" tabindex="-1">MCC Sunday School</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1738"><a target="_blank" href="http://www.mecsundayschool.org" class="elementor-sub-item" tabindex="-1">MEC Sunday School</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-368"><a href="https://mccchicago.org/darul-uloom/" class="elementor-sub-item" tabindex="-1">MCC Darul Uloom &#038; Sat School</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-34003"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Contact</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2216"><a href="https://mccchicago.org/contact-us/" class="elementor-sub-item" tabindex="-1">Contact Us</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-34004"><a href="https://mccchicago.org/visit-mcc/" class="elementor-sub-item" tabindex="-1">Visit MCC</a></li>
+</ul>
+</li>
+</ul>			</nav>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-ee1fb73 elementor-widget__width-auto elementor-hidden-phone elementor-widget elementor-widget-button" data-id="ee1fb73" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://donate.mccchicago.org/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Donate Now</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<div class="elementor-element elementor-element-0a7e25a elementor-widget__width-auto elementor-hidden-phone elementor-widget elementor-widget-button" data-id="0a7e25a" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://donate.mccchicago.org/mcc-ansar/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">MCC ANSAR</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<div class="elementor-element elementor-element-f5c0aa7 elementor-hidden-desktop elementor-hidden-tablet uael-menu-item-space-between uael-submenu-icon-arrow uael-link-redirect-child elementor-widget elementor-widget-uael-nav-menu" data-id="f5c0aa7" data-element_type="widget" data-widget_type="uael-nav-menu.default">
+				<div class="elementor-widget-container">
+								<div class="uael-widget-container">
+				<div role="button" class="uael-nav-menu__toggle elementor-clickable uael-flyout-trigger" tabindex="0">
+					<span class="screen-reader-text">Flyout Menu</span>
+						<div class="uael-nav-menu-icon" tabindex="0" >
+							<i aria-hidden="true" class="fas fa-align-justify"></i>						</div>
+										</div>
+				<div class="uael-flyout-wrapper" >
+					<div class="uael-flyout-overlay elementor-clickable"></div>
+					<div class="uael-flyout-container">
+						<div id="uael-flyout-content-id-f5c0aa7" class="uael-side uael-flyout-left uael-flyout-open" data-layout="left" data-flyout-type="normal">
+							<div class="uael-flyout-content push">
+																	<nav itemscope="itemscope" itemtype="http://schema.org/SiteNavigationElement"><ul id="menu-1-f5c0aa7" class="uael-nav-menu"><li id="menu-item-34001" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">About Us<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-4422" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/about-us/" class="uael-sub-menu-item">About Us</a></li>
+	<li id="menu-item-36887" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/meet-our-scholars/" class="uael-sub-menu-item">Meet Our Scholars</a></li>
+	<li id="menu-item-2371" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mcc-past-and-present/" class="uael-sub-menu-item">MCC: Past and Present</a></li>
+	<li id="menu-item-354" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/departments-committees/" class="uael-sub-menu-item">Departments/ Committees</a></li>
+	<li id="menu-item-352" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mission-vision/" class="uael-sub-menu-item">MCC/MEC Mission &#038; Vision</a></li>
+	<li id="menu-item-355" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/terms-and-conditions/" class="uael-sub-menu-item">Disclaimer</a></li>
+	<li id="menu-item-34072" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/privacy-policy/" class="uael-sub-menu-item">Privacy Policy</a></li>
+</ul>
+</li>
+<li id="menu-item-9" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">Services<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-33324" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/dua-request/" class="uael-sub-menu-item">Dua Request</a></li>
+	<li id="menu-item-7382" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/marriage-services/" class="uael-sub-menu-item">Marriage Services</a></li>
+	<li id="menu-item-20043" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/funeral-services/" class="uael-sub-menu-item">Funeral Services</a></li>
+	<li id="menu-item-360" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="https://mccchicago.org/hall-reservation/" class="uael-sub-menu-item">Hall Reservation<span class='uael-menu-toggle sub-arrow uael-menu-child-1'><i class='fa'></i></span></a></div>
+	<ul class="sub-menu">
+		<li id="menu-item-3601" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mcc-hall-reservation/" class="uael-sub-menu-item">MCC Hall Reservation</a></li>
+		<li id="menu-item-3598" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mec-banquet-hall/" class="uael-sub-menu-item">MEC Banquet Hall</a></li>
+	</ul>
+</li>
+	<li id="menu-item-35697" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/business-listing/" class="uael-sub-menu-item">MCC Community Business Directory</a></li>
+	<li id="menu-item-356" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/counseling/" class="uael-sub-menu-item">Counseling</a></li>
+	<li id="menu-item-3633" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/interfaith/" class="uael-sub-menu-item">Interfaith &#038; Outreach</a></li>
+	<li id="menu-item-28866" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/dawah/" class="uael-sub-menu-item">Dawah</a></li>
+	<li id="menu-item-357" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="https://mccchicago.org/membership-application-form/" class="uael-sub-menu-item">Membership</a></li>
+	<li id="menu-item-363" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/zakat-request/" class="uael-sub-menu-item">Zakat Request</a></li>
+	<li id="menu-item-3015" class="menu-item menu-item-type-post_type menu-item-object-post uael-creative-menu"><a href="https://mccchicago.org/mccs-partnership-with-muhsen-for-special-needs-families/" class="uael-sub-menu-item">Special Needs Families Form</a></li>
+	<li id="menu-item-33983" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/vehicle-donation/" class="uael-sub-menu-item">Vehicle Donation</a></li>
+</ul>
+</li>
+<li id="menu-item-371" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">Islam<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-373" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/about-the-quran/" class="uael-sub-menu-item">Qur&#8217;an</a></li>
+	<li id="menu-item-374" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/hadith/" class="uael-sub-menu-item">Hadith</a></li>
+	<li id="menu-item-375" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/praying/" class="uael-sub-menu-item">Praying</a></li>
+	<li id="menu-item-376" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/charity/" class="uael-sub-menu-item">Charity</a></li>
+	<li id="menu-item-377" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/fasting/" class="uael-sub-menu-item">Fasting</a></li>
+	<li id="menu-item-378" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/hajj/" class="uael-sub-menu-item">Pilgrimage “Hajj”</a></li>
+</ul>
+</li>
+<li id="menu-item-34002" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">News &#038; Events<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-9938" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="https://mccchicago.org/all-events/" class="uael-sub-menu-item">Event Calendar</a></li>
+	<li id="menu-item-21738" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/news-and-events/" class="uael-sub-menu-item">News and Events</a></li>
+	<li id="menu-item-3969" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="https://mccchicago.org/the-message/" class="uael-sub-menu-item">The Message</a></li>
+</ul>
+</li>
+<li id="menu-item-14" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">Youth<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-570" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mcc-youth-council/" class="uael-sub-menu-item">MCC Youth Council</a></li>
+	<li id="menu-item-36415" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/mec-youth-council/" class="uael-sub-menu-item">MEC Youth Council</a></li>
+</ul>
+</li>
+<li id="menu-item-10" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">Schools<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-1737" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="http://www.mccacademy.org/" class="uael-sub-menu-item">Mcc Academy (FTS)</a></li>
+	<li id="menu-item-12113" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="http://www.mccchicagosundayschool.org/" class="uael-sub-menu-item">MCC Sunday School</a></li>
+	<li id="menu-item-1738" class="menu-item menu-item-type-custom menu-item-object-custom uael-creative-menu"><a href="http://www.mecsundayschool.org" class="uael-sub-menu-item">MEC Sunday School</a></li>
+	<li id="menu-item-368" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/darul-uloom/" class="uael-sub-menu-item">MCC Darul Uloom &#038; Sat School</a></li>
+</ul>
+</li>
+<li id="menu-item-34003" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children parent uael-has-submenu uael-creative-menu"><div class="uael-has-submenu-container"><a href="#" class="uael-menu-item">Contact<span class='uael-menu-toggle sub-arrow uael-menu-child-0'><i class='fa'></i></span></a></div>
+<ul class="sub-menu">
+	<li id="menu-item-2216" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/contact-us/" class="uael-sub-menu-item">Contact Us</a></li>
+	<li id="menu-item-34004" class="menu-item menu-item-type-post_type menu-item-object-page uael-creative-menu"><a href="https://mccchicago.org/visit-mcc/" class="uael-sub-menu-item">Visit MCC</a></li>
+</ul>
+</li>
+</ul></nav>
+																	<div class="elementor-clickable uael-flyout-close" tabindex="0">
+									<i aria-hidden="true" class="far fa-window-close"></i>								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+							</div>
+				</div>
+				<div class="elementor-element elementor-element-d1f8444 elementor-widget__width-auto elementor-hidden-phone elementor-widget elementor-widget-button" data-id="d1f8444" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://mccchicago.org/mcc-membership">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Membership</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<div class="elementor-element elementor-element-120a49e e-grid-align-right elementor-widget__width-auto elementor-hidden-mobile elementor-hidden-desktop elementor-hidden-tablet elementor-shape-rounded elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="120a49e" data-element_type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook-f elementor-animation-grow elementor-repeater-item-c2b9c6c" href="https://www.facebook.com/Muslim-Community-Center-MCC-144124968953648/" target="_blank">
+						<span class="elementor-screen-only">Facebook-f</span>
+						<i class="fab fa-facebook-f"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-twitter elementor-animation-grow elementor-repeater-item-661df76" href="https://twitter.com/mcc_chicago" target="_blank">
+						<span class="elementor-screen-only">Twitter</span>
+						<i class="fab fa-twitter"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-youtube elementor-animation-grow elementor-repeater-item-6f087d9" href="https://www.youtube.com/channel/UCzFLx26wWIJJo8HKTq7pWMw" target="_blank">
+						<span class="elementor-screen-only">Youtube</span>
+						<i class="fab fa-youtube"></i>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</header>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-081f23c elementor-hidden-desktop elementor-hidden-tablet elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="081f23c" data-element_type="section" data-settings="{&quot;_ha_eqh_enable&quot;:false}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-a2ff3b6" data-id="a2ff3b6" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d3de4f0 elementor-mobile-align-justify elementor-widget elementor-widget-button" data-id="d3de4f0" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="/donate/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">DONATE NOW</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-8695cdb" data-id="8695cdb" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-35fa4a3 elementor-mobile-align-justify elementor-widget elementor-widget-button" data-id="35fa4a3" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="/membership-application-form/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">MEMBERSHIP</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-e24cbac elementor-hidden-desktop elementor-hidden-tablet elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="e24cbac" data-element_type="section" data-settings="{&quot;_ha_eqh_enable&quot;:false}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-d76a1e6" data-id="d76a1e6" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5f758ad elementor-mobile-align-justify elementor-widget elementor-widget-button" data-id="5f758ad" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://donate.mccchicago.org/mcc-ansar/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">MCC ANSAR</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+		<main id="content" class="site-main">
+
+			<div class="page-header">
+			<h1 class="entry-title">The page can&rsquo;t be found.</h1>
+		</div>
+	
+	<div class="page-content">
+		<p>It looks like nothing was found at this location.</p>
+	</div>
+
+</main>
+		<div data-elementor-type="footer" data-elementor-id="22493" class="elementor elementor-22493 elementor-location-footer" data-elementor-settings="{&quot;ha_cmc_init_switcher&quot;:&quot;no&quot;}" data-elementor-post-type="elementor_library">
+					<footer class="elementor-section elementor-top-section elementor-element elementor-element-0bcf949 elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="0bcf949" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;_ha_eqh_enable&quot;:false}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-437d714" data-id="437d714" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-ae8a2eb elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="ae8a2eb" data-element_type="section" data-settings="{&quot;_ha_eqh_enable&quot;:false}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-07f6e4c" data-id="07f6e4c" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-3873c20 elementor-widget elementor-widget-image" data-id="3873c20" data-element_type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://mccchicago.org">
+							<img fetchpriority="high" width="400" height="400" src="https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo.png" class="attachment-full size-full wp-image-13259" alt="" srcset="https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo.png 400w, https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo-300x300.png 300w, https://mccchicago.org/wp-content/uploads/2019/05/New-MCC-New-Logo-100x100.png 100w" sizes="(max-width: 400px) 100vw, 400px" />								</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-ee78299" data-id="ee78299" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b03571f elementor-widget elementor-widget-text-editor" data-id="b03571f" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Muslim Community Center<br /><a href="https://goo.gl/Zj6GPl" target="_blank" rel="noopener">4380 N. Elston Ave. Chicago, IL 60641</a><br />Office: (773) 725-9047 <br />Monday-Thursday: 12:00 pm – 7:00 pm <br />Friday: 10:00 am – 6:00 pm<br />Saturday-Sunday: 9:00 am – 6:00 pm</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-8f62a18 elementor-widget elementor-widget-text-editor" data-id="8f62a18" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>MCC Academy (Skokie Campus)<br /><a href="https://goo.gl/maps/vTvygi59Wp12" target="_blank" rel="noopener">9301 Gross Point Rd, Skokie, IL 60076</a> <br />Office: (224) 534-7638</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-a104277" data-id="a104277" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0f1b71f elementor-widget elementor-widget-text-editor" data-id="0f1b71f" data-element_type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Muslim Education Center/ Mosque <br />MCC Academy (Morton Grove Campus) <br /><a href="https://goo.gl/3fIUJq" target="_blank" rel="noopener">8601 Menard Ave. Morton Grove, IL 60053</a><br />Office: (847) 581-9410 </p><div><span style="font-family: tahoma, sans-serif;">MEC &#8211; MG</span></div><div><span style="font-family: tahoma, sans-serif;">Monday &#8211; Sunday &#8211; 9 AM &#8211; 5 PM</span></div><div><span style="font-family: tahoma, sans-serif;"> </span></div><div><span style="font-family: tahoma, sans-serif;">MCC</span></div><div><span style="font-family: tahoma, sans-serif;">Mon, Tues, Wed, Fri, Sat &#8211; 11 AM- 7 PM</span></div><div><span style="font-family: tahoma, sans-serif;">Sun, Thurs &#8211; 9 AM- 5 PM</span></div>								</div>
+				</div>
+				<div class="elementor-element elementor-element-25c26f0 elementor-widget elementor-widget-button" data-id="25c26f0" data-element_type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://mccchicago.org/visit-mcc/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Visit MCC</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-9f0cb69" data-id="9f0cb69" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-635c514 elementor-widget elementor-widget-heading" data-id="635c514" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Get In Touch With Us!</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-27ef10a elementor-widget elementor-widget-heading" data-id="27ef10a" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default"><a href="tel:7737259047">(773) 725-9047</a></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-c34314d elementor-widget elementor-widget-heading" data-id="c34314d" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default"><a href="mailto:MCC@mccchicago.org">MCC@MccChicago.org</a></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-417006d elementor-button-align-stretch elementor-widget elementor-widget-form" data-id="417006d" data-element_type="widget" data-settings="{&quot;button_width&quot;:&quot;33&quot;,&quot;step_next_label&quot;:&quot;Next&quot;,&quot;step_previous_label&quot;:&quot;Previous&quot;,&quot;step_type&quot;:&quot;number_text&quot;,&quot;step_icon_shape&quot;:&quot;circle&quot;}" data-widget_type="form.default">
+				<div class="elementor-widget-container">
+							<form class="elementor-form" method="post" name="New Form" aria-label="New Form">
+			<input type="hidden" name="post_id" value="22493"/>
+			<input type="hidden" name="form_id" value="417006d"/>
+			<input type="hidden" name="referer_title" value="Page not found" />
+
+			
+			<div class="elementor-form-fields-wrapper elementor-labels-">
+								<div class="elementor-field-type-email elementor-field-group elementor-column elementor-field-group-email elementor-col-66 elementor-field-required">
+												<label for="form-field-email" class="elementor-field-label elementor-screen-only">
+								Email							</label>
+														<input size="1" type="email" name="form_fields[email]" id="form-field-email" class="elementor-field elementor-size-md  elementor-field-textual" placeholder="enter your email address" required="required">
+											</div>
+								<div class="elementor-field-group elementor-column elementor-field-type-submit elementor-col-33 e-form__buttons">
+					<button class="elementor-button elementor-size-md" type="submit">
+						<span class="elementor-button-content-wrapper">
+																						<span class="elementor-button-text">SUBSCRIBE</span>
+													</span>
+					</button>
+				</div>
+			</div>
+		</form>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-114b1fd elementor-widget elementor-widget-heading" data-id="114b1fd" data-element_type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Follow us on:</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-63e55df elementor-shape-circle e-grid-align-left elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="63e55df" data-element_type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook-f elementor-animation-pulse-grow elementor-repeater-item-d6bcc11" href="https://www.facebook.com/Muslim-Community-Center-MCC-144124968953648/" target="_blank">
+						<span class="elementor-screen-only">Facebook-f</span>
+						<i class="fab fa-facebook-f"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-twitter elementor-animation-pulse-grow elementor-repeater-item-f40f448" href="https://twitter.com/mcc_chicago" target="_blank">
+						<span class="elementor-screen-only">Twitter</span>
+						<i class="fab fa-twitter"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-youtube elementor-animation-pulse-grow elementor-repeater-item-2ffaac1" href="https://www.youtube.com/channel/UCzFLx26wWIJJo8HKTq7pWMw" target="_blank">
+						<span class="elementor-screen-only">Youtube</span>
+						<i class="fab fa-youtube"></i>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</footer>
+				</div>
+		
+<script type='text/javascript'>
+/* <![CDATA[ */
+var hasJetBlogPlaylist = 0;
+/* ]]> */
+</script>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/hello-elementor\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				;
+				(function($, w) {
+					'use strict';
+					let $window = $(w);
+
+					$(document).ready(function() {
+
+						let isEnable = "";
+						let isEnableLazyMove = "";
+						let speed = isEnableLazyMove ? '0.7' : '0.2';
+
+						if( !isEnable ) {
+							return;
+						}
+
+						if (typeof haCursor == 'undefined' || haCursor == null) {
+							initiateHaCursorObject(speed);
+						}
+
+						setTimeout(function() {
+							let targetCursor = $('.ha-cursor');
+							if (targetCursor) {
+								if (!isEnable) {
+									$('body').removeClass('hm-init-default-cursor-none');
+									$('.ha-cursor').addClass('ha-init-hide');
+								} else {
+									$('body').addClass('hm-init-default-cursor-none');
+									$('.ha-cursor').removeClass('ha-init-hide');
+								}
+							}
+						}, 500);
+
+					});
+
+				}(jQuery, window));
+			</script>
+		
+					<script>
+				const lazyloadRunObserver = () => {
+					const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+					const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+						entries.forEach( ( entry ) => {
+							if ( entry.isIntersecting ) {
+								let lazyloadBackground = entry.target;
+								if( lazyloadBackground ) {
+									lazyloadBackground.classList.add( 'e-lazyloaded' );
+								}
+								lazyloadBackgroundObserver.unobserve( entry.target );
+							}
+						});
+					}, { rootMargin: '200px 0px 200px 0px' } );
+					lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+						lazyloadBackgroundObserver.observe( lazyloadBackground );
+					} );
+				};
+				const events = [
+					'DOMContentLoaded',
+					'elementor/lazyload/observe',
+				];
+				events.forEach( ( event ) => {
+					document.addEventListener( event, lazyloadRunObserver );
+				} );
+			</script>
+			<script src="https://mccchicago.org/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3" id="jquery-ui-core-js"></script>
+<script src="https://mccchicago.org/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.13.3" id="jquery-ui-datepicker-js"></script>
+<script id="jquery-ui-datepicker-js-after">
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"Close","currentText":"Today","monthNames":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthNamesShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"nextText":"Next","prevText":"Previous","dayNames":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"dayNamesShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"dayNamesMin":["S","M","T","W","T","F","S"],"dateFormat":"MM d, yy","firstDay":0,"isRTL":false});});
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/js/jquery.typewatch.js?ver=7.22.0" id="mec-typekit-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/featherlight/featherlight.js?ver=7.22.0" id="featherlight-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/select2/select2.full.min.js?ver=7.22.0" id="mec-select2-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/js/mec-general-calendar.js?ver=7.22.0" id="mec-general-calendar-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/tooltip/tooltip.js?ver=7.22.0" id="mec-tooltip-script-js"></script>
+<script id="mec-frontend-script-js-extra">
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"6LfqEqkZAAAAAPwBxOt6OL9p-O1oLRgR4BN9NgN9","ajax_url":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","fes_nonce":"c44fc5bf75","fes_thankyou_page_time":"2000","fes_upload_nonce":"3218c0305c","current_year":"2026","current_month":"02","datepicker_format":"mm\/dd\/yy&m\/d\/Y"};
+var mecdata = {"day":"day","days":"days","hour":"hour","hours":"hours","minute":"minute","minutes":"minutes","second":"second","seconds":"seconds","next":"Next","prev":"Prev","elementor_edit_mode":"no","recapcha_key":"6LfqEqkZAAAAAPwBxOt6OL9p-O1oLRgR4BN9NgN9","ajax_url":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","fes_nonce":"c44fc5bf75","fes_thankyou_page_time":"2000","fes_upload_nonce":"3218c0305c","current_year":"2026","current_month":"02","datepicker_format":"mm\/dd\/yy&m\/d\/Y"};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/js/frontend.js?ver=7.22.0" id="mec-frontend-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/js/events.js?ver=7.22.0" id="mec-events-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/lity/lity.min.js?ver=7.22.0" id="mec-lity-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/colorbrightness/colorbrightness.min.js?ver=7.22.0" id="mec-colorbrightness-script-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/modern-events-calendar/assets/packages/owl-carousel/owl.carousel.min.js?ver=7.22.0" id="mec-owl-carousel-script-js"></script>
+<script src="//www.google.com/recaptcha/api.js?hl=en-US&amp;ver=7.22.0" id="recaptcha-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/breeze/assets/js/js-front-end/breeze-lazy-load.min.js?ver=2.2.14" id="breeze-lazy-js"></script>
+<script id="breeze-lazy-js-after">
+document.addEventListener("DOMContentLoaded", function () {
+								    const lazyLoadInstance = new LazyLoad({
+						    elements_selector: ".br-lazy",
+						    data_src: "breeze",
+						    data_srcset: "brsrcset",
+						    data_sizes: "brsizes",
+						    class_loaded: "br-loaded",
+						    threshold: 300,
+								    });
+						});
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=3.29.0" id="elementor-webpack-runtime-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=3.29.0" id="elementor-frontend-modules-js"></script>
+<script id="elementor-frontend-js-extra">
+var uael_particles_script = {"uael_particles_url":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/min-js\/uael-particles.min.js","particles_url":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/lib\/particles\/particles.min.js","snowflakes_image":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/snowflake.svg","gift":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/gift.png","tree":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/tree.png","skull":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/skull.png","ghost":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/ghost.png","moon":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/moon.png","bat":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/bat.png","pumpkin":"https:\/\/mccchicago.org\/wp-content\/plugins\/ultimate-elementor\/assets\/img\/pumpkin.png"};
+</script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnTwitter":"Share on Twitter","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},
+"hasCustomBreakpoints":false},"version":"3.29.0","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"e_local_google_fonts":true,"theme_builder_v2":true,"editor_v2":true,"home_screen":true,"cloud-library":true,"e_opt_in_v4_page":true},"urls":{"assets":"https:\/\/mccchicago.org\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/mccchicago.org\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"9503870b53"},"swiperClass":"swiper","settings":{"editorPreferences":[]},"kit":{"body_background_background":"classic","active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","ha_rpb_enable":"no"},"post":{"id":0,"title":"Page not found &#8211; Muslim Community Center","excerpt":""}};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=3.29.0" id="elementor-frontend-js"></script>
+<script id="elementor-frontend-js-after">
+window.scope_array = [];
+								window.backend = 0;
+								jQuery.cachedScript = function( url, options ) {
+									// Allow user to set any option except for dataType, cache, and url.
+									options = jQuery.extend( options || {}, {
+										dataType: "script",
+										cache: true,
+										url: url
+									});
+									// Return the jqXHR object so we can chain callbacks.
+									return jQuery.ajax( options );
+								};
+							    jQuery( window ).on( "elementor/frontend/init", function() {
+									elementorFrontend.hooks.addAction( "frontend/element_ready/global", function( $scope, $ ){
+										if ( "undefined" == typeof $scope ) {
+												return;
+										}
+										if ( $scope.hasClass( "uael-particle-yes" ) ) {
+											window.scope_array.push( $scope );
+											$scope.find(".uael-particle-wrapper").addClass("js-is-enabled");
+										}else{
+											return;
+										}
+										if(elementorFrontend.isEditMode() && $scope.find(".uael-particle-wrapper").hasClass("js-is-enabled") && window.backend == 0 ){
+											var uael_url = uael_particles_script.uael_particles_url;
+
+											jQuery.cachedScript( uael_url );
+											window.backend = 1;
+										}else if(elementorFrontend.isEditMode()){
+											var uael_url = uael_particles_script.uael_particles_url;
+											jQuery.cachedScript( uael_url ).done(function(){
+												var flag = true;
+											});
+										}
+									});
+								});
+
+								// Added both `document` and `window` event listeners to address issues where some users faced problems with the `document` event not triggering as expected.
+								// Define cachedScript globally to avoid redefining it.
+
+								jQuery.cachedScript = function(url, options) {
+									options = jQuery.extend(options || {}, {
+										dataType: "script",
+										cache: true,
+										url: url
+									});
+									return jQuery.ajax(options); // Return the jqXHR object so we can chain callbacks
+								};
+
+								let uael_particle_loaded = false; //flag to prevent multiple script loads.
+
+								jQuery( document ).on( "ready elementor/popup/show", () => {
+										loadParticleScript();
+								});
+
+								jQuery( window ).one( "elementor/frontend/init", () => {
+								 	if (!uael_particle_loaded) {
+										loadParticleScript();
+									}
+								});
+								
+								function loadParticleScript(){
+								 	// Use jQuery to check for the presence of the element
+									if (jQuery(".uael-particle-yes").length < 1) {
+										return;
+									}
+									
+									uael_particle_loaded = true;
+									var uael_url = uael_particles_script.uael_particles_url;
+									// Call the cachedScript function
+									jQuery.cachedScript(uael_url);
+								}
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1" id="smartmenus-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/ultimate-elementor/assets/min-js/uael-nav-menu.min.js?ver=1.39.6" id="uael-nav-menu-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/ultimate-elementor/assets/lib/jquery-element-resize/jquery_resize.min.js?ver=1.39.6" id="uael-element-resize-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/ultimate-elementor/assets/lib/js-cookie/js_cookie.min.js?ver=1.39.6" id="uael-cookie-lib-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor-pro/assets/lib/sticky/jquery.sticky.min.js?ver=3.30.0" id="e-sticky-js"></script>
+<script id="happy-elementor-addons-js-extra">
+var HappyLocalize = {"ajax_url":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","nonce":"246da4c081","pdf_js_lib":"https:\/\/mccchicago.org\/wp-content\/plugins\/happy-elementor-addons\/assets\/vendor\/pdfjs\/lib"};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/happy-elementor-addons/assets/js/happy-addons.min.js?ver=3.16.5" id="happy-elementor-addons-js"></script>
+<script id="happy-addons-pro-js-extra">
+var HappyProLocalize = {"ajax_url":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","nonce":"470951214f"};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/happy-elementor-addons-pro/assets/js/happy-addons-pro.js?ver=2.19.0" id="happy-addons-pro-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/happy-elementor-addons/assets/js/extension-reading-progress-bar.min.js?ver=3.16.5" id="happy-reading-progress-bar-js"></script>
+<script id="gforms_recaptcha_recaptcha-js-extra">
+var gforms_recaptcha_recaptcha_strings = {"nonce":"d46f031fd2","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https:\/\/mccchicago.org\/wp-content\/plugins\/gravityforms\/images\/spinner.svg","connection_type":"classic","disable_badge":"1","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LeOEEEqAAAAAERRzmfU981-eiAmJf0dN-96pvZb"};
+</script>
+<script src="https://www.google.com/recaptcha/api.js?render=6LeOEEEqAAAAAERRzmfU981-eiAmJf0dN-96pvZb&amp;ver=1.7.0" id="gforms_recaptcha_recaptcha-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min.js?ver=3.30.0" id="elementor-pro-webpack-runtime-js"></script>
+<script src="https://mccchicago.org/wp-includes/js/dist/hooks.min.js?ver=4d63a3d491d11ffd8ac6" id="wp-hooks-js"></script>
+<script src="https://mccchicago.org/wp-includes/js/dist/i18n.min.js?ver=5e580eb46a90c2b997e6" id="wp-i18n-js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/mccchicago.org\/wp-admin\/admin-ajax.php","nonce":"963fe300d0","urls":{"assets":"https:\/\/mccchicago.org\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/mccchicago.org\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},
+"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/mccchicago.org\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.30.0" id="elementor-pro-frontend-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=3.30.0" id="pro-elements-handlers-js"></script>
+<script id="jet-blog-js-extra">
+var JetBlogSettings = {"ajaxurl":"https:\/\/mccchicago.org\/wp-content\/uploads\/2016\/05\/logo.png\/?nocache=1772261137&jet_blog_ajax=1"};
+</script>
+<script src="https://mccchicago.org/wp-content/plugins/jet-blog/assets/js/jet-blog.min.js?ver=2.4.4" id="jet-blog-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/powerpack-elements/assets/lib/tooltipster/tooltipster.min.js?ver=2.12.2" id="pp-tooltipster-js"></script>
+<script src="https://mccchicago.org/wp-content/plugins/powerpack-elements/assets/js/min/frontend-tooltip.min.js?ver=2.12.2" id="pp-elements-tooltip-js"></script>
+
+</body>
+</html>

@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muslim Community Center – Chicago | MCC</title>
+  <meta name="description" content="Muslim Community Center (MCC) has served the Chicago Muslim community since 1969, operating two masjids, an academy, and a wide range of community services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── Homepage-specific extras ── */
+
+    /* Donate section */
+    .donate-section {
+      background: var(--color-dark-3);
+      position: relative;
+      overflow: hidden;
+      padding: var(--space-3xl) 0;
+      text-align: center;
+    }
+    .donate-section__pattern {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='0.8'%3E%3Crect x='10' y='10' width='60' height='60'/%3E%3Crect x='10' y='10' width='60' height='60' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .donate-section__orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .donate-section__orb--1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(26,107,53,0.35), transparent);
+      top: -200px; left: -100px;
+    }
+    .donate-section__orb--2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,151,58,0.25), transparent);
+      bottom: -150px; right: 0;
+    }
+    .donate-section .container { position: relative; z-index: 1; }
+
+    /* Big number highlight */
+    .donate-stats {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3xl);
+      margin: var(--space-xl) 0 var(--space-2xl);
+      flex-wrap: wrap;
+    }
+    .donate-stat { text-align: center; }
+    .donate-stat__num {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--color-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .donate-stat__label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 0.3rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Community quote strip */
+    .quote-strip {
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      padding: var(--space-2xl) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='0.5'%3E%3Crect x='5' y='5' width='50' height='50'/%3E%3Crect x='5' y='5' width='50' height='50' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .quote-strip .container { position: relative; z-index: 1; }
+    .quote-strip blockquote {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quote-strip blockquote p {
+      font-family: var(--font-heading);
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-style: italic;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.65;
+      margin-bottom: var(--space-lg);
+    }
+    .quote-strip blockquote cite {
+      font-size: 0.85rem;
+      color: var(--color-gold-light);
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      line-height: 0.5;
+      color: rgba(255,255,255,0.12);
+      display: block;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Event cards section title accent */
+    .events-accent {
+      position: absolute;
+      left: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 80%;
+      background: linear-gradient(to bottom, var(--color-gold), var(--color-primary));
+      border-radius: 4px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       ANNOUNCEMENT BAR
+       ═══════════════════════════════════════════════ -->
+  <div class="announcement-bar" id="announcementBar">
+    <span>🌙 Ramadan Mubarak! Special Taraweeh programs are underway — <a href="events.html">View full schedule</a></span>
+    <button class="announcement-bar__close" onclick="document.getElementById('announcementBar').remove()" aria-label="Close">✕</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="prayer-times.html" class="nav-link">Prayer Times</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link">Services ▾</a>
+            <div class="dropdown">
+              <a href="#">Marriage Services</a>
+              <a href="#">Funeral Services</a>
+              <a href="#">Hall Reservations</a>
+              <a href="#">Counseling</a>
+              <a href="#">Zakat Assistance</a>
+              <a href="#">Business Directory</a>
+              <a href="#">Dawah Programs</a>
+            </div>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="events.html" class="nav-link">Events &amp; News ▾</a>
+            <div class="dropdown">
+              <a href="#">Event Calendar</a>
+              <a href="#">Announcements</a>
+              <a href="#">The Message (Newsletter)</a>
+            </div>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+              <a href="#">Islamic Resources</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="btn btn--gold btn--sm">Donate</a>
+          </li>
+        </ul>
+
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Next: Asr at 4:32 PM</span>
+        </div>
+
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color: var(--color-gold); font-weight: 700;">Donate</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <!-- Backgrounds -->
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__pattern" aria-hidden="true"></div>
+
+    <!-- Ambient orbs -->
+    <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+    <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
+
+    <!-- Rotating Islamic geometric star (top right) -->
+    <div class="hero__geo" aria-hidden="true">
+      <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <circle cx="150" cy="150" r="140" stroke="rgba(200,151,58,0.12)" stroke-width="1"/>
+        <circle cx="150" cy="150" r="120" stroke="rgba(200,151,58,0.08)" stroke-width="0.8"/>
+        <!-- 8-pointed star – two overlapping squares -->
+        <rect x="55" y="55" width="190" height="190" stroke="rgba(200,151,58,0.18)" stroke-width="1.2" fill="none"/>
+        <rect x="55" y="55" width="190" height="190" stroke="rgba(200,151,58,0.18)" stroke-width="1.2" fill="none" transform="rotate(45 150 150)"/>
+        <!-- Diagonals -->
+        <line x1="150" y1="30"  x2="150" y2="270" stroke="rgba(200,151,58,0.07)" stroke-width="0.8"/>
+        <line x1="30"  y1="150" x2="270" y2="150" stroke="rgba(200,151,58,0.07)" stroke-width="0.8"/>
+        <line x1="55"  y1="55"  x2="245" y2="245" stroke="rgba(200,151,58,0.07)" stroke-width="0.8"/>
+        <line x1="245" y1="55"  x2="55"  y2="245" stroke="rgba(200,151,58,0.07)" stroke-width="0.8"/>
+        <!-- Inner star pattern -->
+        <circle cx="150" cy="150" r="55" stroke="rgba(200,151,58,0.14)" stroke-width="1"/>
+        <circle cx="150" cy="150" r="28" stroke="rgba(200,151,58,0.18)" stroke-width="1.2"/>
+        <circle cx="150" cy="150" r="8"  fill="rgba(200,151,58,0.20)"/>
+        <!-- Corner accents -->
+        <circle cx="55"  cy="55"  r="4" fill="rgba(200,151,58,0.22)"/>
+        <circle cx="245" cy="55"  r="4" fill="rgba(200,151,58,0.22)"/>
+        <circle cx="55"  cy="245" r="4" fill="rgba(200,151,58,0.22)"/>
+        <circle cx="245" cy="245" r="4" fill="rgba(200,151,58,0.22)"/>
+        <!-- Tiny inner ring corners -->
+        <circle cx="150" cy="30"  r="3" fill="rgba(200,151,58,0.18)"/>
+        <circle cx="150" cy="270" r="3" fill="rgba(200,151,58,0.18)"/>
+        <circle cx="30"  cy="150" r="3" fill="rgba(200,151,58,0.18)"/>
+        <circle cx="270" cy="150" r="3" fill="rgba(200,151,58,0.18)"/>
+      </svg>
+
+      <!-- Inner counter-rotating ring -->
+      <div class="hero__geo-inner">
+        <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <rect x="20" y="20" width="180" height="180" stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none"/>
+          <rect x="20" y="20" width="180" height="180" stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none" transform="rotate(45 110 110)"/>
+          <circle cx="110" cy="110" r="80" stroke="rgba(255,255,255,0.04)" stroke-width="0.8"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero__content">
+
+        <div class="hero__eyebrow">
+          <span></span>
+          Serving Chicago Since 1969
+        </div>
+
+        <h1 class="hero__title">
+          Your Home for<br/>
+          <em class="text-gradient-gold" style="font-style:normal;">Faith, Community</em><br/>
+          &amp; Service
+        </h1>
+
+        <p class="hero__desc">
+          The Muslim Community Center has been a cornerstone of Chicago's Muslim
+          community for over 55 years — offering worship, education, and essential
+          services across two masjids.
+        </p>
+
+        <div class="hero__actions">
+          <a href="prayer-times.html" class="btn btn--gold btn--lg">View Prayer Times</a>
+          <a href="services.html" class="btn btn--outline-white btn--lg">Our Services</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating prayer times card -->
+    <div class="hero__prayer-card" aria-label="Today's prayer times">
+      <div class="prayer-card__title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Today's Prayer Times
+      </div>
+      <div class="prayer-card__date" id="heroDate">Loading...</div>
+      <div class="prayer-time-list">
+        <div class="prayer-time-item"><span class="prayer-name">Fajr</span><span class="prayer-time">5:48 AM</span></div>
+        <div class="prayer-time-item"><span class="prayer-name">Sunrise</span><span class="prayer-time">7:12 AM</span></div>
+        <div class="prayer-time-item"><span class="prayer-name">Dhuhr</span><span class="prayer-time">12:30 PM</span></div>
+        <div class="prayer-time-item current"><span class="prayer-name">⟶ Asr</span><span class="prayer-time">4:32 PM</span></div>
+        <div class="prayer-time-item"><span class="prayer-name">Maghrib</span><span class="prayer-time">6:15 PM</span></div>
+        <div class="prayer-time-item"><span class="prayer-name">Isha</span><span class="prayer-time">7:45 PM</span></div>
+      </div>
+      <a href="prayer-times.html" class="btn btn--outline-white btn--sm" style="margin-top:var(--space-md);width:100%;justify-content:center;">Full Schedule →</a>
+    </div>
+
+    <!-- Mosque silhouette SVG -->
+    <svg class="hero__mosque" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="mosqueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%"   stop-color="white" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0.04"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#mosqueGrad)">
+        <!-- Ground strip -->
+        <rect x="0" y="196" width="1440" height="4"/>
+        <!-- Left wing -->
+        <rect x="152" y="168" width="172" height="32"/>
+        <!-- Left small dome -->
+        <path d="M152,168 A86,52 0 0 0 324,168 Z"/>
+        <!-- Right wing -->
+        <rect x="1116" y="168" width="172" height="32"/>
+        <!-- Right small dome -->
+        <path d="M1116,168 A86,52 0 0 0 1288,168 Z"/>
+        <!-- Main building body -->
+        <rect x="300" y="148" width="840" height="52"/>
+        <!-- Medium left dome -->
+        <path d="M324,148 A96,68 0 0 0 516,148 Z"/>
+        <!-- Medium right dome -->
+        <path d="M924,148 A96,68 0 0 0 1116,148 Z"/>
+        <!-- Central large dome -->
+        <path d="M516,148 A204,128 0 0 0 924,148 Z"/>
+        <!-- Left minaret body -->
+        <rect x="152" y="28" width="24" height="140"/>
+        <!-- Left minaret platform band -->
+        <rect x="143" y="100" width="42" height="9"/>
+        <!-- Left minaret spire -->
+        <polygon points="152,28 164,2 176,28"/>
+        <!-- Right minaret body -->
+        <rect x="1264" y="28" width="24" height="140"/>
+        <!-- Right minaret platform band -->
+        <rect x="1255" y="100" width="42" height="9"/>
+        <!-- Right minaret spire -->
+        <polygon points="1264,28 1276,2 1288,28"/>
+        <!-- Central doorway arch -->
+        <path d="M700,200 L700,162 A20,20 0 0 0 740,162 L740,200 Z"/>
+        <!-- Left arched windows -->
+        <path d="M330,192 L330,172 A15,15 0 0 0 360,172 L360,192 Z"/>
+        <path d="M390,192 L390,172 A15,15 0 0 0 420,172 L420,192 Z"/>
+        <path d="M450,192 L450,172 A15,15 0 0 0 480,172 L480,192 Z"/>
+        <!-- Right arched windows -->
+        <path d="M960,192 L960,172 A15,15 0 0 0 990,172 L990,192 Z"/>
+        <path d="M1020,192 L1020,172 A15,15 0 0 0 1050,172 L1050,192 Z"/>
+        <path d="M1080,192 L1080,172 A15,15 0 0 0 1110,172 L1110,192 Z"/>
+        <!-- Minaret slit windows -->
+        <rect x="158" y="52" width="12" height="20" rx="6"/>
+        <rect x="158" y="82" width="12" height="20" rx="6"/>
+        <rect x="1270" y="52" width="12" height="20" rx="6"/>
+        <rect x="1270" y="82" width="12" height="20" rx="6"/>
+      </g>
+      <!-- Window outline accents (slightly brighter) -->
+      <g fill="rgba(255,255,255,0.06)" stroke="none">
+        <path d="M330,192 L330,172 A15,15 0 0 0 360,172 L360,192 Z"/>
+        <path d="M390,192 L390,172 A15,15 0 0 0 420,172 L420,192 Z"/>
+        <path d="M450,192 L450,172 A15,15 0 0 0 480,172 L480,192 Z"/>
+        <path d="M960,192 L960,172 A15,15 0 0 0 990,172 L990,192 Z"/>
+        <path d="M1020,192 L1020,172 A15,15 0 0 0 1050,172 L1050,192 Z"/>
+        <path d="M1080,192 L1080,172 A15,15 0 0 0 1110,172 L1110,192 Z"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS BAR
+       ═══════════════════════════════════════════════ -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-bar__inner">
+        <div class="stat-item reveal">
+          <div class="stat-item__number" data-count="55">0</div>
+          <div class="stat-item__label">Years of Service</div>
+        </div>
+        <div class="stat-item reveal reveal--d1">
+          <div class="stat-item__number">2</div>
+          <div class="stat-item__label">Masjid Locations</div>
+        </div>
+        <div class="stat-item reveal reveal--d2">
+          <div class="stat-item__number" data-count="1000">0</div>
+          <div class="stat-item__label">Families Served</div>
+        </div>
+        <div class="stat-item reveal reveal--d3">
+          <div class="stat-item__number">5</div>
+          <div class="stat-item__label">Daily Prayers</div>
+        </div>
+        <div class="stat-item reveal reveal--d4">
+          <div class="stat-item__number" data-count="12">0</div>
+          <div class="stat-item__label">Community Programs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       QUICK ACCESS
+       ═══════════════════════════════════════════════ -->
+  <!-- Wave transition from stats to soft bg -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="60">
+      <path d="M0,60 C240,0 480,60 720,30 C960,0 1200,60 1440,30 L1440,60 L0,60 Z" fill="#f4f8f5"/>
+    </svg>
+  </div>
+
+  <section class="section section--soft" style="padding-top:var(--space-xl);">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Quick Access</span>
+        <h2 class="section__title">What can we help you with?</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="quick-links">
+        <a href="prayer-times.html" class="quick-link reveal reveal--d1">
+          <div class="quick-link__icon-wrap">🕌</div>
+          <div class="quick-link__label">Prayer Times</div>
+          <div class="quick-link__sub">Daily salah &amp; jamaat schedule</div>
+        </a>
+        <a href="events.html" class="quick-link reveal reveal--d2">
+          <div class="quick-link__icon-wrap">📅</div>
+          <div class="quick-link__label">Events &amp; News</div>
+          <div class="quick-link__sub">Programs &amp; announcements</div>
+        </a>
+        <a href="services.html" class="quick-link reveal reveal--d3">
+          <div class="quick-link__icon-wrap">🤝</div>
+          <div class="quick-link__label">Community Services</div>
+          <div class="quick-link__sub">Marriage, funeral, counseling</div>
+        </a>
+        <a href="#" class="quick-link reveal reveal--d4">
+          <div class="quick-link__icon-wrap">🎓</div>
+          <div class="quick-link__label">Education</div>
+          <div class="quick-link__sub">Academy, Sunday school &amp; more</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave back to white -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="60">
+      <path d="M0,0 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,0 L0,0 Z" fill="#f4f8f5"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       UPCOMING EVENTS
+       ═══════════════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Community Calendar</span>
+        <h2 class="section__title">Upcoming Events</h2>
+        <div class="divider"></div>
+        <p class="section__desc">Stay connected with programs, lectures, and community gatherings at MCC and MEC.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--space-md);position:relative;">
+
+        <div class="event-card reveal">
+          <div class="event-card__date">
+            <span class="month">Mar</span>
+            <span class="day">01</span>
+            <span class="year">2026</span>
+          </div>
+          <div class="event-card__body">
+            <span class="card__tag">Ramadan</span>
+            <h3>Taraweeh Prayers – Nightly Program</h3>
+            <p>Join us every night during Ramadan for Taraweeh prayers followed by a brief lecture. All community members welcome.</p>
+            <div class="event-meta">
+              <span>🕐 9:30 PM</span>
+              <span>📍 MCC Masjid (Elston)</span>
+              <span>📖 Free &amp; Open to All</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card reveal reveal--d1">
+          <div class="event-card__date">
+            <span class="month">Mar</span>
+            <span class="day">08</span>
+            <span class="year">2026</span>
+          </div>
+          <div class="event-card__body">
+            <span class="card__tag">Youth</span>
+            <h3>Youth Ramadan Workshop</h3>
+            <p>An interactive workshop designed for teens and young adults to deepen their understanding and appreciation of Ramadan.</p>
+            <div class="event-meta">
+              <span>🕐 6:00 PM</span>
+              <span>📍 MEC (Morton Grove)</span>
+              <span>👥 Ages 13–25</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card reveal reveal--d2">
+          <div class="event-card__date">
+            <span class="month">Mar</span>
+            <span class="day">29</span>
+            <span class="year">2026</span>
+          </div>
+          <div class="event-card__body">
+            <span class="card__tag">Eid</span>
+            <h3>Eid ul-Fitr 2026 Celebration</h3>
+            <p>Join the community for Eid prayer and celebration! Multiple Eid prayer times available at MCC and MEC.</p>
+            <div class="event-meta">
+              <span>🕐 7:30, 9:00 &amp; 10:30 AM</span>
+              <span>📍 MCC &amp; MEC Locations</span>
+              <span>🌙 Date TBC (moon sighting)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:var(--space-xl);" class="reveal">
+        <a href="events.html" class="btn btn--outline">View All Events →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       QURAN QUOTE STRIP
+       ═══════════════════════════════════════════════ -->
+  <div class="quote-strip">
+    <div class="container">
+      <blockquote>
+        <span class="quote-mark">"</span>
+        <p>And hold firmly to the rope of Allah all together and do not become divided.</p>
+        <cite>— Quran 3:103</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES
+       ═══════════════════════════════════════════════ -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="60">
+      <path d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z" fill="#f4f8f5"/>
+    </svg>
+  </div>
+
+  <section class="section section--soft" style="padding-top:var(--space-xl);">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">How We Serve You</span>
+        <h2 class="section__title">Community Services</h2>
+        <div class="divider"></div>
+        <p class="section__desc">MCC offers a comprehensive range of services to support our community through life's most important moments.</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="service-card reveal reveal--d1">
+          <div class="service-card__icon">💍</div>
+          <div class="service-card__title">Marriage Services</div>
+          <p class="service-card__desc">Nikah ceremony coordination, pre-marital counseling, and marriage documentation assistance for Muslim couples.</p>
+          <a href="services.html#marriage" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+        <div class="service-card reveal reveal--d2">
+          <div class="service-card__icon">🕊️</div>
+          <div class="service-card__title">Funeral Services</div>
+          <p class="service-card__desc">Complete Islamic funeral arrangements including ghusl, kafan, janazah prayer, and burial coordination.</p>
+          <a href="services.html#funeral" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+        <div class="service-card reveal reveal--d3">
+          <div class="service-card__icon">🏛️</div>
+          <div class="service-card__title">Hall Reservations</div>
+          <p class="service-card__desc">Reserve our spacious halls for weddings, banquets, seminars, and community events at MCC or MEC.</p>
+          <a href="services.html#halls" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+        <div class="service-card reveal reveal--d1">
+          <div class="service-card__icon">🧠</div>
+          <div class="service-card__title">Counseling</div>
+          <p class="service-card__desc">Confidential Islamic counseling services for individuals, couples, and families facing life challenges.</p>
+          <a href="services.html#counseling" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+        <div class="service-card reveal reveal--d2">
+          <div class="service-card__icon">🤲</div>
+          <div class="service-card__title">Zakat Assistance</div>
+          <p class="service-card__desc">Apply for zakat assistance or submit your zakat through MCC to help those in need within our community.</p>
+          <a href="services.html#zakat" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+        <div class="service-card reveal reveal--d3">
+          <div class="service-card__icon">🌍</div>
+          <div class="service-card__title">Interfaith Outreach</div>
+          <p class="service-card__desc">Building bridges with neighbors of all faiths through dialogue, education, and cooperative community programs.</p>
+          <a href="services.html#interfaith" class="btn btn--sm btn--outline">Learn More</a>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:var(--space-xl);" class="reveal">
+        <a href="services.html" class="btn btn--primary">View All Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       LOCATIONS
+       ═══════════════════════════════════════════════ -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="60">
+      <path d="M0,0 C360,60 1080,60 1440,0 L1440,0 L0,0 Z" fill="#f4f8f5"/>
+    </svg>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__label">Find Us</span>
+        <h2 class="section__title">Our Locations</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="location-card reveal reveal--d1">
+          <div class="location-card__map">🕌</div>
+          <div class="location-card__body">
+            <div class="location-card__name">MCC Masjid – Elston</div>
+            <div class="location-card__address">
+              4380 N. Elston Ave<br/>Chicago, IL 60641<br/>
+              📞 (773) 725-9047
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn--sm btn--outline">Get Directions →</a>
+          </div>
+        </div>
+        <div class="location-card reveal reveal--d2">
+          <div class="location-card__map">🏫</div>
+          <div class="location-card__body">
+            <div class="location-card__name">MCC Academy – Skokie</div>
+            <div class="location-card__address">
+              8601 N. Menard Ave<br/>Skokie, IL 60077<br/>
+              📞 (847) 329-0121
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn--sm btn--outline">Get Directions →</a>
+          </div>
+        </div>
+        <div class="location-card reveal reveal--d3">
+          <div class="location-card__map">🕌</div>
+          <div class="location-card__body">
+            <div class="location-card__name">MEC – Morton Grove</div>
+            <div class="location-card__address">
+              9000 Waukegan Rd<br/>Morton Grove, IL 60053<br/>
+              📞 (847) 966-7034
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn--sm btn--outline">Get Directions →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       DONATE CTA
+       ═══════════════════════════════════════════════ -->
+  <section class="donate-section">
+    <div class="donate-section__pattern" aria-hidden="true"></div>
+    <div class="donate-section__orb donate-section__orb--1" aria-hidden="true"></div>
+    <div class="donate-section__orb donate-section__orb--2" aria-hidden="true"></div>
+
+    <div class="container">
+      <span class="section__label" style="color:var(--color-gold-light);">Support Our Mission</span>
+      <h2 style="color:#fff;font-family:var(--font-heading);font-size:clamp(1.85rem,4vw,2.75rem);margin:var(--space-md) 0;" class="reveal">
+        Help MCC Continue Serving<br/>Our Community
+      </h2>
+      <div class="divider" style="margin:var(--space-md) auto var(--space-lg);"></div>
+
+      <div class="donate-stats reveal">
+        <div class="donate-stat">
+          <div class="donate-stat__num" data-count="55">0</div>
+          <div class="donate-stat__label">Years of Dedicated Service</div>
+        </div>
+        <div class="donate-stat">
+          <div class="donate-stat__num" data-count="1000">0</div>
+          <div class="donate-stat__label">Families Supported</div>
+        </div>
+        <div class="donate-stat">
+          <div class="donate-stat__num" data-count="5">0</div>
+          <div class="donate-stat__label">Daily Prayers Held</div>
+        </div>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.65);max-width:560px;margin:0 auto var(--space-xl);font-size:1rem;line-height:1.75;" class="reveal">
+        Your generous contributions fund our masjids, educational programs, and community
+        services. Every donation — large or small — makes a meaningful difference.
+      </p>
+
+      <div style="display:flex;gap:var(--space-md);justify-content:center;flex-wrap:wrap;" class="reveal">
+        <a href="#" class="btn btn--gold btn--lg">Donate Now</a>
+        <a href="#" class="btn btn--outline-white btn--lg">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">
+            Serving Chicago's Muslim community since 1969 with two masjids, an academy,
+            and a comprehensive range of community services rooted in Islamic values.
+          </p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Community Services</a></li>
+            <li><a href="#">Education</a></li>
+            <li><a href="#">Youth Programs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="#">Marriage Services</a></li>
+            <li><a href="#">Funeral Services</a></li>
+            <li><a href="#">Hall Reservations</a></li>
+            <li><a href="#">Counseling</a></li>
+            <li><a href="#">Zakat Assistance</a></li>
+            <li><a href="#">Donate</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8479667034">MEC: (847) 966-7034</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+            <li><a href="#">Contact Form</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.35)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Times – MCC Chicago</title>
+  <meta name="description" content="Daily salah and jamaat times for MCC Masjid (Elston) and MEC (Morton Grove). Download the monthly prayer schedule." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Page-specific styles */
+    .countdown-widget {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.6);
+    }
+    .countdown-timer {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+    }
+    .countdown-next {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-xl);
+    }
+
+    .monthly-schedule {
+      background: var(--color-bg-soft);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--color-border);
+    }
+
+    .info-panel {
+      background: rgba(27,107,47,0.06);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .info-panel h4 {
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      color: var(--color-primary);
+    }
+
+    .info-panel p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0;
+    }
+
+    .jumu-times {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .jumu-slot {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .jumu-slot .time {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+
+    .jumu-slot .label {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-top: var(--space-xs);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation (same across all pages) -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__brand" aria-label="MCC Chicago Home">
+          <img src="images/mcc-logo.png" alt="MCC Chicago" class="navbar__logo-mark">
+          <div class="navbar__brand-text">
+            <strong>MCC Chicago</strong>
+            <span>Muslim Community Center</span>
+          </div>
+        </a>
+        <ul class="navbar__nav">
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">About Us ▾</a>
+            <div class="dropdown">
+              <a href="#">Our History</a>
+              <a href="#">Mission &amp; Vision</a>
+              <a href="#">Leadership</a>
+              <a href="#">Locations</a>
+              <a href="#">Contact Us</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="prayer-times.html" class="nav-link active">Prayer Times</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="services.html" class="nav-link">Services ▾</a>
+            <div class="dropdown">
+              <a href="#">Marriage Services</a>
+              <a href="#">Funeral Services</a>
+              <a href="#">Hall Reservations</a>
+              <a href="#">Counseling</a>
+              <a href="#">Zakat Assistance</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="events.html" class="nav-link">Events &amp; News</a>
+          </li>
+          <li class="nav-item nav-item--has-dropdown">
+            <a href="#" class="nav-link">Education ▾</a>
+            <div class="dropdown">
+              <a href="#">MCC Academy</a>
+              <a href="#">Sunday School</a>
+              <a href="#">Darul Uloom</a>
+              <a href="#">Youth Programs</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link btn btn--primary btn--sm" style="border-radius:999px;">Donate</a>
+          </li>
+        </ul>
+        <div class="navbar__prayer-chip">
+          <span class="prayer-dot"></span>
+          <span id="navNextPrayer">Next: Asr at 4:32 PM</span>
+        </div>
+        <button class="navbar__toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="#">About Us</a>
+    <a href="prayer-times.html">Prayer Times</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events &amp; News</a>
+    <a href="#">Education</a>
+    <a href="#" style="color: var(--color-primary); font-weight: 700;">Donate</a>
+  </div>
+
+  <!-- =========================================================
+       PAGE HEADER
+       ========================================================= -->
+  <div class="prayer-page-header">
+    <div class="container">
+      <span class="section__label" style="color:var(--color-gold-light);">Salah Times</span>
+      <h1 style="color:#fff;margin:var(--space-md) 0 var(--space-sm);">Prayer Times</h1>
+      <p style="color:rgba(255,255,255,0.75);font-size:1.05rem;">
+        Daily salah and jamaat schedule for both MCC and MEC locations
+      </p>
+
+      <!-- Live Countdown -->
+      <div class="countdown-widget">
+        <div class="countdown-label">Time Until Next Prayer</div>
+        <div class="countdown-timer" id="countdown">00:00:00</div>
+        <div class="countdown-next" id="nextPrayerName">Calculating...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LOCATION TABS + PRAYER TABLE
+       ========================================================= -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Location tabs -->
+      <div class="location-tabs">
+        <button class="location-tab active" onclick="switchLocation('mcc', this)">🕌 MCC – Elston Ave</button>
+        <button class="location-tab" onclick="switchLocation('mec', this)">🕌 MEC – Morton Grove</button>
+      </div>
+
+      <div class="prayer-grid">
+
+        <!-- Today's Prayer Times -->
+        <div>
+          <div class="prayer-table-card">
+            <div class="prayer-table-card__header">
+              <h3>Today's Prayer Times</h3>
+              <span class="date-badge" id="todayDate">Loading...</span>
+            </div>
+            <table class="prayer-table" id="prayerTable">
+              <thead>
+                <tr>
+                  <th>Prayer</th>
+                  <th>Adhan</th>
+                  <th>Iqamah / Jamaat</th>
+                </tr>
+              </thead>
+              <tbody id="mcc-times">
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Fajr</span><span class="prayer-arabic">الفجر</span></div></td>
+                  <td>5:48 AM</td>
+                  <td>6:00 AM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Sunrise</span><span class="prayer-arabic">الشروق</span></div></td>
+                  <td>7:12 AM</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Dhuhr</span><span class="prayer-arabic">الظهر</span></div></td>
+                  <td>12:30 PM</td>
+                  <td>12:45 PM</td>
+                </tr>
+                <tr class="current-prayer">
+                  <td><div class="prayer-name-cell"><span>Asr</span><span class="prayer-arabic">العصر</span><span class="current-badge">Current</span></div></td>
+                  <td>4:32 PM</td>
+                  <td>4:45 PM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Maghrib</span><span class="prayer-arabic">المغرب</span></div></td>
+                  <td>6:15 PM</td>
+                  <td>6:20 PM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Isha</span><span class="prayer-arabic">العشاء</span></div></td>
+                  <td>7:45 PM</td>
+                  <td>8:00 PM</td>
+                </tr>
+              </tbody>
+              <tbody id="mec-times" style="display:none;">
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Fajr</span><span class="prayer-arabic">الفجر</span></div></td>
+                  <td>5:48 AM</td>
+                  <td>6:05 AM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Sunrise</span><span class="prayer-arabic">الشروق</span></div></td>
+                  <td>7:12 AM</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Dhuhr</span><span class="prayer-arabic">الظهر</span></div></td>
+                  <td>12:30 PM</td>
+                  <td>1:00 PM</td>
+                </tr>
+                <tr class="current-prayer">
+                  <td><div class="prayer-name-cell"><span>Asr</span><span class="prayer-arabic">العصر</span><span class="current-badge">Current</span></div></td>
+                  <td>4:32 PM</td>
+                  <td>4:50 PM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Maghrib</span><span class="prayer-arabic">المغرب</span></div></td>
+                  <td>6:15 PM</td>
+                  <td>6:22 PM</td>
+                </tr>
+                <tr>
+                  <td><div class="prayer-name-cell"><span>Isha</span><span class="prayer-arabic">العشاء</span></div></td>
+                  <td>7:45 PM</td>
+                  <td>8:05 PM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-panel">
+            <h4>📌 Important Notes</h4>
+            <p>During Ramadan, prayer times may be adjusted. Please check the special Ramadan schedule for iftar, suhoor, and Taraweeh times. Times shown are approximate — refer to the downloadable monthly PDF for precise times.</p>
+          </div>
+        </div>
+
+        <!-- Sidebar info -->
+        <div>
+
+          <!-- Jumu'ah Times -->
+          <div class="prayer-table-card" style="margin-bottom:var(--space-lg);">
+            <div class="prayer-table-card__header">
+              <h3>Jumu'ah (Friday) Times</h3>
+              <span class="date-badge">Weekly</span>
+            </div>
+            <div style="padding:var(--space-xl);">
+              <p style="font-size:0.875rem;color:var(--color-text-muted);margin-bottom:var(--space-md);">
+                Multiple Jumu'ah prayers are held to accommodate our growing community:
+              </p>
+              <div class="jumu-times" id="jumuaTimes">
+                <!-- MCC Jumu'ah -->
+                <div class="jumu-slot">
+                  <div class="time">12:00 PM</div>
+                  <div class="label">1st Jumu'ah<br/>MCC Elston</div>
+                </div>
+                <div class="jumu-slot">
+                  <div class="time">1:30 PM</div>
+                  <div class="label">2nd Jumu'ah<br/>MCC Elston</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Schedule -->
+          <div class="prayer-table-card">
+            <div class="prayer-table-card__header">
+              <h3>Monthly Schedule</h3>
+              <span class="date-badge">PDF</span>
+            </div>
+            <div style="padding:var(--space-xl);">
+              <p style="font-size:0.875rem;color:var(--color-text-muted);margin-bottom:var(--space-lg);">
+                Download the full monthly prayer schedule with precise adhan and iqamah times for all 5 daily prayers.
+              </p>
+              <a href="#" class="btn btn--primary" style="width:100%;justify-content:center;margin-bottom:var(--space-sm);">
+                📥 Download March 2026 Schedule
+              </a>
+              <a href="#" class="btn btn--outline" style="width:100%;justify-content:center;">
+                📅 Ramadan 2026 Schedule
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       QIBLA + INFO
+       ========================================================= -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="grid grid--3">
+
+        <div class="service-card">
+          <div class="service-card__icon">🧭</div>
+          <div class="service-card__title">Qibla Direction</div>
+          <p class="service-card__desc">From Chicago, the Qibla (direction of Mecca) is approximately 52° northeast. Use a compass or a qibla app for precise direction.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">🌙</div>
+          <div class="service-card__title">Moon Sighting</div>
+          <p class="service-card__desc">MCC follows the North American moon sighting process. Check our announcements for the start and end of Ramadan and Eid dates.</p>
+          <a href="events.html" class="btn btn--sm btn--outline">View Announcements</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-card__icon">📱</div>
+          <div class="service-card__title">Prayer Apps</div>
+          <p class="service-card__desc">Use apps like Muslim Pro, Athan, or IslamicFinder to get precise prayer times based on your location anywhere in Chicago.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <img src="images/mcc-logo.png" alt="MCC Chicago" class="footer__brand-mark">
+            <div>
+              <div class="footer__brand-name">MCC Chicago</div>
+              <div class="footer__brand-sub">Muslim Community Center</div>
+            </div>
+          </div>
+          <p class="footer__desc">Serving Chicago's Muslim community since 1969 with two masjids, an academy, and comprehensive community services.</p>
+          <div class="footer__social">
+            <a href="#" class="social-link" aria-label="Facebook">f</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Instagram">◎</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Quick Links</div>
+          <ul class="footer__links">
+            <li><a href="prayer-times.html">Prayer Times</a></li>
+            <li><a href="events.html">Events &amp; News</a></li>
+            <li><a href="services.html">Community Services</a></li>
+            <li><a href="#">Education</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Services</div>
+          <ul class="footer__links">
+            <li><a href="#">Marriage Services</a></li>
+            <li><a href="#">Funeral Services</a></li>
+            <li><a href="#">Hall Reservations</a></li>
+            <li><a href="#">Counseling</a></li>
+            <li><a href="#">Zakat</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Contact</div>
+          <ul class="footer__links">
+            <li><a href="tel:7737259047">MCC: (773) 725-9047</a></li>
+            <li><a href="tel:8473290121">Academy: (847) 329-0121</a></li>
+            <li><a href="tel:8479667034">MEC: (847) 966-7034</a></li>
+            <li><a href="mailto:info@mccchicago.org">info@mccchicago.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Muslim Community Center Chicago. All rights reserved.</span>
+        <div style="display:flex;gap:var(--space-lg);">
+          <a href="#" style="color:rgba(255,255,255,0.4)">Privacy Policy</a>
+          <a href="#" style="color:rgba(255,255,255,0.4)">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Switch location tabs
+    function switchLocation(loc, btn) {
+      // Tab UI
+      document.querySelectorAll('.location-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Show/hide table bodies
+      document.getElementById('mcc-times').style.display = loc === 'mcc' ? '' : 'none';
+      document.getElementById('mec-times').style.display = loc === 'mec' ? '' : 'none';
+
+      // Update Jumu'ah times
+      const jumuaDiv = document.getElementById('jumuaTimes');
+      if (loc === 'mcc') {
+        jumuaDiv.innerHTML = `
+          <div class="jumu-slot"><div class="time">12:00 PM</div><div class="label">1st Jumu'ah<br/>MCC Elston</div></div>
+          <div class="jumu-slot"><div class="time">1:30 PM</div><div class="label">2nd Jumu'ah<br/>MCC Elston</div></div>`;
+      } else {
+        jumuaDiv.innerHTML = `
+          <div class="jumu-slot"><div class="time">12:30 PM</div><div class="label">1st Jumu'ah<br/>MEC Morton Grove</div></div>
+          <div class="jumu-slot"><div class="time">2:00 PM</div><div class="label">2nd Jumu'ah<br/>MEC Morton Grove</div></div>`;
+      }
+    }
+
+    // Set today's date
+    const dateEl = document.getElementById('todayDate');
+    if (dateEl) {
+      dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+  </script>
+</body>
+</html>
